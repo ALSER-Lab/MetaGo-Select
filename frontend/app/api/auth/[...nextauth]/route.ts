@@ -1,0 +1,63 @@
+import NextAuth from "next-auth"
+import CredentialsProvider from "next-auth/providers/credentials"
+
+const handler = NextAuth({
+  providers: [
+    CredentialsProvider({
+      name: "Credentials",
+      credentials: {
+        email: {},
+        password: {}
+      },
+      async authorize(credentials) {
+        const res = await fetch("http://127.0.0.1:8000/api/auth/login/", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            email: credentials?.email,
+            password: credentials?.password
+          })
+        })
+
+        const data = await res.json()
+
+        if (res.ok && data.access) {
+          return {
+            id: data.user.pk,
+            email: data.user.email,
+            access: data.access,
+            refresh: data.refresh
+          }
+        }
+
+        return null
+      }
+    })
+  ],
+
+  session: {
+    strategy: "jwt"
+  },
+
+  callbacks: {
+    async jwt({ token, user }) {
+      if (user) {
+        token.access = user.access
+        token.refresh = user.refresh
+      }
+      return token
+    },
+
+    async session({ session, token }) {
+      session.access = token.access
+      session.refresh = token.refresh
+      return session
+    }
+  },
+
+  secret: process.env.NEXTAUTH_SECRET
+})
+
+export { handler as GET, handler as POST }

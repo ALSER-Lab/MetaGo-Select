@@ -1,0 +1,19 @@
+[project]
+name = "backend"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "dj-rest-auth>=7.1.1",
+    "django>=6.0.2",
+    "django-allauth>=65.14.3",
+    "django-cors-headers>=4.9.0",
+    "django-ninja>=1.5.3",
+    "djangorestframework>=3.16.1",
+    "djangorestframework-simplejwt>=5.5.1",
+    "openai>=2.21.0",
+    "psycopg2-binary>=2.9.11",
+    "python-dotenv>=1.2.1",
+    "requests>=2.32.5",
+]
