@@ -4,6 +4,9 @@ Backend/.venv/
 Backend/db.sqlite3
 Backend/__pycache__/
 Backend/*.pyc
+# Python cache
+__pycache__/
+*.pyc
 
 # Node
 frontend/node_modules/

@@ -10,6 +10,7 @@ import {
   Moon
 } from "lucide-react"
 import { useState, useEffect, useRef } from "react"
+import { signOut } from "next-auth/react"
 
 interface SidebarProps {
   isOpen: boolean
@@ -21,6 +22,7 @@ export default function Sidebar({ isOpen, toggle }: SidebarProps) {
   const [darkMode, setDarkMode] = useState(true)
 
   const historyRef = useRef<HTMLDivElement>(null)
+  const [showSettings, setShowSettings] = useState(false)
 
   const chatHistory = [
     { id: "1", title: "React Hooks" },
@@ -175,9 +177,25 @@ export default function Sidebar({ isOpen, toggle }: SidebarProps) {
                 )}
               </button>
 
-              <button className="p-2 rounded-md hover:bg-neutral-100 dark:hover:bg-neutral-800 transition">
-                <Settings size={16} className="text-neutral-500" />
-              </button>
+              <div className="relative">
+                <button
+                  onClick={() => setShowSettings(prev => !prev)}
+                  className="p-2 rounded-md hover:bg-neutral-100 dark:hover:bg-neutral-800 transition"
+                >
+                  <Settings size={16} className="text-neutral-500" />
+                </button>
+
+                {showSettings && (
+                  <div className="absolute right-0 bottom-10 w-32 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-md shadow-md z-50">
+                    <button
+                      onClick={() => signOut({ callbackUrl: "/login" })}
+                      className="w-full text-left px-3 py-2 text-sm hover:bg-neutral-100 dark:hover:bg-neutral-800"
+                    >
+                      Logout
+                    </button>
+                  </div>
+                )}
+              </div>
             </div>
           )}
         </div>
