@@ -1,0 +1,107 @@
+from ninja import Router, Schema
+from typing import Optional
+from django.http import HttpRequest
+
+from apps.messages.domain.services import ChatService
+from apps.conversations.domain.exceptions import ConversationNotFoundError
+from apps.messages.domain.exceptions import InvalidMessageContentError
+
+router = Router(tags=["Chat"])
+
+
+# ------------------------------------------------------------------
+# Schemas
+# ------------------------------------------------------------------
+
+class ChatSendInput(Schema):
+    conversation_id: int
+    message: str
+
+
+class ChatSendOutput(Schema):
+    success: bool
+    data: Optional[dict] = None
+    error: Optional[dict] = None
+
+
+# ------------------------------------------------------------------
+# Endpoint
+# ------------------------------------------------------------------
+
+@router.post(
+    "/send",
+    response={
+        200: ChatSendOutput,
+        400: ChatSendOutput,
+        401: ChatSendOutput,
+        404: ChatSendOutput,
+    },
+)
+def send_message(request: HttpRequest, payload: ChatSendInput):
+
+    # ------------------------------------------------------------------
+    # Authentication Check
+    # ------------------------------------------------------------------
+
+    if not request.user.is_authenticated:
+        return 401, {
+            "success": False,
+            "data": None,
+            "error": {
+                "code": "UNAUTHORIZED",
+                "message": "Authentication required"
+            }
+        }
+
+    # ------------------------------------------------------------------
+    # Business Logic
+    # ------------------------------------------------------------------
+
+    try:
+        result = ChatService.send_message(
+            user=request.user,
+            conversation_id=payload.conversation_id,
+            content=payload.message,
+        )
+
+        return 200, {
+            "success": True,
+            "data": {
+                "conversation_id": result["conversation"].id,
+                "user_message": {
+                    "id": result["user_message"].id,
+                    "content": result["user_message"].content,
+                    "sequence_number": result["user_message"].sequence_number,
+                },
+                "assistant_message": {
+                    "id": result["assistant_message"].id,
+                    "content": result["assistant_message"].content,
+                    "sequence_number": result["assistant_message"].sequence_number,
+                },
+            },
+            "error": None,
+        }
+
+    # ------------------------------------------------------------------
+    # Error Handling
+    # ------------------------------------------------------------------
+
+    except ConversationNotFoundError:
+        return 404, {
+            "success": False,
+            "data": None,
+            "error": {
+                "code": "NOT_FOUND",
+                "message": "Conversation not found"
+            }
+        }
+
+    except InvalidMessageContentError:
+        return 400, {
+            "success": False,
+            "data": None,
+            "error": {
+                "code": "VALIDATION_ERROR",
+                "message": "Message content cannot be empty"
+            }
+        }
