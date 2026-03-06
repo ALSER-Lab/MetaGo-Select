@@ -35,6 +35,11 @@ class Conversation(models.Model):
         auto_now=True,
     )
 
+    last_message_at = models.DateTimeField(
+        null=True,
+        blank=True
+    )
+
     class Meta:
         ordering = ["-created_at"]
         indexes = [

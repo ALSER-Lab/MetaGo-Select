@@ -6,6 +6,7 @@ from apps.messages.domain.exceptions import InvalidMessageContentError
 from apps.conversations.domain.services import ConversationService
 from openai import OpenAI
 from django.conf import settings
+from django.utils import timezone
 
 
 # =========================================================
@@ -168,6 +169,10 @@ class ChatService:
             content=content,
         )
 
+        if conversation.title == "New Chat" or not conversation.title:
+            conversation.title = content[:60]  # keep title short
+            conversation.save(update_fields=["title"])
+
         # 3️⃣ Build LLM payload
         payload = MessageService.build_llm_payload(
             conversation=conversation
@@ -186,6 +191,9 @@ class ChatService:
             total_tokens=token_data.get("total_tokens"),
         )
 
+        conversation.last_message_at = timezone.now()
+        conversation.save(update_fields=["last_message_at"])
+        
         return {
             "conversation": conversation,
             "user_message": user_message,
