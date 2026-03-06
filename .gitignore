@@ -1,17 +1,69 @@
-# Python
-Backend/.env
+# ==============================
+# Backend
+# ==============================
+
+# Python virtual environment
 Backend/.venv/
+
+# Environment variables
+Backend/.env
+
+# SQLite database
 Backend/db.sqlite3
+
+# Python cache
 Backend/__pycache__/
 Backend/*.pyc
-# Python cache
+Backend/*.pyo
+Backend/*.pyd
+
+# General Python cache
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
 
-# Node
+# Logs
+*.log
+
+
+# ==============================
+# Frontend
+# ==============================
+
+# Node modules
 frontend/node_modules/
-frontend/.env.local
+
+# Next.js build output
 frontend/.next/
 
-# OS
+# Frontend env files
+frontend/.env.local
+frontend/.env
+
+
+# ==============================
+# Docker
+# ==============================
+
+# Docker override files
+docker-compose.override.yml
+
+# Local Docker volumes
+*.docker
+
+
+# ==============================
+# OS / System
+# ==============================
+
 .DS_Store
+Thumbs.db
+
+
+# ==============================
+# Editor / IDE
+# ==============================
+
+.vscode/
+.idea/

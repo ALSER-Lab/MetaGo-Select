@@ -66,7 +66,7 @@ class ConversationService:
         return (
             Conversation.objects
             .filter(user=user, archived=False)
-            .order_by("-created_at")
+            .order_by("-last_message_at", "-created_at")
         )
 
 
