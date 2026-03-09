@@ -4,27 +4,36 @@ import GoogleProvider from "next-auth/providers/google"
 
 const handler = NextAuth({
   providers: [
+
     CredentialsProvider({
       name: "Credentials",
+
       credentials: {
         email: {},
         password: {}
       },
+
       async authorize(credentials) {
-        const res = await fetch("http://127.0.0.1:8000/api/auth/login/", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            email: credentials?.email,
-            password: credentials?.password
-          })
-        })
+
+        const res = await fetch(
+          `${process.env.BACKEND_URL}/api/auth/login/`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              email: credentials?.email,
+              password: credentials?.password
+            })
+          }
+        )
+
+        if (!res.ok) return null
 
         const data = await res.json()
 
-        if (res.ok && data.access) {
+        if (data.access) {
           return {
             id: data.user.pk,
             email: data.user.email,
@@ -35,12 +44,13 @@ const handler = NextAuth({
 
         return null
       }
+    }),
+
+    GoogleProvider({
+      clientId: process.env.GOOGLE_CLIENT_ID ?? "",
+      clientSecret: process.env.GOOGLE_CLIENT_SECRET ?? ""
     })
-  ,
-  GoogleProvider({
-    clientId: process.env.GOOGLE_CLIENT_ID ?? "",
-    clientSecret: process.env.GOOGLE_CLIENT_SECRET ?? ""
-  })
+
   ],
 
   session: {
@@ -48,6 +58,7 @@ const handler = NextAuth({
   },
 
   callbacks: {
+
     async jwt({ token, user }) {
       if (user) {
         token.access = user.access
@@ -61,6 +72,7 @@ const handler = NextAuth({
       session.refresh = token.refresh
       return session
     }
+
   },
 
   secret: process.env.NEXTAUTH_SECRET

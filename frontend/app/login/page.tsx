@@ -1,22 +1,24 @@
 "use client"
 
-import { signIn } from "next-auth/react"
 import { useState } from "react"
+import { signIn } from "next-auth/react"
 import { useRouter } from "next/navigation"
 
-export default function LoginPage() {
+export default function LandingLogin() {
   const router = useRouter()
+
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
-  const [error, setError] = useState("")
   const [loading, setLoading] = useState(false)
+  const [error, setError] = useState("")
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault()
+
     setLoading(true)
     setError("")
 
-    const result = await signIn("credentials", {
+    const res = await signIn("credentials", {
       email,
       password,
       redirect: false
@@ -24,51 +26,62 @@ export default function LoginPage() {
 
     setLoading(false)
 
-    if (!result?.error) {
-      router.push("/")
-    } else {
-      setError("Invalid email or password")
+    if (res?.error) {
+      setError("Invalid credentials")
+      return
     }
+
+    router.push("/chat")
   }
 
   return (
-    <div className="flex items-center justify-center h-screen">
-      <form
-        onSubmit={handleLogin}
-        className="flex flex-col gap-4 w-80"
-      >
-        <h2 className="text-xl font-semibold">Login to MetaGo</h2>
+    <div className="flex h-screen items-center justify-center bg-neutral-950 text-white">
+      <div className="w-96 space-y-6">
 
-        <input
-          type="email"
-          placeholder="Email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
-          className="border p-2 rounded"
-        />
+        <h1 className="text-3xl font-semibold text-center">
+          MetaGo
+        </h1>
 
-        <input
-          type="password"
-          placeholder="Password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
-          className="border p-2 rounded"
-        />
+        <form onSubmit={handleLogin} className="space-y-4">
 
-        {error && (
-          <p className="text-red-500 text-sm">{error}</p>
-        )}
+          <input
+            type="email"
+            placeholder="Email"
+            className="w-full p-3 rounded-md bg-neutral-900 border border-neutral-800"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
 
-        <button
-          type="submit"
-          disabled={loading}
-          className="bg-black text-white p-2 rounded"
-        >
-          {loading ? "Logging in..." : "Login"}
-        </button>
-      </form>
+          <input
+            type="password"
+            placeholder="Password"
+            className="w-full p-3 rounded-md bg-neutral-900 border border-neutral-800"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+
+          {error && (
+            <p className="text-red-400 text-sm">{error}</p>
+          )}
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full bg-white text-black p-3 rounded-md font-medium"
+          >
+            {loading ? "Signing in..." : "Sign In"}
+          </button>
+
+        </form>
+
+        <div className="text-center text-sm text-neutral-400">
+          Don’t have an account?{" "}
+          <a href="/register" className="underline">
+            Sign up
+          </a>
+        </div>
+
+      </div>
     </div>
   )
 }

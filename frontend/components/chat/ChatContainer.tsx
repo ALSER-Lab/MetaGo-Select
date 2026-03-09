@@ -1,19 +1,25 @@
 "use client"
 
+import { useEffect, useRef } from "react"
 import { useChat } from "@/hooks/useChat"
 import MessageBubble from "./MessageBubble"
 import ChatInput from "./ChatInput"
-import { useEffect, useRef } from "react"
 
-export default function ChatContainer() {
-  const { messages, sendMessage } = useChat()
+export default function ChatContainer({
+  conversationId
+}: {
+  conversationId?: number
+}) {
+
+  const { messages, sendMessage, isLoading } = useChat(conversationId)
+
   const scrollRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     if (scrollRef.current) {
       scrollRef.current.scrollTo({
         top: scrollRef.current.scrollHeight,
-        behavior: "smooth",
+        behavior: "smooth"
       })
     }
   }, [messages])
@@ -21,7 +27,7 @@ export default function ChatContainer() {
   return (
     <div className="flex flex-col flex-1 relative">
 
-      {/* Scroll Area */}
+      {/* Messages */}
       <div
         ref={scrollRef}
         className="flex-1 overflow-y-auto px-6 pt-10 pb-40"
@@ -39,18 +45,22 @@ export default function ChatContainer() {
             </div>
           )}
 
-          {messages.map((msg) => (
+          {messages.map(msg => (
             <MessageBubble key={msg.id} message={msg} />
           ))}
 
         </div>
       </div>
 
-      {/* Sticky Input */}
-      <div className="absolute bottom-0 left-0 right-0 px-6 pb-6">
+      {/* Floating input */}
+      <div className="absolute bottom-6 left-0 right-0 px-6">
         <div className="max-w-3xl mx-auto">
-          <div className="border border-neutral-200 dark:border-neutral-800 rounded-xl px-4 py-2.5 bg-white dark:bg-neutral-900">
-            <ChatInput onSend={sendMessage} />
+          <div className="px-4 py-3 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900">
+
+            <ChatInput
+              onSend={sendMessage}
+            />
+
           </div>
         </div>
       </div>
