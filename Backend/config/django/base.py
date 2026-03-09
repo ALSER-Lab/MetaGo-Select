@@ -139,11 +139,11 @@ ACCOUNT_SIGNUP_FIELDS = [
     "password2*",
 ]
 
-ACCOUNT_EMAIL_VERIFICATION = "optional"
+ACCOUNT_EMAIL_VERIFICATION = "none" 
 
 EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 
-
+ACCOUNT_ADAPTER = "apps.users.adapters.CustomAccountAdapter"
 # Database
 # https://docs.djangoproject.com/en/4.1/ref/settings/#databases
 
@@ -197,6 +197,8 @@ STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 AUTH_USER_MODEL = "users.User"
+
+ALLOWED_HOSTS = ["localhost", "127.0.0.1", "backend"]
 
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",
