@@ -4,25 +4,38 @@ import { useState, useRef, useEffect } from "react"
 import { ArrowUp } from "lucide-react"
 
 interface ChatInputProps {
-  onSend: (content: string) => void
+  onSend: (content: string) => Promise<void> | void
+  isLoading?: boolean
 }
 
-export default function ChatInput({ onSend }: ChatInputProps) {
+export default function ChatInput({ onSend, isLoading }: ChatInputProps) {
   const [value, setValue] = useState("")
+  const [sending, setSending] = useState(false)
+
   const textareaRef = useRef<HTMLTextAreaElement>(null)
 
-  // Auto-resize textarea
   useEffect(() => {
-    if (textareaRef.current) {
-      textareaRef.current.style.height = "auto"
-      textareaRef.current.style.height = textareaRef.current.scrollHeight + "px"
-    }
+    if (!textareaRef.current) return
+    textareaRef.current.style.height = "auto"
+    textareaRef.current.style.height =
+      textareaRef.current.scrollHeight + "px"
   }, [value])
 
-  const handleSend = () => {
-    if (!value.trim()) return
-    onSend(value)
-    setValue("")
+  const handleSend = async () => {
+    const content = value.trim()
+    if (!content || sending || isLoading) return
+
+    setSending(true)
+
+    try {
+      await onSend(content)
+      setValue("")
+      if (textareaRef.current) {
+        textareaRef.current.style.height = "auto"
+      }
+    } finally {
+      setSending(false)
+    }
   }
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -32,6 +45,8 @@ export default function ChatInput({ onSend }: ChatInputProps) {
     }
   }
 
+  const isBusy = sending || isLoading
+
   return (
     <div className="flex items-end gap-3">
 
@@ -40,21 +55,21 @@ export default function ChatInput({ onSend }: ChatInputProps) {
         value={value}
         onChange={(e) => setValue(e.target.value)}
         onKeyDown={handleKeyDown}
-        placeholder="Ask something..."
+        placeholder="Ask MetaGo anything..."
         rows={1}
+        disabled={isBusy}
         className="flex-1 resize-none bg-transparent outline-none text-sm placeholder:text-neutral-400 dark:placeholder:text-neutral-500 leading-relaxed max-h-40"
       />
 
       <button
         onClick={handleSend}
-        disabled={!value.trim()}
+        disabled={!value.trim() || isBusy}
         className={`flex items-center justify-center w-8 h-7 rounded-full transition
-          ${
-            value.trim()
-              ? "bg-neutral-900 text-white dark:bg-white dark:text-black hover:opacity-80"
-              : "bg-neutral-300 dark:bg-neutral-700 cursor-not-allowed"
-          }
-        `}
+        ${
+          value.trim() && !isBusy
+            ? "bg-neutral-900 text-white dark:bg-white dark:text-black hover:opacity-80"
+            : "bg-neutral-300 dark:bg-neutral-700 cursor-not-allowed"
+        }`}
       >
         <ArrowUp size={14} />
       </button>
