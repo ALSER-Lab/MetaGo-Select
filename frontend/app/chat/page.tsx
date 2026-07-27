@@ -13,7 +13,7 @@ export default function ChatPage() {
     createConversation("New Conversation")
       .then(data => router.replace(`/chat/${data.id}`))
       .catch(err => console.error("Failed to create conversation", err))
-  }, [])
+  }, [router])
 
   return (
     <div className="flex h-screen overflow-hidden">

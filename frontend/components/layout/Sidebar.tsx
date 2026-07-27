@@ -21,23 +21,26 @@ import {
   listConversations,
   createConversation,
   updateConversation,
-  deleteConversation
+  deleteConversation,
+  type Conversation
 } from "@/lib/api/conversations"
 
 import { getCurrentUser } from "@/lib/api/users"
 
 interface SidebarProps {
-  isOpen: boolean
-  toggle: () => void
+  isOpen?: boolean
+  toggle?: () => void
 }
 
-interface Conversation {
-  id: number
-  title: string
-  archived: boolean
+interface CurrentUser {
+  name?: string
+  email?: string
 }
 
-export default function Sidebar({ isOpen, toggle }: SidebarProps) {
+export default function Sidebar({
+  isOpen = true,
+  toggle = () => undefined
+}: SidebarProps) {
 
   const router = useRouter()
 
@@ -45,7 +48,7 @@ export default function Sidebar({ isOpen, toggle }: SidebarProps) {
   const [darkMode, setDarkMode] = useState(true)
 
   const [settingsOpen, setSettingsOpen] = useState(false)
-  const [user, setUser] = useState<any>(null)
+  const [user, setUser] = useState<CurrentUser | null>(null)
 
   const historyRef = useRef<HTMLDivElement>(null)
 

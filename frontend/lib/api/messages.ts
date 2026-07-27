@@ -1,6 +1,5 @@
 import { getSession } from "next-auth/react"
-
-const BASE = process.env.NEXT_PUBLIC_BACKEND_URL
+import { API_BASE_URL, parseApiResponse } from "./client"
 
 export async function listMessages(
   conversationId: number,
@@ -10,7 +9,7 @@ export async function listMessages(
   const session = await getSession()
 
   const res = await fetch(
-    `${BASE}/api/v1/messages/${conversationId}?limit=${limit}&offset=${offset}`,
+    `${API_BASE_URL}/api/v1/messages/${conversationId}?limit=${limit}&offset=${offset}`,
     {
       headers: {
         Authorization: `Bearer ${session?.access}`
@@ -18,11 +17,5 @@ export async function listMessages(
     }
   )
 
-  if (!res.ok) {
-    throw new Error("Failed to fetch messages")
-  }
-
-  const json = await res.json()
-
-  return json.data
+  return parseApiResponse(res)
 }

@@ -8,7 +8,7 @@ export default function Home() {
 
   useEffect(() => {
     router.push("/login")
-  }, [])
+  }, [router])
 
   return <div className="h-screen flex items-center justify-center">Loading...</div>
 }

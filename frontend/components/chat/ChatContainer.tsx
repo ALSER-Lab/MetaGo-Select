@@ -11,7 +11,14 @@ export default function ChatContainer({
   conversationId?: number
 }) {
 
-  const { messages, sendMessage, isLoading } = useChat(conversationId)
+  const {
+    messages,
+    sendMessage,
+    isLoading,
+    isHistoryLoading,
+    error,
+    clearError
+  } = useChat(conversationId)
 
   const scrollRef = useRef<HTMLDivElement>(null)
 
@@ -34,7 +41,13 @@ export default function ChatContainer({
       >
         <div className="max-w-3xl mx-auto space-y-8">
 
-          {messages.length === 0 && (
+          {isHistoryLoading && (
+            <div className="text-center text-sm text-neutral-500">
+              Loading conversation…
+            </div>
+          )}
+
+          {!isHistoryLoading && messages.length === 0 && (
             <div className="flex flex-col items-center justify-center text-neutral-500 dark:text-neutral-400 mt-32 space-y-2">
               <h2 className="text-lg font-medium">
                 Start a conversation
@@ -49,16 +62,34 @@ export default function ChatContainer({
             <MessageBubble key={msg.id} message={msg} />
           ))}
 
+          {isLoading && (
+            <div className="text-sm text-neutral-500 animate-pulse">
+              MetaGo is thinking…
+            </div>
+          )}
+
         </div>
       </div>
 
       {/* Floating input */}
       <div className="absolute bottom-6 left-0 right-0 px-6">
         <div className="max-w-3xl mx-auto">
+          {error && (
+            <div
+              role="alert"
+              className="mb-3 flex items-center justify-between rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800"
+            >
+              <span>{error}</span>
+              <button onClick={clearError} className="ml-4 font-medium">
+                Dismiss
+              </button>
+            </div>
+          )}
           <div className="px-4 py-3 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900">
 
             <ChatInput
               onSend={sendMessage}
+              isLoading={isLoading}
             />
 
           </div>

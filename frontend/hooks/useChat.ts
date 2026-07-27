@@ -3,14 +3,8 @@
 import { useState, useEffect } from "react"
 import { useSession } from "next-auth/react"
 import { v4 as uuid } from "uuid"
-
-type Role = "user" | "assistant"
-
-interface Message {
-  id: string
-  role: Role
-  content: string
-}
+import { API_BASE_URL, ApiError, parseApiResponse } from "@/lib/api/client"
+import { Message } from "@/types/chat"
 
 export function useChat(conversationId?: number) {
 
@@ -18,6 +12,8 @@ export function useChat(conversationId?: number) {
 
   const [messages, setMessages] = useState<Message[]>([])
   const [isLoading, setIsLoading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const [isHistoryLoading, setIsHistoryLoading] = useState(false)
 
   // LOAD PREVIOUS MESSAGES
   useEffect(() => {
@@ -28,9 +24,11 @@ export function useChat(conversationId?: number) {
     const loadMessages = async () => {
 
       try {
+        setIsHistoryLoading(true)
+        setError(null)
 
         const res = await fetch(
-          `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/v1/messages/${conversationId}`,
+          `${API_BASE_URL}/api/v1/messages/${conversationId}`,
           {
             headers: {
               Authorization: `Bearer ${session.access}`
@@ -38,14 +36,10 @@ export function useChat(conversationId?: number) {
           }
         )
 
-        const data = await res.json()
-
-        if (!data.success) {
-          console.error("Failed loading messages")
-          return
-        }
-
-        const formatted = data.data.messages.map((m: any) => ({
+        const data = await parseApiResponse<{
+          messages: Array<{ id: number; role: Message["role"]; content: string }>
+        }>(res)
+        const formatted = data.messages.map((m) => ({
           id: String(m.id),
           role: m.role,
           content: m.content
@@ -54,7 +48,9 @@ export function useChat(conversationId?: number) {
         setMessages(formatted)
 
       } catch (err) {
-        console.error("Load messages error →", err)
+        setError(err instanceof Error ? err.message : "Could not load messages")
+      } finally {
+        setIsHistoryLoading(false)
       }
     }
 
@@ -89,6 +85,7 @@ export function useChat(conversationId?: number) {
 
     setMessages(prev => [...prev, userMessage])
     setIsLoading(true)
+    setError(null)
 
     const payload = {
       conversation_id: conversationId,
@@ -100,7 +97,7 @@ export function useChat(conversationId?: number) {
     try {
 
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/v1/chat/send`,
+        `${API_BASE_URL}/api/v1/chat/stream`,
         {
           method: "POST",
           headers: {
@@ -111,25 +108,54 @@ export function useChat(conversationId?: number) {
         }
       )
 
-      const data = await res.json()
-
       if (!res.ok) {
-        throw new Error(data?.error?.message || "Chat failed")
+        await parseApiResponse(res)
       }
-
-      const assistantContent =
-        data?.data?.assistant_message?.content ?? "Error"
 
       const aiMessage: Message = {
         id: uuid(),
         role: "assistant",
-        content: assistantContent
+        content: ""
+      }
+      setMessages(prev => [...prev, aiMessage])
+      if (!res.body) throw new ApiError("Streaming is unavailable", 500)
+
+      const reader = res.body.getReader()
+      const decoder = new TextDecoder()
+      let buffer = ""
+
+      while (true) {
+        const { value, done } = await reader.read()
+        buffer += decoder.decode(value, { stream: !done })
+        const lines = buffer.split("\n")
+        buffer = lines.pop() ?? ""
+
+        for (const line of lines) {
+          if (!line.trim()) continue
+          const event = JSON.parse(line) as {
+            type: "delta" | "done" | "error"
+            content?: string
+            message?: string
+          }
+          if (event.type === "error") {
+            throw new Error(event.message || "Chat failed")
+          }
+          if (event.type === "delta" && event.content) {
+            setMessages(prev =>
+              prev.map(message =>
+                message.id === aiMessage.id
+                  ? { ...message, content: message.content + event.content }
+                  : message
+              )
+            )
+          }
+        }
+        if (done) break
       }
 
-      setMessages(prev => [...prev, aiMessage])
-
     } catch (error) {
-      console.error("Chat error →", error)
+      setMessages(prev => prev.filter(message => message.content !== ""))
+      setError(error instanceof Error ? error.message : "Chat failed")
     } finally {
       setIsLoading(false)
     }
@@ -138,6 +164,9 @@ export function useChat(conversationId?: number) {
   return {
     messages,
     sendMessage,
-    isLoading
+    isLoading,
+    isHistoryLoading,
+    error,
+    clearError: () => setError(null)
   }
 }
