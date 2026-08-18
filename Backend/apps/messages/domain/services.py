@@ -2,9 +2,13 @@ from django.db import transaction
 from django.db.models import Max
 
 from apps.messages.models import Message
-from apps.messages.domain.exceptions import InvalidMessageContentError
+from apps.messages.domain.exceptions import (
+    InvalidMessageContentError,
+    LLMConfigurationError,
+    LLMProviderError,
+)
 from apps.conversations.domain.services import ConversationService
-from openai import OpenAI
+from openai import APIError, OpenAI
 from django.conf import settings
 from django.utils import timezone
 
@@ -140,7 +144,7 @@ class ChatService:
     - Validating conversation ownership
     - Creating user message
     - Building LLM payload
-    - Calling LLM provider (stub for now)
+    - Calling the configured LLM provider
     - Creating assistant message
     """
 
@@ -169,7 +173,7 @@ class ChatService:
             content=content,
         )
 
-        if conversation.title == "New Chat" or not conversation.title:
+        if conversation.title in {"New Chat", "New Conversation", ""}:
             conversation.title = content[:60]  # keep title short
             conversation.save(update_fields=["title"])
 
@@ -178,7 +182,7 @@ class ChatService:
             conversation=conversation
         )
 
-        # 4️⃣ Call LLM (stub)
+        # 4️⃣ Call LLM
         assistant_reply, token_data = cls._call_llm(payload)
 
         # 5️⃣ Create assistant message
@@ -201,7 +205,14 @@ class ChatService:
         }
 
     # -----------------------------------------------------
-    _client = OpenAI(api_key=settings.OPENAI_API_KEY)
+    @classmethod
+    def _client(cls) -> OpenAI:
+        api_key = (settings.OPENAI_API_KEY or "").strip()
+        if not api_key or api_key == "replace_this":
+            raise LLMConfigurationError(
+                "OpenAI is not configured. Add a valid OPENAI_API_KEY."
+            )
+        return OpenAI(api_key=api_key)
 
     @classmethod
     def _call_llm(cls, payload: list[dict]) -> tuple[str, dict]:
@@ -217,10 +228,17 @@ class ChatService:
                 - token_data (dict)
         """
 
-        response = cls._client.chat.completions.create(
-            model="gpt-4o-mini",
-            messages=payload,
-        )
+        try:
+            response = cls._client().chat.completions.create(
+                model=settings.OPENAI_MODEL,
+                messages=payload,
+            )
+        except LLMConfigurationError:
+            raise
+        except APIError as exc:
+            raise LLMProviderError(
+                "The AI provider could not complete the request. Try again."
+            ) from exc
 
         assistant_reply = response.choices[0].message.content
 
@@ -233,3 +251,49 @@ class ChatService:
         }
 
         return assistant_reply, token_data
+
+    @classmethod
+    def stream_message(cls, *, user, conversation_id: int, content: str):
+        """Yield text deltas and persist the complete assistant response."""
+        conversation = ConversationService.get_conversation(
+            user=user,
+            conversation_id=conversation_id,
+        )
+        MessageService.create_message(
+            conversation=conversation,
+            role="user",
+            content=content,
+        )
+        if conversation.title in {"New Chat", "New Conversation", ""}:
+            conversation.title = content[:60]
+            conversation.save(update_fields=["title"])
+
+        payload = MessageService.build_llm_payload(conversation=conversation)
+        chunks: list[str] = []
+        try:
+            stream = cls._client().chat.completions.create(
+                model=settings.OPENAI_MODEL,
+                messages=payload,
+                stream=True,
+            )
+            for event in stream:
+                delta = event.choices[0].delta.content or ""
+                if delta:
+                    chunks.append(delta)
+                    yield delta
+        except LLMConfigurationError:
+            raise
+        except APIError as exc:
+            raise LLMProviderError(
+                "The AI provider could not complete the request. Try again."
+            ) from exc
+
+        assistant_reply = "".join(chunks).strip()
+        if assistant_reply:
+            MessageService.create_message(
+                conversation=conversation,
+                role="assistant",
+                content=assistant_reply,
+            )
+            conversation.last_message_at = timezone.now()
+            conversation.save(update_fields=["last_message_at"])

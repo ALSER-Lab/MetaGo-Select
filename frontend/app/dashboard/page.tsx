@@ -12,7 +12,7 @@ export default function Dashboard() {
     if (status === "unauthenticated") {
       router.push("/login")
     }
-  }, [status])
+  }, [status, router])
 
   if (status === "loading") return <p>Loading...</p>
 

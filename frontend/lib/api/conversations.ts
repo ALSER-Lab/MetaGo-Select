@@ -1,29 +1,30 @@
 import { getSession } from "next-auth/react"
+import { API_BASE_URL, parseApiResponse } from "./client"
 
-const BASE = process.env.NEXT_PUBLIC_BACKEND_URL
+export interface Conversation {
+  id: number
+  title: string
+  archived: boolean
+  created_at?: string
+  updated_at?: string
+}
 
 export async function listConversations() {
   const session = await getSession()
 
-  const res = await fetch(`${BASE}/api/v1/conversations/`, {
+  const res = await fetch(`${API_BASE_URL}/api/v1/conversations/`, {
     headers: {
       Authorization: `Bearer ${session?.access}`
     }
   })
 
-  if (!res.ok) {
-    throw new Error("Failed to fetch conversations")
-  }
-
-  const json = await res.json()
-
-  return json.data
+  return parseApiResponse<Conversation[]>(res)
 }
 
 export async function createConversation(title: string) {
   const session = await getSession()
 
-  const res = await fetch(`${BASE}/api/v1/conversations/`, {
+  const res = await fetch(`${API_BASE_URL}/api/v1/conversations/`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -32,19 +33,13 @@ export async function createConversation(title: string) {
     body: JSON.stringify({ title })
   })
 
-  if (!res.ok) {
-    throw new Error("Failed to create conversation")
-  }
-
-  const json = await res.json()
-
-  return json.data
+  return parseApiResponse<Conversation>(res)
 }
 
 export async function updateConversation(id: number, title: string) {
   const session = await getSession()
 
-  const res = await fetch(`${BASE}/api/v1/conversations/${id}`, {
+  const res = await fetch(`${API_BASE_URL}/api/v1/conversations/${id}`, {
     method: "PATCH",
     headers: {
       "Content-Type": "application/json",
@@ -53,28 +48,19 @@ export async function updateConversation(id: number, title: string) {
     body: JSON.stringify({ title })
   })
 
-  if (!res.ok) {
-    throw new Error("Failed to update conversation")
-  }
-
-  const json = await res.json()
-
-  return json.data
+  return parseApiResponse<Conversation>(res)
 }
 
 export async function deleteConversation(id: number) {
   const session = await getSession()
 
-  const res = await fetch(`${BASE}/api/v1/conversations/${id}`, {
+  const res = await fetch(`${API_BASE_URL}/api/v1/conversations/${id}`, {
     method: "DELETE",
     headers: {
       Authorization: `Bearer ${session?.access}`
     }
   })
 
-  if (!res.ok) {
-    throw new Error("Failed to delete conversation")
-  }
-
+  await parseApiResponse(res)
   return true
 }

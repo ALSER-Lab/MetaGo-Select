@@ -1,22 +1,19 @@
 from ninja import Router, Schema
 from typing import Optional
 
-router = Router(tags=["Health"])
+router = Router(tags=["Health"], auth=None)
 
 
-class HealthCheckApi:
+class HealthOutput(Schema):
+    success: bool
+    data: dict
+    error: Optional[dict] = None
 
-    class OutputSerializer(Schema):
-        success: bool
-        data: dict
-        error: Optional[dict] = None
 
-    @router.get("/", response=OutputSerializer)
-    def get(self, request):
-        return {
-            "success": True,
-            "data": {
-                "status": "ok"
-            },
-            "error": None
-        }
+@router.get("/", response=HealthOutput)
+def health_check(request):
+    return {
+        "success": True,
+        "data": {"status": "ok"},
+        "error": None,
+    }

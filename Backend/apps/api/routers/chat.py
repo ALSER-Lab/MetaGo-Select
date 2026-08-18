@@ -1,10 +1,16 @@
 from ninja import Router, Schema
 from typing import Optional
-from django.http import HttpRequest
+import json
+
+from django.http import HttpRequest, StreamingHttpResponse
 
 from apps.messages.domain.services import ChatService
 from apps.conversations.domain.exceptions import ConversationNotFoundError
-from apps.messages.domain.exceptions import InvalidMessageContentError
+from apps.messages.domain.exceptions import (
+    InvalidMessageContentError,
+    LLMConfigurationError,
+    LLMProviderError,
+)
 
 router = Router(tags=["Chat"])
 
@@ -35,6 +41,8 @@ class ChatSendOutput(Schema):
         400: ChatSendOutput,
         401: ChatSendOutput,
         404: ChatSendOutput,
+        502: ChatSendOutput,
+        503: ChatSendOutput,
     },
 )
 def send_message(request: HttpRequest, payload: ChatSendInput):
@@ -105,3 +113,50 @@ def send_message(request: HttpRequest, payload: ChatSendInput):
                 "message": "Message content cannot be empty"
             }
         }
+
+    except LLMConfigurationError as exc:
+        return 503, {
+            "success": False,
+            "data": None,
+            "error": {"code": "NOT_CONFIGURED", "message": str(exc)},
+        }
+
+    except LLMProviderError as exc:
+        return 502, {
+            "success": False,
+            "data": None,
+            "error": {"code": "PROVIDER_ERROR", "message": str(exc)},
+        }
+
+
+@router.post("/stream")
+def stream_message(request: HttpRequest, payload: ChatSendInput):
+    """Stream newline-delimited JSON events for a chat response."""
+
+    def events():
+        try:
+            for delta in ChatService.stream_message(
+                user=request.user,
+                conversation_id=payload.conversation_id,
+                content=payload.message,
+            ):
+                yield json.dumps({"type": "delta", "content": delta}) + "\n"
+            yield json.dumps({"type": "done"}) + "\n"
+        except ConversationNotFoundError:
+            yield json.dumps(
+                {"type": "error", "message": "Conversation not found"}
+            ) + "\n"
+        except InvalidMessageContentError:
+            yield json.dumps(
+                {"type": "error", "message": "Message content cannot be empty"}
+            ) + "\n"
+        except (LLMConfigurationError, LLMProviderError) as exc:
+            yield json.dumps({"type": "error", "message": str(exc)}) + "\n"
+
+    response = StreamingHttpResponse(
+        events(),
+        content_type="application/x-ndjson",
+    )
+    response["Cache-Control"] = "no-cache"
+    response["X-Accel-Buffering"] = "no"
+    return response
