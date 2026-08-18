@@ -6,6 +6,14 @@ PUBLIC_HOST="${PUBLIC_HOST:-185.201.68.112}"
 PUBLIC_FRONTEND_PORT="${PUBLIC_FRONTEND_PORT:-42375}"
 PUBLIC_BACKEND_PORT="${PUBLIC_BACKEND_PORT:-42331}"
 
+# Keep deployment secrets outside the repository while exporting them to
+# NextAuth. Public URL/backend values below deliberately override the file.
+if [ -f /workspace/frontend.env ]; then
+  set -a
+  source /workspace/frontend.env
+  set +a
+fi
+
 cd "$APP_ROOT/Backend"
 env \
   DJANGO_SETTINGS_MODULE=config.django.production \
