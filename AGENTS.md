@@ -137,9 +137,25 @@ git diff --check
 At the last full verification, backend tests, frontend tests, lint, TypeScript,
 and the production build passed.
 
-## Retired Vast.ai demo
+## Active Vast.ai demo
 
-A temporary demo was used for the final benchmark:
+A temporary public demo is running for user testing:
+
+```text
+Instance ID: 48040819
+Public URL: http://185.201.68.112:42375/login
+Backend URL: http://185.201.68.112:42331
+Approximate rate: $0.0534/hour (~$1.28/day)
+Started: 2026-08-18
+Demo login: demo@metago.local / MetaGoDemo-2026!
+```
+
+Keep this instance running until the user asks for shutdown. At shutdown, run
+`vastai destroy instance 48040819 -y` and verify that it no longer appears in
+`vastai show instances --raw`. The demo contains no OpenAI key or private
+dataset; Ollama and `llama3.2:3b` run inside the instance.
+
+A prior temporary demo was used for the final benchmark:
 
 ```text
 Former instance ID: 48034657
@@ -152,7 +168,7 @@ no longer expected to work and must not be presented as active. The demo
 contained no OpenAI key or private dataset; Ollama and `llama3.2:3b` ran inside
 the instance.
 
-The demo uses plain HTTP, not TLS. Never encourage uploading real human,
+The active demo uses plain HTTP, not TLS. Never encourage uploading real human,
 patient, confidential, or otherwise sensitive genomic data. Only synthetic or
 non-sensitive test inputs are appropriate.
 
