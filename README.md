@@ -22,7 +22,11 @@ and `OPENROUTER_API_KEY`. Build the database from the source CSVs, then run:
 ```bash
 cd Backend
 uv sync --frozen
-uv run python scripts/build_demo_database.py
+./scripts/download_ncbi_taxonomy.sh
+uv run python scripts/build_demo_database.py \
+  --scores /path/to/all_assemblies_reference_suitability_scores.csv \
+  --enrichment /path/to/comprehensive_reference_genomes_with_human_host_evidence.csv \
+  --taxonomy-dir data/taxonomy
 ```
 
 ```bash
@@ -89,7 +93,11 @@ evidence must not be interpreted as a clinical diagnosis or proof of causation.
 Evidence modes are recall controls rather than statistical confidence
 intervals. Strict keeps direct assembly annotations. Balanced adds close
 symptom concepts and labeled species-level candidates. Broad also adds related
-disease concepts. Every exported row includes `query_relevance_score`,
+disease concepts and lower-priority genus candidates derived from the NCBI
+taxonomy hierarchy. Family and order are exported for auditing but are not used
+for automatic expansion because they are too broad for the default workflow.
+The header slider changes the mode conversationally and reruns the query.
+Every exported row includes `query_relevance_score`,
 `query_match_basis`, `evidence_scope`, and the source evidence assemblies so a
 downstream workflow can audit why the candidate was retained.
 

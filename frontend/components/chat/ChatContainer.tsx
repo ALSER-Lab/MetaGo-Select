@@ -34,7 +34,14 @@ export default function ChatContainer({
 
   return (
     <div className="flex flex-col flex-1 relative">
-      {conversationId && <FilterStatus conversationId={conversationId} revision={messages.length} />}
+      {conversationId && (
+        <FilterStatus
+          conversationId={conversationId}
+          revision={messages.length}
+          disabled={isLoading}
+          onModeChange={(mode) => sendMessage(`Switch to ${mode} evidence.`)}
+        />
+      )}
 
       {/* Messages */}
       <div

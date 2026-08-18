@@ -206,8 +206,10 @@ class MetadataQueryService:
     COLUMNS = [
         "assembly", "scientific_name", "species_tax_id", "organism_group", "level",
         "reference_suitability_score", "reference_suitability_tier", "official_reference",
+        "genus_tax_id", "genus_name", "family_tax_id", "family_name", "order_tax_id", "order_name",
         "human_host_evidence", "diseases", "symptoms", "confidence_tiers", "evidence_scope",
-        "evidence_assemblies", "query_relevance_score", "query_match_basis", "selection_reason",
+        "evidence_assemblies", "evidence_tax_ids", "query_relevance_score", "query_match_basis",
+        "selection_reason",
     ]
 
     @classmethod
@@ -268,6 +270,7 @@ class MetadataQueryService:
             where.append("evidence_scope = 'direct_assembly'")
             where.append("coalesce(confidence_tiers, '') NOT LIKE '%inferred_low%'")
         elif mode == "balanced":
+            where.append("evidence_scope IN ('direct_assembly', 'species_inference', 'none')")
             where.append("(confidence_tiers IS NULL OR confidence_tiers LIKE '%direct%')")
 
         if count:
@@ -287,7 +290,7 @@ class MetadataQueryService:
                 score_parts.append("CASE WHEN lower(coalesce(diseases, '')) LIKE ? THEN 25 ELSE 0 END")
                 score_params.append(f"%{term}%")
             evidence_score = f"greatest(0, {', '.join(score_parts)})" if score_parts else "0"
-            score_sql = f"least(100, ({evidence_score}) + CASE evidence_scope WHEN 'direct_assembly' THEN 15 WHEN 'species_inference' THEN 5 ELSE 0 END)"
+            score_sql = f"least(100, ({evidence_score}) + CASE evidence_scope WHEN 'direct_assembly' THEN 15 WHEN 'species_inference' THEN 5 WHEN 'genus_inference' THEN -10 ELSE 0 END)"
             basis_conditions = []
             if exact_terms:
                 basis_conditions.append("WHEN " + " OR ".join("lower(coalesce(symptoms, '')) LIKE ?" for _ in exact_terms) + " THEN 'exact symptom evidence'")
@@ -361,7 +364,7 @@ class MetadataChatService:
             expansion_note = {
                 "strict": "exact, direct assembly evidence only",
                 "balanced": "exact and closely related evidence, including labeled species-level candidates",
-                "broad": "exact, related symptom, and related disease evidence for maximum recall",
+                "broad": "exact, related symptom, related disease, and lower-priority genus evidence for maximum recall",
             }[filters["confidence_mode"]]
             reply = (
                 f"Applied: **{'; '.join(changes) or 'updated conversational filters'}**.\n\n"

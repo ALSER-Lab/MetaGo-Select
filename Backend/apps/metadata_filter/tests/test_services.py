@@ -47,3 +47,15 @@ class FilterPlannerTests(SimpleTestCase):
             {**DEFAULT_FILTERS, "confidence_mode": "strict", "symptoms": ["cough"]}
         )
         self.assertIn("evidence_scope = 'direct_assembly'", sql)
+
+    def test_balanced_excludes_genus_inference(self):
+        sql, _ = MetadataQueryService.build_query(
+            {**DEFAULT_FILTERS, "confidence_mode": "balanced", "symptoms": ["cough"]}
+        )
+        self.assertIn("evidence_scope IN ('direct_assembly', 'species_inference', 'none')", sql)
+
+    def test_broad_keeps_genus_candidates_for_ranking(self):
+        sql, _ = MetadataQueryService.build_query(
+            {**DEFAULT_FILTERS, "confidence_mode": "broad", "symptoms": ["cough"]}
+        )
+        self.assertIn("WHEN 'genus_inference' THEN -10", sql)

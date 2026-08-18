@@ -53,6 +53,7 @@ docker-compose.override.yml
 *.docker
 Backend/data/*.duckdb
 Backend/data/*.duckdb.wal
+Backend/data/taxonomy/
 
 
 # ==============================
