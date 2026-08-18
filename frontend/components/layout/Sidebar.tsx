@@ -127,7 +127,7 @@ export default function Sidebar({
 
         {isOpen && (
           <h1 className="text-sm font-semibold tracking-wide text-black dark:text-white">
-            MetaGo
+            MetaGo Select
           </h1>
         )}
 

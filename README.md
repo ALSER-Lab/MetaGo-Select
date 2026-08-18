@@ -1,12 +1,13 @@
 # MetaGo-Select
 
-MetaGo-Select is a self-hosted AI chat workspace with a Next.js frontend,
-Django API, JWT authentication, conversation history, and streamed OpenAI
-responses.
+MetaGo-Select is a conversational genome-metadata filtering application. An
+LLM turns follow-up requests into a constrained filter plan; a deterministic,
+parameterized DuckDB query applies it to 2,072,992 assembly records. The UI
+preserves filter state, shows ranked previews, and exports results as CSV.
 
 ## Quick start with Docker
 
-Requirements: Docker Desktop and an OpenAI API key.
+Requirements: Docker Desktop, an OpenRouter API key, and the demo DuckDB file.
 
 ```bash
 git clone https://github.com/ALSER-Lab/MetaGo-Select.git
@@ -16,15 +17,23 @@ cp frontend/.env.example frontend/.env.local
 ```
 
 Replace `replace_this` in `Backend/.env` with strong values for `SECRET_KEY`
-and `OPENAI_API_KEY`. Then run:
+and `OPENROUTER_API_KEY`. Build the database from the source CSVs (skip this
+step if `Backend/data/metago_demo.duckdb` was provided):
 
 ```bash
 cd Backend
+uv sync --frozen
+./scripts/download_ncbi_taxonomy.sh
+uv run python scripts/build_demo_database.py \
+  --scores /path/to/all_assemblies_reference_suitability_scores.csv \
+  --enrichment /path/to/comprehensive_reference_genomes_with_human_host_evidence.csv \
+  --taxonomy-dir data/taxonomy
 docker compose up --build
 ```
 
 Open <http://localhost:3000>. Database migrations run automatically whenever
-the backend container starts.
+the backend container starts. Log in with `demo@metago.local` and
+`MetaGoDemo-2026`, or register a separate local account.
 
 On later restarts:
 
@@ -38,16 +47,20 @@ Stop foreground containers with `Ctrl+C`, or use `docker compose up -d` and
 
 ## Local development
 
-Backend:
+From the repository root, prepare and start the backend:
 
 ```bash
 cd Backend
 uv sync --frozen
 uv run python manage.py migrate
+DEMO_USER_EMAIL=demo@metago.local \
+DEMO_USER_PASSWORD=MetaGoDemo-2026 \
+uv run python manage.py create_demo_user
 uv run python manage.py runserver
 ```
 
-Frontend, in a second terminal:
+In a second terminal, start the frontend. For a non-Docker launch, change
+`BACKEND_URL` in `frontend/.env.local` to `http://127.0.0.1:8000` first:
 
 ```bash
 cd frontend
@@ -55,16 +68,46 @@ npm ci
 npm run dev
 ```
 
+Open <http://localhost:3000> and use the demo login above. A good smoke test is:
+
+1. `Use balanced evidence. Find human-associated cough candidates, top 100.`
+2. Move the coverage slider to **Broad**.
+3. Click **Download CSV** and confirm the latest filters appear in the export.
+
 ## Configuration
 
-Backend variables are documented in `Backend/.env.example`. The model defaults
-to `gpt-4o-mini` and can be changed with `OPENAI_MODEL`.
+Backend variables are documented in `Backend/.env.example`. The metadata
+planner defaults to `openai/gpt-4.1-mini` through OpenRouter and can be changed
+with `OPENROUTER_MODEL`. A limited parser is retained as a labeled fallback if
+the provider is unavailable.
 
 Frontend variables are documented in `frontend/.env.example`.
 `NEXT_PUBLIC_BACKEND_URL` is the URL used by the browser; `BACKEND_URL` is the
 container-internal URL used by NextAuth.
 
 Google OAuth is optional. Credentials login works without Google values.
+
+## Example conversations
+
+- `Show strict official complete reference genomes, top 50.`
+- `Include reference-like candidates with score at least 80.`
+- `Only organisms with human-host evidence and fever.`
+- `Now narrow that to Escherichia and export the CSV.`
+- `Use broad evidence and raise the limit to 500.`
+
+The score is for priority ranking, not a probability. Human-host and symptom
+evidence must not be interpreted as a clinical diagnosis or proof of causation.
+
+Evidence modes are recall controls rather than statistical confidence
+intervals. Strict keeps direct assembly annotations. Balanced adds close
+symptom concepts and labeled species-level candidates. Broad also adds related
+disease concepts and lower-priority genus candidates derived from the NCBI
+taxonomy hierarchy. Family and order are exported for auditing but are not used
+for automatic expansion because they are too broad for the default workflow.
+The header slider changes the mode conversationally and reruns the query.
+Every exported row includes `query_relevance_score`,
+`query_match_basis`, `evidence_scope`, and the source evidence assemblies so a
+downstream workflow can audit why the candidate was retained.
 
 ## Verification
 
@@ -78,6 +121,8 @@ npm run lint
 npm test
 npm run build
 ```
+
+Performance results are documented in [`BENCHMARKS.md`](BENCHMARKS.md).
 
 ## Production
 

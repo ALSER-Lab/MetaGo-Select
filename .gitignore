@@ -51,6 +51,9 @@ docker-compose.override.yml
 
 # Local Docker volumes
 *.docker
+Backend/data/*.duckdb
+Backend/data/*.duckdb.wal
+Backend/data/taxonomy/
 
 
 # ==============================

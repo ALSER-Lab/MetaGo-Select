@@ -5,6 +5,7 @@ import json
 from django.http import HttpRequest, StreamingHttpResponse
 
 from apps.messages.domain.services import ChatService
+from apps.metadata_filter.domain.services import MetadataChatService
 from apps.conversations.domain.exceptions import ConversationNotFoundError
 from apps.messages.domain.exceptions import (
     InvalidMessageContentError,
@@ -135,12 +136,12 @@ def stream_message(request: HttpRequest, payload: ChatSendInput):
 
     def events():
         try:
-            for delta in ChatService.stream_message(
+            reply = MetadataChatService.respond(
                 user=request.user,
                 conversation_id=payload.conversation_id,
                 content=payload.message,
-            ):
-                yield json.dumps({"type": "delta", "content": delta}) + "\n"
+            )
+            yield json.dumps({"type": "delta", "content": reply}) + "\n"
             yield json.dumps({"type": "done"}) + "\n"
         except ConversationNotFoundError:
             yield json.dumps(
@@ -150,7 +151,7 @@ def stream_message(request: HttpRequest, payload: ChatSendInput):
             yield json.dumps(
                 {"type": "error", "message": "Message content cannot be empty"}
             ) + "\n"
-        except (LLMConfigurationError, LLMProviderError) as exc:
+        except (LLMConfigurationError, LLMProviderError, RuntimeError) as exc:
             yield json.dumps({"type": "error", "message": str(exc)}) + "\n"
 
     response = StreamingHttpResponse(
