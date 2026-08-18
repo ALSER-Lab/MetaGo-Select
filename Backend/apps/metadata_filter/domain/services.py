@@ -32,6 +32,35 @@ DEMO_SYMPTOMS = {
     "nausea", "fatigue", "rash", "meningitis", "abdominal pain",
 }
 
+# Controlled query expansion keeps recall behavior auditable. These are search
+# concepts, not claims that every related term is equivalent to the symptom.
+SYMPTOM_CONCEPTS = {
+    "cough": {
+        "close": ["dry cough", "productive cough", "whooping cough", "breathing difficulties"],
+        "broad": ["respiratory infection", "pneumonia", "bronchitis", "bronchiolitis", "lung infection", "pulmonary"],
+    },
+    "fever": {
+        "close": ["high fever", "low-grade fever", "episodic fever", "chills"],
+        "broad": ["febrile", "pyrexia", "systemic infection", "sepsis"],
+    },
+    "diarrhea": {
+        "close": ["diarrhoea", "watery diarrhea", "bloody diarrhea", "loose stool"],
+        "broad": ["gastroenteritis", "enterocolitis", "intestinal infection"],
+    },
+    "vomiting": {
+        "close": ["emesis", "nausea and vomiting"],
+        "broad": ["gastroenteritis", "gastrointestinal infection"],
+    },
+    "headache": {
+        "close": ["head pain", "cephalalgia"],
+        "broad": ["meningitis", "brain inflammation", "neurologic infection"],
+    },
+    "rash": {
+        "close": ["exanthem", "skin rash", "erythema"],
+        "broad": ["dermatitis", "skin infection", "cutaneous"],
+    },
+}
+
 
 class FilterPlanner:
     """Conservative conversational parser; unknown intent triggers a question."""
@@ -177,8 +206,21 @@ class MetadataQueryService:
     COLUMNS = [
         "assembly", "scientific_name", "species_tax_id", "organism_group", "level",
         "reference_suitability_score", "reference_suitability_tier", "official_reference",
-        "human_host_evidence", "diseases", "symptoms", "confidence_tiers", "selection_reason",
+        "human_host_evidence", "diseases", "symptoms", "confidence_tiers", "evidence_scope",
+        "evidence_assemblies", "query_relevance_score", "query_match_basis", "selection_reason",
     ]
+
+    @classmethod
+    def expanded_terms(cls, symptom: str, mode: str) -> tuple[list[str], list[str]]:
+        exact = symptom.casefold().strip()
+        concept = SYMPTOM_CONCEPTS.get(exact, {})
+        symptom_terms = [exact]
+        disease_terms = []
+        if mode in {"balanced", "broad"}:
+            symptom_terms.extend(concept.get("close", []))
+        if mode == "broad":
+            disease_terms.extend(concept.get("broad", []))
+        return list(dict.fromkeys(symptom_terms)), list(dict.fromkeys(disease_terms))
 
     @classmethod
     def database_path(cls) -> Path:
@@ -202,20 +244,70 @@ class MetadataQueryService:
         for term in filters.get("organism_terms", []):
             where.append("lower(scientific_name) LIKE ?")
             params.append(f"%{term.casefold()}%")
-        for symptom in filters.get("symptoms", []):
-            where.append("lower(coalesce(symptoms, '')) LIKE ?")
-            params.append(f"%{symptom.casefold()}%")
         mode = filters.get("confidence_mode", "balanced")
+        exact_terms = []
+        symptom_terms = []
+        disease_terms = []
+        for symptom in filters.get("symptoms", []):
+            exact_terms.append(symptom.casefold().strip())
+            expanded_symptoms, expanded_diseases = cls.expanded_terms(symptom, mode)
+            symptom_terms.extend(expanded_symptoms)
+            disease_terms.extend(expanded_diseases)
+        symptom_terms = list(dict.fromkeys(symptom_terms))
+        disease_terms = list(dict.fromkeys(disease_terms))
+        if symptom_terms or disease_terms:
+            evidence_clauses = []
+            for term in symptom_terms:
+                evidence_clauses.append("lower(coalesce(symptoms, '')) LIKE ?")
+                params.append(f"%{term}%")
+            for term in disease_terms:
+                evidence_clauses.append("lower(coalesce(diseases, '')) LIKE ?")
+                params.append(f"%{term}%")
+            where.append(f"({' OR '.join(evidence_clauses)})")
         if mode == "strict":
+            where.append("evidence_scope = 'direct_assembly'")
             where.append("coalesce(confidence_tiers, '') NOT LIKE '%inferred_low%'")
         elif mode == "balanced":
             where.append("(confidence_tiers IS NULL OR confidence_tiers LIKE '%direct%')")
 
-        select = "count(*)" if count else ", ".join(cls.COLUMNS)
+        if count:
+            select = "count(*)"
+            score_params = []
+        else:
+            score_parts = []
+            score_params = []
+            for term in exact_terms:
+                score_parts.append("CASE WHEN lower(coalesce(symptoms, '')) LIKE ? THEN 75 ELSE 0 END")
+                score_params.append(f"%{term}%")
+            for term in symptom_terms:
+                if term not in exact_terms:
+                    score_parts.append("CASE WHEN lower(coalesce(symptoms, '')) LIKE ? THEN 45 ELSE 0 END")
+                    score_params.append(f"%{term}%")
+            for term in disease_terms:
+                score_parts.append("CASE WHEN lower(coalesce(diseases, '')) LIKE ? THEN 25 ELSE 0 END")
+                score_params.append(f"%{term}%")
+            evidence_score = f"greatest(0, {', '.join(score_parts)})" if score_parts else "0"
+            score_sql = f"least(100, ({evidence_score}) + CASE evidence_scope WHEN 'direct_assembly' THEN 15 WHEN 'species_inference' THEN 5 ELSE 0 END)"
+            basis_conditions = []
+            if exact_terms:
+                basis_conditions.append("WHEN " + " OR ".join("lower(coalesce(symptoms, '')) LIKE ?" for _ in exact_terms) + " THEN 'exact symptom evidence'")
+                score_params.extend(f"%{term}%" for term in exact_terms)
+            related = [term for term in symptom_terms if term not in exact_terms]
+            if related:
+                basis_conditions.append("WHEN " + " OR ".join("lower(coalesce(symptoms, '')) LIKE ?" for _ in related) + " THEN 'related symptom evidence'")
+                score_params.extend(f"%{term}%" for term in related)
+            if disease_terms:
+                basis_conditions.append("WHEN " + " OR ".join("lower(coalesce(diseases, '')) LIKE ?" for _ in disease_terms) + " THEN 'related disease evidence'")
+                score_params.extend(f"%{term}%" for term in disease_terms)
+            basis_sql = "CASE " + " ".join(basis_conditions) + " ELSE 'metadata constraints' END" if basis_conditions else "'metadata constraints'"
+            base_columns = [column for column in cls.COLUMNS if column not in {"query_relevance_score", "query_match_basis"}]
+            select = f"{', '.join(base_columns)}, {score_sql} AS query_relevance_score, {basis_sql} AS query_match_basis"
         sql = f"SELECT {select} FROM genome_metadata WHERE {' AND '.join(where)}"
         if not count:
-            sql += " ORDER BY official_reference DESC, reference_suitability_score DESC, assembly LIMIT ?"
-            params.append(filters.get("max_results", 100))
+            sql += " ORDER BY query_relevance_score DESC, official_reference DESC, reference_suitability_score DESC, assembly LIMIT ?"
+            score_params.extend(params)
+            score_params.append(filters.get("max_results", 100))
+            return sql, score_params
         return sql, params
 
     @classmethod
@@ -260,12 +352,21 @@ class MetadataChatService:
             session.last_result_count = count
             session.last_query_ms = elapsed
             preview = "\n".join(
-                f"{index}. `{row['assembly']}` — {row['scientific_name']} (score {row['reference_suitability_score']})"
+                f"{index}. `{row['assembly']}` — {row['scientific_name']} "
+                f"(reference score {row['reference_suitability_score']}; "
+                f"relevance {row['query_relevance_score']}; "
+                f"{row['query_match_basis']}; {row['evidence_scope'].replace('_', ' ')})"
                 for index, row in enumerate(rows[:5], 1)
             ) or "No records matched. Try broadening the evidence mode or lowering the score."
+            expansion_note = {
+                "strict": "exact, direct assembly evidence only",
+                "balanced": "exact and closely related evidence, including labeled species-level candidates",
+                "broad": "exact, related symptom, and related disease evidence for maximum recall",
+            }[filters["confidence_mode"]]
             reply = (
                 f"Applied: **{'; '.join(changes) or 'updated conversational filters'}**.\n\n"
                 f"Found **{count:,}** matching assemblies in **{elapsed:.1f} ms**; showing up to {filters['max_results']:,}.\n\n"
+                f"Evidence behavior: **{filters['confidence_mode']}** — {expansion_note}.\n\n"
                 f"{preview}\n\nUse **Download CSV** for the ranked accession list, or tell me what to narrow next."
             )
         reply += f"\n\n_Planner: {planner_source}_"

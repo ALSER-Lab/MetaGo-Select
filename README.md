@@ -86,6 +86,13 @@ Google OAuth is optional. Credentials login works without Google values.
 The score is for priority ranking, not a probability. Human-host and symptom
 evidence must not be interpreted as a clinical diagnosis or proof of causation.
 
+Evidence modes are recall controls rather than statistical confidence
+intervals. Strict keeps direct assembly annotations. Balanced adds close
+symptom concepts and labeled species-level candidates. Broad also adds related
+disease concepts. Every exported row includes `query_relevance_score`,
+`query_match_basis`, `evidence_scope`, and the source evidence assemblies so a
+downstream workflow can audit why the candidate was retained.
+
 ## Verification
 
 ```bash

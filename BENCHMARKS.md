@@ -7,13 +7,12 @@ with three representative prompts through OpenRouter using
 
 | Scenario | Matching rows | Median | p95 |
 | --- | ---: | ---: | ---: |
-| Unfiltered top 100 | 2,072,894 | 27.85 ms | 29.58 ms |
-| Official complete references | 133 | 8.26 ms | 8.55 ms |
-| Human-host evidence + fever | 44 | 8.19 ms | 8.54 ms |
-| High-quality candidates | 34,282 | 9.91 ms | 10.37 ms |
+| Balanced baseline, top 100 | 2,048,769 | 57.12 ms | 60.19 ms |
+| Official complete references | 133 | 10.63 ms | 11.04 ms |
+| Human-host evidence + fever | 1,589,691 | 897.11 ms | 909.89 ms |
+| High-quality candidates | 32,846 | 17.33 ms | 17.90 ms |
 
-LLM planning median: **1,942.54 ms** (individual requests: 2,828.23,
-1,583.68, and 1,942.54 ms). Repeat with:
+LLM planning median: **1,937.41 ms**. Repeat with:
 
 ```bash
 cd Backend
@@ -22,3 +21,7 @@ uv run python scripts/benchmark_metadata.py
 
 Counts are dataset- and filter-dependent. `reference_suitability_score` is a
 ranking heuristic, not a calibrated probability.
+
+Symptom queries now propagate explicitly labeled evidence to assemblies with
+the same species TaxID and record that scope in the export. Strict mode retains
+only direct assembly evidence; balanced and broad progressively increase recall.

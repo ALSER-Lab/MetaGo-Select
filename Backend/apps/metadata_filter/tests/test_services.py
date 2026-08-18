@@ -30,3 +30,20 @@ class FilterPlannerTests(SimpleTestCase):
         )
         self.assertNotIn(term, sql)
         self.assertIn(f"%{term.casefold()}%", params)
+
+    def test_balanced_cough_expands_related_symptoms(self):
+        symptom_terms, disease_terms = MetadataQueryService.expanded_terms("cough", "balanced")
+        self.assertIn("cough", symptom_terms)
+        self.assertIn("productive cough", symptom_terms)
+        self.assertEqual(disease_terms, [])
+
+    def test_broad_cough_adds_related_disease_terms(self):
+        symptom_terms, disease_terms = MetadataQueryService.expanded_terms("cough", "broad")
+        self.assertIn("breathing difficulties", symptom_terms)
+        self.assertIn("pneumonia", disease_terms)
+
+    def test_strict_requires_direct_assembly_evidence(self):
+        sql, _ = MetadataQueryService.build_query(
+            {**DEFAULT_FILTERS, "confidence_mode": "strict", "symptoms": ["cough"]}
+        )
+        self.assertIn("evidence_scope = 'direct_assembly'", sql)
