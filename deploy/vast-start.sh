@@ -16,6 +16,15 @@ fi
 
 cd "$APP_ROOT/Backend"
 env \
+  DEMO_USER_EMAIL="${DEMO_USER_EMAIL:-demo@metago.local}" \
+  DEMO_USER_PASSWORD="${DEMO_USER_PASSWORD:-MetaGoDemo-2026}" \
+  DJANGO_SETTINGS_MODULE=config.django.production \
+  DJANGO_ALLOWED_HOSTS="$PUBLIC_HOST,localhost,127.0.0.1" \
+  CORS_ALLOWED_ORIGINS="http://$PUBLIC_HOST:$PUBLIC_FRONTEND_PORT" \
+  METADATA_DATABASE_PATH="$APP_ROOT/Backend/data/metago_demo.duckdb" \
+  "$APP_ROOT/Backend/.venv/bin/python" manage.py create_demo_user
+
+env \
   DJANGO_SETTINGS_MODULE=config.django.production \
   DJANGO_ALLOWED_HOSTS="$PUBLIC_HOST,localhost,127.0.0.1" \
   CORS_ALLOWED_ORIGINS="http://$PUBLIC_HOST:$PUBLIC_FRONTEND_PORT" \
