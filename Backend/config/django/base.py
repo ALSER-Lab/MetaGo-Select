@@ -28,6 +28,13 @@ SECRET_KEY = os.getenv("SECRET_KEY", "unsafe-development-key")
 DEBUG = os.getenv("DEBUG") == "True"
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
+BIO_TEST_DATASET_DIR = os.getenv(
+    "BIO_TEST_DATASET_DIR",
+    str(Path.home() / "Downloads" / "Bio-Test" / "outputs"),
+)
+BIO_TEST_MAX_UPLOAD_MB = int(os.getenv("BIO_TEST_MAX_UPLOAD_MB", "50"))
+OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://127.0.0.1:11434")
+OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "llama3.2:3b")
 
 ALLOWED_HOSTS = [
     host.strip()

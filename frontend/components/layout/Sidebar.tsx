@@ -153,8 +153,9 @@ export default function Sidebar({
 
         <SidebarButton
           icon={<Search size={18} />}
-          label="Search"
+          label="Genomic Research"
           isOpen={isOpen}
+          onClick={() => router.push("/research")}
         />
 
         <SidebarButton

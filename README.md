@@ -79,6 +79,13 @@ npm test
 npm run build
 ```
 
+## Genomic search experiment
+
+The `experiment/evo2-fastq-fuzzy-classifier` branch includes a research-only
+interface at `/research` for comparing metadata-guided candidate ranking
+methods. It references the external Bio-Test outputs without copying them into
+the repository. See [`docs/GENOMIC_SEARCH_EXPERIMENT.md`](docs/GENOMIC_SEARCH_EXPERIMENT.md).
+
 ## Production
 
 `Backend/docker-compose.production.yml` uses Gunicorn, production Django
