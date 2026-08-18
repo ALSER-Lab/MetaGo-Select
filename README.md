@@ -1,12 +1,13 @@
 # MetaGo-Select
 
-MetaGo-Select is a self-hosted AI chat workspace with a Next.js frontend,
-Django API, JWT authentication, conversation history, and streamed OpenAI
-responses.
+MetaGo-Select is a conversational genome-metadata filtering application. An
+LLM turns follow-up requests into a constrained filter plan; a deterministic,
+parameterized DuckDB query applies it to 2,072,992 assembly records. The UI
+preserves filter state, shows ranked previews, and exports results as CSV.
 
 ## Quick start with Docker
 
-Requirements: Docker Desktop and an OpenAI API key.
+Requirements: Docker Desktop, an OpenRouter API key, and the demo DuckDB file.
 
 ```bash
 git clone https://github.com/ALSER-Lab/MetaGo-Select.git
@@ -16,7 +17,13 @@ cp frontend/.env.example frontend/.env.local
 ```
 
 Replace `replace_this` in `Backend/.env` with strong values for `SECRET_KEY`
-and `OPENAI_API_KEY`. Then run:
+and `OPENROUTER_API_KEY`. Build the database from the source CSVs, then run:
+
+```bash
+cd Backend
+uv sync --frozen
+uv run python scripts/build_demo_database.py
+```
 
 ```bash
 cd Backend
@@ -57,14 +64,27 @@ npm run dev
 
 ## Configuration
 
-Backend variables are documented in `Backend/.env.example`. The model defaults
-to `gpt-4o-mini` and can be changed with `OPENAI_MODEL`.
+Backend variables are documented in `Backend/.env.example`. The metadata
+planner defaults to `openai/gpt-4.1-mini` through OpenRouter and can be changed
+with `OPENROUTER_MODEL`. A limited parser is retained as a labeled fallback if
+the provider is unavailable.
 
 Frontend variables are documented in `frontend/.env.example`.
 `NEXT_PUBLIC_BACKEND_URL` is the URL used by the browser; `BACKEND_URL` is the
 container-internal URL used by NextAuth.
 
 Google OAuth is optional. Credentials login works without Google values.
+
+## Example conversations
+
+- `Show strict official complete reference genomes, top 50.`
+- `Include reference-like candidates with score at least 80.`
+- `Only organisms with human-host evidence and fever.`
+- `Now narrow that to Escherichia and export the CSV.`
+- `Use broad evidence and raise the limit to 500.`
+
+The score is for priority ranking, not a probability. Human-host and symptom
+evidence must not be interpreted as a clinical diagnosis or proof of causation.
 
 ## Verification
 
@@ -78,6 +98,8 @@ npm run lint
 npm test
 npm run build
 ```
+
+Performance results are documented in [`BENCHMARKS.md`](BENCHMARKS.md).
 
 ## Production
 

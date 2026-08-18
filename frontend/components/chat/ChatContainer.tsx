@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react"
 import { useChat } from "@/hooks/useChat"
 import MessageBubble from "./MessageBubble"
 import ChatInput from "./ChatInput"
+import FilterStatus from "./FilterStatus"
 
 export default function ChatContainer({
   conversationId
@@ -33,6 +34,7 @@ export default function ChatContainer({
 
   return (
     <div className="flex flex-col flex-1 relative">
+      {conversationId && <FilterStatus conversationId={conversationId} revision={messages.length} />}
 
       {/* Messages */}
       <div
@@ -49,12 +51,20 @@ export default function ChatContainer({
 
           {!isHistoryLoading && messages.length === 0 && (
             <div className="flex flex-col items-center justify-center text-neutral-500 dark:text-neutral-400 mt-32 space-y-2">
-              <h2 className="text-lg font-medium">
-                Start a conversation
+              <h2 className="text-lg font-medium text-neutral-900 dark:text-white">
+                Explore genome metadata
               </h2>
               <p className="text-sm">
-                Ask MetaGo anything
+                Describe the organisms, symptoms, evidence level, or assembly quality you need.
               </p>
+              <div className="mt-5 grid max-w-2xl gap-2 text-left text-xs sm:grid-cols-2">
+                {[
+                  "Strict human-associated references with fever",
+                  "Broad results for diarrhea, top 50",
+                  "Only complete genomes with score above 80",
+                  "Organism name contains Campylobacter"
+                ].map(example => <button key={example} onClick={() => sendMessage(example)} className="rounded-xl border border-neutral-200 p-3 hover:bg-neutral-100 dark:border-neutral-800 dark:hover:bg-neutral-900">{example}</button>)}
+              </div>
             </div>
           )}
 
