@@ -17,7 +17,8 @@ cp frontend/.env.example frontend/.env.local
 ```
 
 Replace `replace_this` in `Backend/.env` with strong values for `SECRET_KEY`
-and `OPENROUTER_API_KEY`. Build the database from the source CSVs, then run:
+and `OPENROUTER_API_KEY`. Build the database from the source CSVs (skip this
+step if `Backend/data/metago_demo.duckdb` was provided):
 
 ```bash
 cd Backend
@@ -27,15 +28,12 @@ uv run python scripts/build_demo_database.py \
   --scores /path/to/all_assemblies_reference_suitability_scores.csv \
   --enrichment /path/to/comprehensive_reference_genomes_with_human_host_evidence.csv \
   --taxonomy-dir data/taxonomy
-```
-
-```bash
-cd Backend
 docker compose up --build
 ```
 
 Open <http://localhost:3000>. Database migrations run automatically whenever
-the backend container starts.
+the backend container starts. Log in with `demo@metago.local` and
+`MetaGoDemo-2026`, or register a separate local account.
 
 On later restarts:
 
@@ -49,22 +47,32 @@ Stop foreground containers with `Ctrl+C`, or use `docker compose up -d` and
 
 ## Local development
 
-Backend:
+From the repository root, prepare and start the backend:
 
 ```bash
 cd Backend
 uv sync --frozen
 uv run python manage.py migrate
+DEMO_USER_EMAIL=demo@metago.local \
+DEMO_USER_PASSWORD=MetaGoDemo-2026 \
+uv run python manage.py create_demo_user
 uv run python manage.py runserver
 ```
 
-Frontend, in a second terminal:
+In a second terminal, start the frontend. For a non-Docker launch, change
+`BACKEND_URL` in `frontend/.env.local` to `http://127.0.0.1:8000` first:
 
 ```bash
 cd frontend
 npm ci
 npm run dev
 ```
+
+Open <http://localhost:3000> and use the demo login above. A good smoke test is:
+
+1. `Use balanced evidence. Find human-associated cough candidates, top 100.`
+2. Move the coverage slider to **Broad**.
+3. Click **Download CSV** and confirm the latest filters appear in the export.
 
 ## Configuration
 
