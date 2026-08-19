@@ -1,5 +1,6 @@
 from django.http import HttpRequest, JsonResponse, StreamingHttpResponse
 from django.utils import timezone
+from django.db import transaction
 from django.conf import settings
 import duckdb
 import re
@@ -7,9 +8,10 @@ from pathlib import Path
 from ninja import File, Form, Router, Schema, UploadedFile
 
 from apps.conversations.domain.services import ConversationService
-from apps.metadata_filter.domain.generic import DatasetImportService, GenericQueryService, quote_identifier
+from apps.metadata_filter.domain.generic import DatasetImportService, GenericQueryService, locked_duckdb, quote_identifier
 from apps.metadata_filter.domain.enrichment import EnrichmentService, catalog, serialize_job
 from apps.metadata_filter.models import DatasetProfile, EnrichmentJob, FilterSession
+from apps.metadata_filter.tasks import enqueue_enrichment
 
 router = Router(tags=["Datasets"])
 
@@ -23,9 +25,22 @@ class BindInput(Schema):
 
 
 class EnrichmentInput(Schema):
-    source_column_id: int
-    identifier_type: str
+    source_column_id: int | None = None
+    identifier_type: str | None = None
+    identifier_mappings: list[dict] | None = None
     packs: list[str]
+    relationship_policy: str = "preferred"
+
+
+def resolve_mappings(dataset: DatasetProfile, payload: EnrichmentInput):
+    raw = payload.identifier_mappings or ([{"column_id": payload.source_column_id, "identifier_type": payload.identifier_type}] if payload.source_column_id and payload.identifier_type else [])
+    mappings = []
+    for priority, item in enumerate(raw):
+        column = dataset.columns.get(id=int(item["column_id"]))
+        mappings.append({"column": column, "identifier_type": str(item["identifier_type"]), "priority": priority})
+    if not mappings:
+        raise ValueError("Confirm at least one identifier mapping")
+    return mappings
 
 
 def serialize(dataset: DatasetProfile, *, include_columns=True):
@@ -68,6 +83,12 @@ def built_in_catalog(request: HttpRequest):
     }, "error": None}
 
 
+@router.get("/jobs/enrichment")
+def recent_enrichment_jobs(request: HttpRequest):
+    jobs = EnrichmentJob.objects.filter(dataset__owner=request.user).select_related("dataset").order_by("-updated_at")[:25]
+    return {"success": True, "data": [serialize_job(job) for job in jobs], "error": None}
+
+
 @router.post("/upload")
 def upload_dataset(request: HttpRequest, name: Form[str], file: File[UploadedFile]):
     try:
@@ -86,10 +107,9 @@ def enrichment_catalog(request: HttpRequest, dataset_id: str):
 @router.post("/{dataset_id}/enrichment/preview")
 def preview_enrichment(request: HttpRequest, dataset_id: str, payload: EnrichmentInput):
     dataset = DatasetProfile.objects.get(id=dataset_id, owner=request.user)
-    source_column = dataset.columns.get(id=payload.source_column_id)
     try:
-        data = EnrichmentService.preview(dataset, source_column, payload.identifier_type, payload.packs)
-    except ValueError as exc:
+        data = EnrichmentService.preview(dataset, resolve_mappings(dataset, payload), payload.packs, payload.relationship_policy)
+    except (ValueError, KeyError, TypeError) as exc:
         return JsonResponse({"success": False, "data": None, "error": {"code": "INVALID_ENRICHMENT", "message": str(exc)}}, status=400)
     return {"success": True, "data": data, "error": None}
 
@@ -103,10 +123,10 @@ def remove_enrichment(request: HttpRequest, dataset_id: str):
 @router.post("/{dataset_id}/enrichment/jobs")
 def start_enrichment(request: HttpRequest, dataset_id: str, payload: EnrichmentInput):
     dataset = DatasetProfile.objects.get(id=dataset_id, owner=request.user)
-    source_column = dataset.columns.get(id=payload.source_column_id)
     try:
-        job = EnrichmentService.start(dataset, source_column, payload.identifier_type, payload.packs)
-    except ValueError as exc:
+        job = EnrichmentService.start(dataset, resolve_mappings(dataset, payload), payload.packs, payload.relationship_policy)
+        transaction.on_commit(lambda: enqueue_enrichment(str(job.id)))
+    except (ValueError, KeyError, TypeError) as exc:
         return JsonResponse({"success": False, "data": None, "error": {"code": "INVALID_ENRICHMENT", "message": str(exc)}}, status=400)
     return {"success": True, "data": serialize_job(job), "error": None}
 
@@ -125,11 +145,38 @@ def advance_enrichment(request: HttpRequest, dataset_id: str, job_id: str):
     return {"success": True, "data": serialize_job(EnrichmentService.advance(job)), "error": None}
 
 
+@router.post("/{dataset_id}/enrichment/jobs/{job_id}/cancel")
+def cancel_enrichment(request: HttpRequest, dataset_id: str, job_id: str):
+    job = EnrichmentJob.objects.get(id=job_id, dataset_id=dataset_id, dataset__owner=request.user)
+    if job.status in {"queued", "running"}:
+        job.status = "canceled"
+        job.current_stage = "Canceled by user"
+        job.save(update_fields=["status", "current_stage", "updated_at"])
+    return {"success": True, "data": serialize_job(job), "error": None}
+
+
+@router.post("/{dataset_id}/enrichment/jobs/{job_id}/retry")
+def retry_enrichment(request: HttpRequest, dataset_id: str, job_id: str):
+    job = EnrichmentJob.objects.get(id=job_id, dataset_id=dataset_id, dataset__owner=request.user)
+    if job.status not in {"failed", "canceled"}:
+        return JsonResponse({"success": False, "data": None, "error": {"code": "JOB_NOT_RETRYABLE", "message": "Only failed or canceled jobs can be retried."}}, status=409)
+    job.status = "queued"
+    job.current_stage = "Queued for retry"
+    job.error_message = ""
+    job.save(update_fields=["status", "current_stage", "error_message", "updated_at"])
+    transaction.on_commit(lambda: enqueue_enrichment(str(job.id)))
+    return {"success": True, "data": serialize_job(job), "error": None}
+
+
 @router.delete("/{dataset_id}")
 def delete_dataset(request: HttpRequest, dataset_id: str):
     dataset = DatasetProfile.objects.get(id=dataset_id, owner=request.user)
-    with duckdb.connect(settings.GENERIC_DATA_DATABASE_PATH) as connection:
+    with locked_duckdb() as connection:
         connection.execute(f"DROP TABLE IF EXISTS {quote_identifier(dataset.storage_table)}")
+    # EnrichmentJob.source_column intentionally protects provenance columns from
+    # accidental deletion. Explicit dataset deletion also explicitly removes
+    # that dataset's job history before Django cascades through its columns.
+    dataset.enrichment_jobs.all().delete()
     dataset.delete()
     return {"success": True, "data": None, "error": None}
 

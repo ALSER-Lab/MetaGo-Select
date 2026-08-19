@@ -33,9 +33,11 @@ saved column semantics, exact filter plan, match count, and generation time.
 
 ## Optional genomic enrichment
 
-Uploaded datasets with an NCBI assembly accession or species TaxID column can
-be enriched from the local curated MetaGo catalog. Open a dataset, choose
-**Enrich dataset**, confirm which column contains the identifier, and select
+Uploaded datasets can map more than one identifier column. MetaGo recognizes
+NCBI assembly accessions, species TaxIDs, BioSample accessions, BioProject
+accessions, and SRA run accessions. Installed packs are enabled only when they
+support at least one confirmed identifier. Open a dataset, choose **Enrich
+dataset**, confirm the suggested primary and fallback identifiers, and select
 any combination of these packs:
 
 - organism identity;
@@ -45,9 +47,11 @@ any combination of these packs:
 - evidence provenance.
 
 Before any columns are added, **Preview matches** reports exact matched and
-unmatched row counts, example unmatched identifiers, and the number of fields
-that will be created. Detected mappings are shown as one plain-language
-sentence; the raw column/type selectors stay under **Change mapping**. A
+unmatched row counts, coverage for each identifier, identifier disagreements,
+example unmatched identifiers, and the number of fields that will be created.
+Identifiers are tried in the displayed priority order, so an exact assembly
+accession can be primary and species TaxID can fill otherwise-unmatched rows.
+The raw column/type selectors stay under **Change mappings**. A
 completed enrichment can be refreshed from a new preview or removed entirely,
 without touching the originally uploaded fields.
 
@@ -59,16 +63,49 @@ scope and must not be treated as diagnoses. Completed jobs, matched-row counts,
 added fields, row-level match method, source SHA-256, source identifiers, and selected packs are included in the
 dataset provenance manifest.
 
+Enrichment runs in a server-side Celery worker backed by Redis, so it continues
+if the browser closes. The interface polls durable job state and can cancel a
+queued job or stop a running job after its current pack. Transient NCBI
+responses (`429` and common `5xx` statuses) use bounded exponential backoff.
+Assembly, BioSample-to-assembly, BioProject-to-assembly, and
+SRA-to-assembly resolutions are cached for the configured retention period.
+
 Uploaded-dataset chats show active conditions and priority sorting as removable
 chips. Removing a chip immediately reruns the deterministic query, making the
 LLM-generated plan visible and editable without another prompt.
 
-This first pack provider is deliberately local so the Docker demo is
-reproducible and does not depend on third-party API availability. The pack
-catalog and execution service provide the extension point for future NCBI,
-CARD, InterPro, virulence, mobile-element, and other providers. Sequence-based
-packs will require explicit genome downloads and are not represented as simple
-metadata lookups.
+The built-in pack provider is deliberately local so the Docker demo remains
+usable without third-party API availability. MetaGo is a metadata selection
+application: it may consume documented annotations from external providers,
+but downloading or analyzing genome/protein sequences belongs to the separate
+downstream pipeline.
+
+### Independent enrichment providers
+
+The enrichment catalog now distinguishes providers instead of presenting every
+pack as though it were an independent source:
+
+- **MetaGo local catalog** supplies the five reproducible local packs above.
+- **NCBI Datasets v2 (live)** retrieves current Assembly and BioSample records
+  directly from NCBI in documented batches of at most 100 accessions. It adds
+  `ncbi_*` fields for organism identity, assembly status and statistics,
+  BioProject/BioSample accessions, host and collection context, sequencing and
+  assembly methods, CheckM/BUSCO values, and annotation/gene counts.
+
+Live NCBI results are cached for seven days by default and include retrieval
+time and source URL. Configure `NCBI_API_KEY` optionally and adjust
+`NCBI_CACHE_DAYS` or `NCBI_ENRICHMENT_MAX_IDENTIFIERS` in `Backend/.env`.
+The default job limit is 10,000 unique accessions to prevent an accidental
+unbounded external request. NCBI availability and its submitted BioSample
+metadata quality remain external constraints.
+
+The current local packs accept assembly accessions and species TaxIDs. The live
+NCBI pack accepts assembly, BioSample, BioProject, and SRA run accessions. For
+one-to-many relationships it preserves the uploaded row, records the complete
+ranked accession list and match count, and selects one scalar metadata record
+deterministically: reference category, then RefSeq, current status, and assembly
+completeness. This policy is written into `ncbi_resolution_policy` rather than
+silently discarding alternate assemblies.
 
 For a quick demonstration, upload
 [`examples/demo_genome_metadata.csv`](examples/demo_genome_metadata.csv). The
@@ -120,7 +157,10 @@ docker compose up --build
 ```
 
 Open <http://localhost:3000>. Database migrations run automatically whenever
-the backend container starts. Log in with `demo@metago.local` and
+the backend container starts. Docker uses PostgreSQL for concurrent application
+state, Redis/Celery for durable background jobs, a shared locked DuckDB volume
+for uploaded tables, Gunicorn for Django, and the standalone production Next.js
+server. Both application images run as non-root users. Log in with `demo@metago.local` and
 `MetaGoDemo-2026`, or register a separate local account.
 
 On later restarts:
@@ -132,6 +172,27 @@ docker compose up
 
 Stop foreground containers with `Ctrl+C`, or use `docker compose up -d` and
 `docker compose down` for background operation.
+
+Named volumes preserve PostgreSQL, Redis, and uploaded DuckDB data across
+ordinary `docker compose down`/`up` cycles. `docker compose down -v` deletes
+those volumes and therefore deletes application data. The former local
+`Backend/db.sqlite3` file is not deleted automatically and remains available as
+a rollback artifact when upgrading an older checkout.
+
+Back up both stores while the worker and backend are stopped:
+
+```bash
+cd Backend
+docker compose stop backend worker
+docker compose exec -T postgres pg_dump -U metago metago > metago-postgres.sql
+docker compose cp backend:/app/runtime/user_datasets.duckdb ./metago-user-datasets.duckdb
+docker compose start backend worker
+```
+
+The included compose file intentionally serves plain HTTP on localhost. For a
+public deployment, terminate TLS at a reverse proxy, configure the real allowed
+host, CORS origin, `NEXTAUTH_URL`, and backend URL, and leave HTTPS redirection
+and HSTS enabled as documented in `Backend/.env.example`.
 
 ## Local development
 
@@ -168,6 +229,11 @@ Backend variables are documented in `Backend/.env.example`. The metadata
 planner defaults to `openai/gpt-4.1-mini` through OpenRouter and can be changed
 with `OPENROUTER_MODEL`. A limited parser is retained as a labeled fallback if
 the provider is unavailable.
+
+The **Recent enrichment jobs** panel shows queued, running, completed, failed,
+and canceled work. Failed or canceled jobs can be retried without repeating
+packs already committed. `/api/v1/health/` checks process liveness;
+`/api/v1/health/ready` verifies PostgreSQL and Redis readiness.
 
 Frontend variables are documented in `frontend/.env.example`.
 `NEXT_PUBLIC_BACKEND_URL` is the URL used by the browser; `BACKEND_URL` is the

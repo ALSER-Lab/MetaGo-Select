@@ -34,7 +34,7 @@ export type BuiltInCatalog = {
 export type EnrichmentJob = {
   id: string
   dataset_id: string
-  status: "queued" | "running" | "complete" | "failed"
+  status: "queued" | "running" | "complete" | "failed" | "reverted" | "canceled"
   progress: number
   current_stage: string
   packs: string[]
@@ -44,13 +44,21 @@ export type EnrichmentJob = {
   error_message: string
   source_name: string
   source_sha256: string
+  identifier_mappings: IdentifierMapping[]
+  relationship_policy: "preferred" | "unique_only"
+  dataset_name: string
+  updated_at: string
 }
 
 export type EnrichmentCatalog = {
   identifier_columns: { id: number; name: string; suggested_identifiers: string[] }[]
   detected_identifier_types: string[]
-  packs: { key: string; name: string; description: string; compatible: boolean; fields: string[]; source: string; cost: string }[]
+  inferred_row_entity: string
+  recommended_mappings: IdentifierMapping[]
+  packs: { key: string; name: string; description: string; compatible: boolean; fields: string[]; source: string; provider: string; identifiers: string[]; cost: string }[]
 }
+
+export type IdentifierMapping = { column_id: number; column_name: string; identifier_type: string }
 
 export type EnrichmentPreview = {
   total_rows: number
@@ -59,6 +67,8 @@ export type EnrichmentPreview = {
   unmatched_examples: string[]
   fields: string[]
   packs: string[]
+  provider_coverage?: Record<string, number>
+  conflicting_rows: number
 }
 
 async function authHeaders() {
@@ -116,20 +126,20 @@ export async function getEnrichmentCatalog(datasetId: string) {
   return parseApiResponse<EnrichmentCatalog>(response)
 }
 
-export async function startEnrichment(datasetId: string, sourceColumnId: number, identifierType: string, packs: string[]) {
+export async function startEnrichment(datasetId: string, identifierMappings: IdentifierMapping[], packs: string[], relationshipPolicy: "preferred" | "unique_only") {
   const response = await fetch(`${API_BASE_URL}/api/v1/datasets/${datasetId}/enrichment/jobs`, {
     method: "POST",
     headers: { ...(await authHeaders()), "Content-Type": "application/json" },
-    body: JSON.stringify({ source_column_id: sourceColumnId, identifier_type: identifierType, packs })
+    body: JSON.stringify({ identifier_mappings: identifierMappings, packs, relationship_policy: relationshipPolicy })
   })
   return parseApiResponse<EnrichmentJob>(response)
 }
 
-export async function previewEnrichment(datasetId: string, sourceColumnId: number, identifierType: string, packs: string[]) {
+export async function previewEnrichment(datasetId: string, identifierMappings: IdentifierMapping[], packs: string[], relationshipPolicy: "preferred" | "unique_only") {
   const response = await fetch(`${API_BASE_URL}/api/v1/datasets/${datasetId}/enrichment/preview`, {
     method: "POST",
     headers: { ...(await authHeaders()), "Content-Type": "application/json" },
-    body: JSON.stringify({ source_column_id: sourceColumnId, identifier_type: identifierType, packs })
+    body: JSON.stringify({ identifier_mappings: identifierMappings, packs, relationship_policy: relationshipPolicy })
   })
   return parseApiResponse<EnrichmentPreview>(response)
 }
@@ -144,4 +154,24 @@ export async function advanceEnrichment(datasetId: string, jobId: string) {
     method: "POST", headers: await authHeaders()
   })
   return parseApiResponse<EnrichmentJob>(response)
+}
+
+export async function getEnrichmentJob(datasetId: string, jobId: string) {
+  const response = await fetch(`${API_BASE_URL}/api/v1/datasets/${datasetId}/enrichment/jobs/${jobId}`, { headers: await authHeaders() })
+  return parseApiResponse<EnrichmentJob>(response)
+}
+
+export async function cancelEnrichment(datasetId: string, jobId: string) {
+  const response = await fetch(`${API_BASE_URL}/api/v1/datasets/${datasetId}/enrichment/jobs/${jobId}/cancel`, { method: "POST", headers: await authHeaders() })
+  return parseApiResponse<EnrichmentJob>(response)
+}
+
+export async function retryEnrichment(datasetId: string, jobId: string) {
+  const response = await fetch(`${API_BASE_URL}/api/v1/datasets/${datasetId}/enrichment/jobs/${jobId}/retry`, { method: "POST", headers: await authHeaders() })
+  return parseApiResponse<EnrichmentJob>(response)
+}
+
+export async function listEnrichmentJobs() {
+  const response = await fetch(`${API_BASE_URL}/api/v1/datasets/jobs/enrichment`, { headers: await authHeaders() })
+  return parseApiResponse<EnrichmentJob[]>(response)
 }

@@ -39,6 +39,15 @@ GENERIC_DATA_DATABASE_PATH = os.getenv(
 )
 DATASET_UPLOAD_MAX_BYTES = int(os.getenv("DATASET_UPLOAD_MAX_BYTES", str(1024 * 1024 * 1024)))
 DATASET_MAX_COLUMNS = int(os.getenv("DATASET_MAX_COLUMNS", "500"))
+NCBI_DATASETS_API_URL = os.getenv("NCBI_DATASETS_API_URL", "https://api.ncbi.nlm.nih.gov/datasets/v2")
+NCBI_API_KEY = os.getenv("NCBI_API_KEY", "")
+NCBI_ENRICHMENT_MAX_IDENTIFIERS = int(os.getenv("NCBI_ENRICHMENT_MAX_IDENTIFIERS", "10000"))
+NCBI_CACHE_DAYS = int(os.getenv("NCBI_CACHE_DAYS", "7"))
+CELERY_BROKER_URL = os.getenv("CELERY_BROKER_URL", "redis://redis:6379/0")
+CELERY_TASK_ACKS_LATE = True
+CELERY_TASK_REJECT_ON_WORKER_LOST = True
+CELERY_WORKER_PREFETCH_MULTIPLIER = 1
+CELERY_TASK_TRACK_STARTED = True
 
 ALLOWED_HOSTS = [
     host.strip()
@@ -166,12 +175,21 @@ ACCOUNT_ADAPTER = "apps.users.adapters.CustomAccountAdapter"
 # Database
 # https://docs.djangoproject.com/en/4.1/ref/settings/#databases
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+if os.getenv("POSTGRES_HOST"):
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.postgresql",
+            "NAME": os.getenv("POSTGRES_DB", "metago"),
+            "USER": os.getenv("POSTGRES_USER", "metago"),
+            "PASSWORD": os.getenv("POSTGRES_PASSWORD", ""),
+            "HOST": os.environ["POSTGRES_HOST"],
+            "PORT": os.getenv("POSTGRES_PORT", "5432"),
+            "CONN_MAX_AGE": 60,
+            "CONN_HEALTH_CHECKS": True,
+        }
     }
-}
+else:
+    DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": BASE_DIR / "db.sqlite3"}}
 
 
 # Password validation

@@ -40,11 +40,13 @@ class DatasetColumn(models.Model):
 
 
 class EnrichmentJob(models.Model):
-    STATUS_CHOICES = [("queued", "Queued"), ("running", "Running"), ("complete", "Complete"), ("failed", "Failed"), ("reverted", "Reverted")]
+    STATUS_CHOICES = [("queued", "Queued"), ("running", "Running"), ("complete", "Complete"), ("failed", "Failed"), ("reverted", "Reverted"), ("canceled", "Canceled")]
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     dataset = models.ForeignKey(DatasetProfile, on_delete=models.CASCADE, related_name="enrichment_jobs")
     source_column = models.ForeignKey(DatasetColumn, on_delete=models.PROTECT, related_name="enrichment_jobs")
     identifier_type = models.CharField(max_length=30)
+    identifier_mappings = models.JSONField(default=list)
+    relationship_policy = models.CharField(max_length=30, default="preferred")
     packs = models.JSONField(default=list)
     completed_packs = models.JSONField(default=list)
     added_columns = models.JSONField(default=list)
@@ -57,6 +59,16 @@ class EnrichmentJob(models.Model):
     error_message = models.TextField(blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+
+
+class EnrichmentProviderCache(models.Model):
+    provider = models.CharField(max_length=80)
+    identifier = models.CharField(max_length=255)
+    payload = models.JSONField(default=dict)
+    fetched_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["provider", "identifier"], name="unique_enrichment_provider_identifier")]
 
 
 class FilterSession(models.Model):

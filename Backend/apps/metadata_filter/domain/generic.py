@@ -7,6 +7,8 @@ import json
 import re
 import time
 import uuid
+import fcntl
+from contextlib import contextmanager
 from pathlib import Path
 
 import duckdb
@@ -24,6 +26,20 @@ def quote_identifier(value: str) -> str:
 
 def quote_path(value: Path) -> str:
     return str(value.resolve()).replace("'", "''")
+
+
+@contextmanager
+def locked_duckdb(path=None, *, read_only=False):
+    database_path = Path(path or settings.GENERIC_DATA_DATABASE_PATH)
+    database_path.parent.mkdir(parents=True, exist_ok=True)
+    lock_path = database_path.with_suffix(database_path.suffix + ".lock")
+    with lock_path.open("a+") as lock_file:
+        fcntl.flock(lock_file.fileno(), fcntl.LOCK_SH if read_only else fcntl.LOCK_EX)
+        try:
+            with duckdb.connect(str(database_path), read_only=read_only) as connection:
+                yield connection
+        finally:
+            fcntl.flock(lock_file.fileno(), fcntl.LOCK_UN)
 
 
 class DatasetSemanticProfiler:
@@ -149,7 +165,7 @@ class DatasetImportService:
             database_path = Path(settings.GENERIC_DATA_DATABASE_PATH)
             database_path.parent.mkdir(parents=True, exist_ok=True)
             reader = "read_csv_auto" if profile.source_format == "csv" else "read_parquet"
-            with duckdb.connect(str(database_path)) as connection:
+            with locked_duckdb(database_path) as connection:
                 connection.execute(
                     f"CREATE TABLE {quote_identifier(table)} AS SELECT * FROM {reader}('{quote_path(source_path)}')"
                 )
@@ -185,7 +201,7 @@ class DatasetImportService:
             return profile
         except Exception as exc:
             try:
-                with duckdb.connect(str(Path(settings.GENERIC_DATA_DATABASE_PATH))) as connection:
+                with locked_duckdb() as connection:
                     connection.execute(f"DROP TABLE IF EXISTS {quote_identifier(table)}")
             except Exception:
                 pass
@@ -289,7 +305,7 @@ class GenericQueryService:
         start = time.perf_counter()
         query, params = cls.build_query(dataset, plan)
         count_query, count_params = cls.build_query(dataset, plan, include_limit=False)
-        with duckdb.connect(settings.GENERIC_DATA_DATABASE_PATH, read_only=True) as connection:
+        with locked_duckdb(read_only=True) as connection:
             count = connection.execute(f"SELECT count(*) FROM ({count_query}) selection", count_params).fetchone()[0]
             cursor = connection.execute(query, params)
             names = [item[0] for item in cursor.description]
@@ -299,14 +315,13 @@ class GenericQueryService:
     @classmethod
     def stream_csv(cls, dataset: DatasetProfile, plan: dict, *, all_matches: bool):
         query, params = cls.build_query(dataset, plan, include_limit=not all_matches)
-        connection = duckdb.connect(settings.GENERIC_DATA_DATABASE_PATH, read_only=True)
-        cursor = connection.execute(query, params)
-        names = [item[0] for item in cursor.description]
-        buffer = io.StringIO()
-        writer = csv.writer(buffer)
-        writer.writerow(names)
-        yield buffer.getvalue()
-        try:
+        with locked_duckdb(read_only=True) as connection:
+            cursor = connection.execute(query, params)
+            names = [item[0] for item in cursor.description]
+            buffer = io.StringIO()
+            writer = csv.writer(buffer)
+            writer.writerow(names)
+            yield buffer.getvalue()
             while True:
                 rows = cursor.fetchmany(2000)
                 if not rows:
@@ -315,8 +330,6 @@ class GenericQueryService:
                 buffer.truncate(0)
                 writer.writerows(rows)
                 yield buffer.getvalue()
-        finally:
-            connection.close()
 
 
 class GenericDatasetChatService:

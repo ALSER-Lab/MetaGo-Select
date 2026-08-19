@@ -14,7 +14,12 @@ RUN uv sync --frozen
 # Copy project files
 COPY . .
 
-RUN chmod +x /app/docker-entrypoint.sh
+RUN groupadd --system metago && useradd --system --gid metago --home-dir /app metago \
+    && mkdir -p /app/runtime /app/data/uploads \
+    && chown -R metago:metago /app \
+    && chmod +x /app/docker-entrypoint.sh
+
+USER metago
 
 EXPOSE 8000
 
