@@ -49,7 +49,13 @@ export default function EnrichmentPanel({ dataset, onComplete }: { dataset: Data
   function changeColumn(nextId: number) {
     setColumnId(nextId)
     const suggestion = catalog?.identifier_columns.find(column => column.id === nextId)?.suggested_identifiers[0]
-    if (suggestion) setIdentifierType(suggestion)
+    if (suggestion) changeIdentifierType(suggestion)
+    setPreview(null)
+  }
+
+  function changeIdentifierType(nextType: string) {
+    setIdentifierType(nextType)
+    setSelected(current => current.filter(key => catalog?.packs.find(pack => pack.key === key)?.identifiers.includes(nextType)))
     setPreview(null)
   }
 
@@ -78,17 +84,17 @@ export default function EnrichmentPanel({ dataset, onComplete }: { dataset: Data
       <label className="text-xs">Identifier column<select value={columnId ?? ""} onChange={event => changeColumn(Number(event.target.value))} className="mt-1 w-full rounded-lg border bg-white p-2 dark:border-neutral-700 dark:bg-neutral-900">
         <option value="">Choose a column</option>{catalog.identifier_columns.map(column => <option key={column.id} value={column.id}>{column.name}{column.suggested_identifiers.length ? " (detected)" : ""}</option>)}
       </select></label>
-      <label className="text-xs">Identifier meaning<select value={identifierType} onChange={event => { setIdentifierType(event.target.value); setPreview(null) }} className="mt-1 w-full rounded-lg border bg-white p-2 dark:border-neutral-700 dark:bg-neutral-900">
+      <label className="text-xs">Identifier meaning<select value={identifierType} onChange={event => changeIdentifierType(event.target.value)} className="mt-1 w-full rounded-lg border bg-white p-2 dark:border-neutral-700 dark:bg-neutral-900">
         <option value="assembly_accession">NCBI assembly accession (GCA/GCF)</option><option value="tax_id">NCBI species TaxID</option>
       </select></label>
     </div>}
     {!catalog.detected_identifier_types.length && <p className="mt-2 rounded-lg bg-amber-50 p-2 text-xs text-amber-800 dark:bg-amber-950/30 dark:text-amber-200">No identifier was confidently detected. Choose a column and tell MetaGo whether it contains assembly accessions or TaxIDs.</p>}
-    <div className="mt-3 flex items-center justify-between text-xs"><strong>Information to add</strong><span className="flex gap-2"><button type="button" onClick={() => { setSelected(catalog.packs.map(pack => pack.key)); setPreview(null) }} className="text-violet-700">Select all</button><button type="button" onClick={() => { setSelected([]); setPreview(null) }} className="text-neutral-500">Clear</button></span></div>
+    <div className="mt-3 flex items-center justify-between text-xs"><strong>Information to add</strong><span className="flex gap-2"><button type="button" onClick={() => { setSelected(catalog.packs.filter(pack => pack.identifiers.includes(identifierType)).map(pack => pack.key)); setPreview(null) }} className="text-violet-700">Select all compatible</button><button type="button" onClick={() => { setSelected([]); setPreview(null) }} className="text-neutral-500">Clear</button></span></div>
     <div className="mt-2 grid gap-2 md:grid-cols-2">
-      {catalog.packs.map(pack => <label key={pack.key} className="flex gap-2 rounded-lg border bg-white p-3 text-xs dark:border-neutral-800 dark:bg-neutral-900">
-        <input type="checkbox" checked={selected.includes(pack.key)} onChange={() => { setSelected(value => value.includes(pack.key) ? value.filter(key => key !== pack.key) : [...value, pack.key]); setPreview(null) }} />
-        <span><strong>{pack.name}</strong><span className="mt-0.5 block text-neutral-500">{pack.description}</span><span className="mt-1 block text-[10px] text-violet-600">{pack.cost} · {pack.fields.length} fields</span></span>
-      </label>)}
+      {catalog.packs.map(pack => { const compatible = pack.identifiers.includes(identifierType); return <label key={pack.key} className={`flex gap-2 rounded-lg border bg-white p-3 text-xs dark:border-neutral-800 dark:bg-neutral-900 ${compatible ? "" : "opacity-45"}`}>
+        <input type="checkbox" disabled={!compatible} checked={selected.includes(pack.key)} onChange={() => { setSelected(value => value.includes(pack.key) ? value.filter(key => key !== pack.key) : [...value, pack.key]); setPreview(null) }} />
+        <span><strong>{pack.name}</strong>{pack.provider !== "local_metago" && <span className="ml-1 rounded bg-green-100 px-1.5 py-0.5 text-[9px] uppercase text-green-800">Live provider</span>}<span className="mt-0.5 block text-neutral-500">{pack.description}</span><span className="mt-1 block text-[10px] text-violet-600">{pack.source} · {pack.cost} · {pack.fields.length} fields</span></span>
+      </label>})}
     </div>
     {preview && <div className="mt-3 rounded-lg border border-blue-200 bg-blue-50 p-3 text-xs text-blue-950 dark:border-blue-900 dark:bg-blue-950/40 dark:text-blue-100"><strong>Coverage preview</strong><p className="mt-1">{preview.matched_rows.toLocaleString()} of {preview.total_rows.toLocaleString()} rows match ({preview.total_rows ? Math.round(preview.matched_rows / preview.total_rows * 100) : 0}%). {preview.fields.length} fields will be added.</p>{preview.unmatched_examples.length > 0 && <p className="mt-1 opacity-70">Example unmatched IDs: {preview.unmatched_examples.join(", ")}</p>}</div>}
     {job && <div className="mt-3">

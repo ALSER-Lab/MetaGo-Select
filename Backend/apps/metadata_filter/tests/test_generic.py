@@ -170,3 +170,27 @@ class GenericDatasetTests(TestCase):
         with duckdb.connect(str(Path(self.temporary.name) / "datasets.duckdb"), read_only=True) as connection:
             columns = {row[0] for row in connection.execute(f'DESCRIBE "{dataset.storage_table}"').fetchall()}
         self.assertNotIn("enrich_symptoms", columns)
+
+    @patch("apps.metadata_filter.domain.providers.requests.get")
+    def test_live_ncbi_provider_adds_independent_biosample_metadata(self, get):
+        response = get.return_value
+        response.raise_for_status.return_value = None
+        response.json.return_value = {"reports": [{
+            "accession": "GCF_TEST.1", "current_accession": "GCF_TEST.1",
+            "organism": {"tax_id": 42, "organism_name": "Test organism", "infraspecific_names": {"strain": "T1"}},
+            "assembly_info": {"assembly_level": "Complete Genome", "biosample": {"accession": "SAMN1", "host": "human", "geo_loc_name": "USA"}},
+            "assembly_stats": {"total_sequence_length": "1234", "number_of_contigs": 1, "contig_n50": 1234, "gc_percent": 50.0},
+        }]}
+        uploaded = SimpleUploadedFile("genomes.csv", b"assembly_accession\nGCF_TEST.1\nUNKNOWN\n", content_type="text/csv")
+        with patch.object(DatasetSemanticProfiler, "profile", wraps=DatasetSemanticProfiler.fallback):
+            dataset = DatasetImportService.import_upload(user=self.user, upload=uploaded, name="NCBI")
+        source_column = dataset.columns.get(name="assembly_accession")
+        job = EnrichmentService.start(dataset, source_column, "assembly_accession", ["ncbi_assembly_biosample"])
+        EnrichmentService.advance(job)
+        job.refresh_from_db()
+        self.assertEqual(job.status, "complete")
+        self.assertEqual(job.matched_rows, 1)
+        with duckdb.connect(str(Path(self.temporary.name) / "datasets.duckdb"), read_only=True) as connection:
+            row = connection.execute(f'SELECT ncbi_biosample_accession, ncbi_host, ncbi_total_sequence_length FROM "{dataset.storage_table}" WHERE assembly_accession = ?', ["GCF_TEST.1"]).fetchone()
+        self.assertEqual(row, ("SAMN1", "human", 1234))
+        get.assert_called_once()

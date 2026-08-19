@@ -59,6 +59,16 @@ class EnrichmentJob(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
 
+class EnrichmentProviderCache(models.Model):
+    provider = models.CharField(max_length=80)
+    identifier = models.CharField(max_length=255)
+    payload = models.JSONField(default=dict)
+    fetched_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["provider", "identifier"], name="unique_enrichment_provider_identifier")]
+
+
 class FilterSession(models.Model):
     conversation = models.OneToOneField(
         "conversations.Conversation",

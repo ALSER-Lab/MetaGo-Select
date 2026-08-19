@@ -8,6 +8,7 @@ import duckdb
 from django.conf import settings
 
 from apps.metadata_filter.domain.generic import quote_identifier, quote_path
+from apps.metadata_filter.domain.providers import NCBIAssemblyProvider, NCBI_FIELDS
 from apps.metadata_filter.models import DatasetColumn, DatasetProfile, EnrichmentJob
 
 
@@ -18,6 +19,8 @@ class Pack:
     description: str
     fields: tuple[tuple[str, str, str], ...]
     identifiers: tuple[str, ...] = ("assembly_accession", "tax_id")
+    provider: str = "local_metago"
+    cost: str = "local metadata lookup"
 
 
 PACKS = {
@@ -49,6 +52,12 @@ PACKS = {
         ("evidence_assemblies", "VARCHAR", "Assemblies supporting the associated evidence."),
         ("evidence_tax_ids", "VARCHAR", "Taxonomy identifiers supporting the associated evidence."),
     )),
+    "ncbi_assembly_biosample": Pack(
+        "ncbi_assembly_biosample", "NCBI Assembly and BioSample (live)",
+        "Current assembly statistics, BioSample context, quality metrics, annotation, and project metadata retrieved from NCBI.",
+        tuple((name, field_type, description) for name, field_type, _, description in NCBI_FIELDS),
+        identifiers=("assembly_accession",), provider="ncbi_datasets_v2", cost="live network metadata lookup",
+    ),
 }
 
 
@@ -77,9 +86,9 @@ def catalog(dataset: DatasetProfile) -> dict:
         "packs": [{
             "key": pack.key, "name": pack.name, "description": pack.description,
             "compatible": bool(set(pack.identifiers) & set(detected)),
-            "fields": [f"enrich_{field[0]}" for field in pack.fields],
-            "source": "MetaGo curated genome catalog (NCBI-derived metadata and pathogen evidence)",
-            "cost": "local metadata lookup",
+            "fields": [f"enrich_{field[0]}" if pack.provider == "local_metago" else field[0] for field in pack.fields],
+            "source": "MetaGo curated genome catalog" if pack.provider == "local_metago" else "NCBI Datasets v2 API",
+            "provider": pack.provider, "identifiers": list(pack.identifiers), "cost": pack.cost,
         } for pack in PACKS.values()],
     }
 
@@ -94,24 +103,49 @@ class EnrichmentService:
         selected = list(dict.fromkeys(packs))
         if not selected or any(key not in PACKS for key in selected):
             raise ValueError("Select one or more valid enrichment packs")
+        if any(identifier_type not in PACKS[key].identifiers for key in selected):
+            raise ValueError("One or more selected packs do not support this identifier type")
+        local_selected = any(PACKS[key].provider == "local_metago" for key in selected)
         source_db = Path(settings.METADATA_DATABASE_PATH)
-        if not source_db.exists():
+        if local_selected and not source_db.exists():
             raise ValueError("The MetaGo source catalog is unavailable")
         target = quote_identifier(dataset.storage_table)
         identifier = quote_identifier(source_column.name)
         key = "assembly" if identifier_type == "assembly_accession" else "species_tax_id"
         source_expr = "upper(cast(source.assembly AS VARCHAR))" if key == "assembly" else "cast(source.species_tax_id AS VARCHAR)"
         target_expr = f"upper(trim(cast(target.{identifier} AS VARCHAR)))" if key == "assembly" else f"trim(cast(try_cast(target.{identifier} AS BIGINT) AS VARCHAR))"
-        with duckdb.connect(settings.GENERIC_DATA_DATABASE_PATH, read_only=True) as connection:
-            connection.execute(f"ATTACH '{quote_path(source_db)}' AS metago (READ_ONLY)")
-            matched = connection.execute(f"SELECT count(*) FROM {target} target WHERE EXISTS (SELECT 1 FROM metago.genome_metadata source WHERE {target_expr} = {source_expr})").fetchone()[0]
-            unmatched = [str(row[0]) for row in connection.execute(f"SELECT target.{identifier} FROM {target} target WHERE NOT EXISTS (SELECT 1 FROM metago.genome_metadata source WHERE {target_expr} = {source_expr}) LIMIT 5").fetchall()]
-        fields = list(dict.fromkeys(["enrich_match_method", "enrich_source_dataset", "enrich_source_sha256", *[f"enrich_{field[0]}" for pack_key in selected for field in PACKS[pack_key].fields]]))
-        return {"total_rows": dataset.row_count, "matched_rows": matched, "unmatched_rows": dataset.row_count - matched, "unmatched_examples": unmatched, "fields": fields, "packs": selected}
+        matched, unmatched, provider_coverage = 0, [], {}
+        if local_selected:
+            with duckdb.connect(settings.GENERIC_DATA_DATABASE_PATH, read_only=True) as connection:
+                connection.execute(f"ATTACH '{quote_path(source_db)}' AS metago (READ_ONLY)")
+                matched = connection.execute(f"SELECT count(*) FROM {target} target WHERE EXISTS (SELECT 1 FROM metago.genome_metadata source WHERE {target_expr} = {source_expr})").fetchone()[0]
+                unmatched = [str(row[0]) for row in connection.execute(f"SELECT target.{identifier} FROM {target} target WHERE NOT EXISTS (SELECT 1 FROM metago.genome_metadata source WHERE {target_expr} = {source_expr}) LIMIT 5").fetchall()]
+            provider_coverage["local_metago"] = matched
+        fields = ["enrich_match_method", "enrich_source_dataset", "enrich_source_sha256"] if local_selected else []
+        if any(PACKS[key].provider == "ncbi_datasets_v2" for key in selected):
+            with duckdb.connect(settings.GENERIC_DATA_DATABASE_PATH, read_only=True) as connection:
+                values = [str(row[0]) for row in connection.execute(f"SELECT DISTINCT {identifier} FROM {target} WHERE {identifier} IS NOT NULL").fetchall()]
+            reports = NCBIAssemblyProvider.fetch(values)
+            with duckdb.connect(settings.GENERIC_DATA_DATABASE_PATH) as connection:
+                connection.execute("CREATE TEMP TABLE ncbi_preview_keys (accession VARCHAR)")
+                if reports:
+                    connection.executemany("INSERT INTO ncbi_preview_keys VALUES (?)", [(key,) for key in reports])
+                ncbi_matched = connection.execute(f"SELECT count(*) FROM {target} target JOIN ncbi_preview_keys source ON upper(trim(cast(target.{identifier} AS VARCHAR))) = source.accession").fetchone()[0]
+                if not unmatched:
+                    unmatched = [str(row[0]) for row in connection.execute(f"SELECT target.{identifier} FROM {target} target LEFT JOIN ncbi_preview_keys source ON upper(trim(cast(target.{identifier} AS VARCHAR))) = source.accession WHERE source.accession IS NULL LIMIT 5").fetchall()]
+            provider_coverage["ncbi_datasets_v2"] = ncbi_matched
+            matched = max(matched, ncbi_matched)
+        for pack_key in selected:
+            pack = PACKS[pack_key]
+            fields.extend((f"enrich_{field[0]}" if pack.provider == "local_metago" else field[0]) for field in pack.fields)
+        fields = list(dict.fromkeys(fields))
+        return {"total_rows": dataset.row_count, "matched_rows": matched, "unmatched_rows": max(0, dataset.row_count - matched), "unmatched_examples": unmatched, "fields": fields, "packs": selected, "provider_coverage": provider_coverage}
 
     @staticmethod
     def remove_all(dataset: DatasetProfile) -> dict:
         columns = list(dataset.columns.filter(name__startswith="enrich_").values_list("name", flat=True))
+        columns += list(dataset.columns.filter(name__startswith="ncbi_").values_list("name", flat=True))
+        columns = list(dict.fromkeys(columns))
         target = quote_identifier(dataset.storage_table)
         with duckdb.connect(settings.GENERIC_DATA_DATABASE_PATH) as connection:
             existing = {row[0] for row in connection.execute(f"DESCRIBE {target}").fetchall()}
@@ -131,16 +165,22 @@ class EnrichmentService:
         selected = list(dict.fromkeys(packs))
         if not selected or any(key not in PACKS for key in selected):
             raise ValueError("Select one or more valid enrichment packs")
+        if any(identifier_type not in PACKS[key].identifiers for key in selected):
+            raise ValueError("One or more selected packs do not support this identifier type")
+        local_selected = any(PACKS[key].provider == "local_metago" for key in selected)
         source_path = Path(settings.METADATA_DATABASE_PATH)
-        if not source_path.exists():
+        if local_selected and not source_path.exists():
             raise ValueError("The MetaGo source catalog is unavailable")
         digest = hashlib.sha256()
-        with source_path.open("rb") as source_file:
-            for block in iter(lambda: source_file.read(1024 * 1024), b""):
-                digest.update(block)
+        if local_selected:
+            with source_path.open("rb") as source_file:
+                for block in iter(lambda: source_file.read(1024 * 1024), b""):
+                    digest.update(block)
+        providers = {PACKS[key].provider for key in selected}
         return EnrichmentJob.objects.create(
             dataset=dataset, source_column=source_column, identifier_type=identifier_type,
-            packs=selected, current_stage="Ready to enrich", source_sha256=digest.hexdigest(),
+            packs=selected, current_stage="Ready to enrich", source_sha256=digest.hexdigest() if local_selected else "",
+            source_name=" + ".join(sorted(providers)),
         )
 
     @classmethod
@@ -174,6 +214,8 @@ class EnrichmentService:
 
     @staticmethod
     def _apply_pack(job: EnrichmentJob, pack: Pack) -> tuple[int, list[str]]:
+        if pack.provider == "ncbi_datasets_v2":
+            return NCBIAssemblyProvider.apply(job)
         source_db = Path(settings.METADATA_DATABASE_PATH)
         if not source_db.exists():
             raise ValueError("The MetaGo source catalog is unavailable")

@@ -49,7 +49,7 @@ export type EnrichmentJob = {
 export type EnrichmentCatalog = {
   identifier_columns: { id: number; name: string; suggested_identifiers: string[] }[]
   detected_identifier_types: string[]
-  packs: { key: string; name: string; description: string; compatible: boolean; fields: string[]; source: string; cost: string }[]
+  packs: { key: string; name: string; description: string; compatible: boolean; fields: string[]; source: string; provider: string; identifiers: string[]; cost: string }[]
 }
 
 export type EnrichmentPreview = {
@@ -59,6 +59,7 @@ export type EnrichmentPreview = {
   unmatched_examples: string[]
   fields: string[]
   packs: string[]
+  provider_coverage?: Record<string, number>
 }
 
 async function authHeaders() {

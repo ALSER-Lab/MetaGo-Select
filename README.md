@@ -63,12 +63,37 @@ Uploaded-dataset chats show active conditions and priority sorting as removable
 chips. Removing a chip immediately reruns the deterministic query, making the
 LLM-generated plan visible and editable without another prompt.
 
-This first pack provider is deliberately local so the Docker demo is
+The built-in pack provider is deliberately local so the Docker demo is
 reproducible and does not depend on third-party API availability. The pack
 catalog and execution service provide the extension point for future NCBI,
 CARD, InterPro, virulence, mobile-element, and other providers. Sequence-based
 packs will require explicit genome downloads and are not represented as simple
 metadata lookups.
+
+### Independent enrichment providers
+
+The enrichment catalog now distinguishes providers instead of presenting every
+pack as though it were an independent source:
+
+- **MetaGo local catalog** supplies the five reproducible local packs above.
+- **NCBI Datasets v2 (live)** retrieves current Assembly and BioSample records
+  directly from NCBI in documented batches of at most 100 accessions. It adds
+  `ncbi_*` fields for organism identity, assembly status and statistics,
+  BioProject/BioSample accessions, host and collection context, sequencing and
+  assembly methods, CheckM/BUSCO values, and annotation/gene counts.
+
+Live NCBI results are cached for seven days by default and include retrieval
+time and source URL. Configure `NCBI_API_KEY` optionally and adjust
+`NCBI_CACHE_DAYS` or `NCBI_ENRICHMENT_MAX_IDENTIFIERS` in `Backend/.env`.
+The default job limit is 10,000 unique accessions to prevent an accidental
+unbounded external request. NCBI availability and its submitted BioSample
+metadata quality remain external constraints.
+
+CARD, InterPro, virulence-factor, plasmid/mobile-element, phage, and similar
+sequence-derived providers are **not implemented yet**. Those require explicit
+sequence acquisition, tool/database versioning, compute estimates, and separate
+analysis runners; the interface must not label them as ordinary metadata
+lookups until those pipelines exist.
 
 For a quick demonstration, upload
 [`examples/demo_genome_metadata.csv`](examples/demo_genome_metadata.csv). The

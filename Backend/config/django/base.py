@@ -39,6 +39,10 @@ GENERIC_DATA_DATABASE_PATH = os.getenv(
 )
 DATASET_UPLOAD_MAX_BYTES = int(os.getenv("DATASET_UPLOAD_MAX_BYTES", str(1024 * 1024 * 1024)))
 DATASET_MAX_COLUMNS = int(os.getenv("DATASET_MAX_COLUMNS", "500"))
+NCBI_DATASETS_API_URL = os.getenv("NCBI_DATASETS_API_URL", "https://api.ncbi.nlm.nih.gov/datasets/v2")
+NCBI_API_KEY = os.getenv("NCBI_API_KEY", "")
+NCBI_ENRICHMENT_MAX_IDENTIFIERS = int(os.getenv("NCBI_ENRICHMENT_MAX_IDENTIFIERS", "10000"))
+NCBI_CACHE_DAYS = int(os.getenv("NCBI_CACHE_DAYS", "7"))
 
 ALLOWED_HOSTS = [
     host.strip()
