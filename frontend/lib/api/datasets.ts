@@ -20,6 +20,28 @@ export type DatasetProfile = {
   status: "profiling" | "needs_semantics" | "ready" | "failed"
   error_message: string
   columns: DatasetColumn[]
+  latest_enrichment?: EnrichmentJob | null
+}
+
+export type EnrichmentJob = {
+  id: string
+  dataset_id: string
+  status: "queued" | "running" | "complete" | "failed"
+  progress: number
+  current_stage: string
+  packs: string[]
+  completed_packs: string[]
+  added_columns: string[]
+  matched_rows: number
+  error_message: string
+  source_name: string
+  source_sha256: string
+}
+
+export type EnrichmentCatalog = {
+  identifier_columns: { id: number; name: string; suggested_identifiers: string[] }[]
+  detected_identifier_types: string[]
+  packs: { key: string; name: string; description: string; compatible: boolean; fields: string[]; source: string; cost: string }[]
 }
 
 async function authHeaders() {
@@ -65,4 +87,25 @@ export async function deleteDataset(datasetId: string) {
     method: "DELETE", headers: await authHeaders()
   })
   await parseApiResponse(response)
+}
+
+export async function getEnrichmentCatalog(datasetId: string) {
+  const response = await fetch(`${API_BASE_URL}/api/v1/datasets/${datasetId}/enrichment/catalog`, { headers: await authHeaders() })
+  return parseApiResponse<EnrichmentCatalog>(response)
+}
+
+export async function startEnrichment(datasetId: string, sourceColumnId: number, identifierType: string, packs: string[]) {
+  const response = await fetch(`${API_BASE_URL}/api/v1/datasets/${datasetId}/enrichment/jobs`, {
+    method: "POST",
+    headers: { ...(await authHeaders()), "Content-Type": "application/json" },
+    body: JSON.stringify({ source_column_id: sourceColumnId, identifier_type: identifierType, packs })
+  })
+  return parseApiResponse<EnrichmentJob>(response)
+}
+
+export async function advanceEnrichment(datasetId: string, jobId: string) {
+  const response = await fetch(`${API_BASE_URL}/api/v1/datasets/${datasetId}/enrichment/jobs/${jobId}/advance`, {
+    method: "POST", headers: await authHeaders()
+  })
+  return parseApiResponse<EnrichmentJob>(response)
 }

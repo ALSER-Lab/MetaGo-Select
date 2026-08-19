@@ -39,6 +39,26 @@ class DatasetColumn(models.Model):
         constraints = [models.UniqueConstraint(fields=["dataset", "name"], name="unique_dataset_column")]
 
 
+class EnrichmentJob(models.Model):
+    STATUS_CHOICES = [("queued", "Queued"), ("running", "Running"), ("complete", "Complete"), ("failed", "Failed")]
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    dataset = models.ForeignKey(DatasetProfile, on_delete=models.CASCADE, related_name="enrichment_jobs")
+    source_column = models.ForeignKey(DatasetColumn, on_delete=models.PROTECT, related_name="enrichment_jobs")
+    identifier_type = models.CharField(max_length=30)
+    packs = models.JSONField(default=list)
+    completed_packs = models.JSONField(default=list)
+    added_columns = models.JSONField(default=list)
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default="queued")
+    progress = models.PositiveSmallIntegerField(default=0)
+    current_stage = models.CharField(max_length=200, blank=True)
+    matched_rows = models.PositiveBigIntegerField(default=0)
+    source_name = models.CharField(max_length=200, default="MetaGo curated genome catalog")
+    source_sha256 = models.CharField(max_length=64, blank=True)
+    error_message = models.TextField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+
 class FilterSession(models.Model):
     conversation = models.OneToOneField(
         "conversations.Conversation",

@@ -6,6 +6,7 @@ import { Database, Upload, CircleHelp, CheckCircle2 } from "lucide-react"
 import Sidebar from "@/components/layout/Sidebar"
 import { createConversation } from "@/lib/api/conversations"
 import { bindDataset, defineColumn, deleteDataset, listDatasets, uploadDataset, type DatasetProfile } from "@/lib/api/datasets"
+import EnrichmentPanel from "@/components/datasets/EnrichmentPanel"
 
 export default function DatasetsPage() {
   const router = useRouter()
@@ -15,6 +16,11 @@ export default function DatasetsPage() {
   const [file, setFile] = useState<File | null>(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [enriching, setEnriching] = useState<string | null>(null)
+
+  async function refresh() {
+    try { setDatasets(await listDatasets()) } catch (err) { setError(err instanceof Error ? err.message : "Could not refresh datasets") }
+  }
 
   useEffect(() => { listDatasets().then(setDatasets).catch(err => setError(err.message)) }, [])
 
@@ -75,6 +81,8 @@ export default function DatasetsPage() {
                   <div><h2 className="flex items-center gap-2 font-semibold"><Database size={17} />{dataset.name}</h2><p className="text-xs text-neutral-500">{dataset.row_count.toLocaleString()} rows · {dataset.columns.length} columns · {dataset.source_format.toUpperCase()}</p></div>
                   <div className="flex gap-2"><button onClick={() => remove(dataset)} className="rounded-xl border px-3 py-2 text-sm text-red-600 dark:border-neutral-700">Delete</button><button disabled={dataset.status === "failed" || dataset.status === "profiling"} onClick={() => start(dataset)} className="rounded-xl bg-neutral-900 px-4 py-2 text-sm text-white disabled:opacity-40 dark:bg-white dark:text-black">{dataset.status === "needs_semantics" ? "Teach in chat" : "Chat with dataset"}</button></div>
                 </div>
+                <button onClick={() => setEnriching(value => value === dataset.id ? null : dataset.id)} className="mt-3 rounded-lg border border-violet-300 px-3 py-2 text-xs font-medium text-violet-700 dark:border-violet-800 dark:text-violet-300">{enriching === dataset.id ? "Hide enrichment" : "Enrich dataset"}</button>
+                {enriching === dataset.id && <EnrichmentPanel dataset={dataset} onComplete={refresh} />}
                 {dataset.status === "needs_semantics" && <p className="mt-4 flex items-center gap-2 text-sm text-amber-700"><CircleHelp size={16} />Explain the ambiguous columns below before filtering.</p>}
                 <div className="mt-4 grid gap-2 md:grid-cols-2">
                   {dataset.columns.map(column => (

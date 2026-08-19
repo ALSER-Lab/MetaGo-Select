@@ -1,0 +1,84 @@
+"use client"
+
+import { useEffect, useState } from "react"
+import { FlaskConical, LoaderCircle, ShieldCheck } from "lucide-react"
+import {
+  advanceEnrichment, getEnrichmentCatalog, startEnrichment,
+  type DatasetProfile, type EnrichmentCatalog, type EnrichmentJob
+} from "@/lib/api/datasets"
+
+export default function EnrichmentPanel({ dataset, onComplete }: { dataset: DatasetProfile; onComplete: () => void }) {
+  const [catalog, setCatalog] = useState<EnrichmentCatalog | null>(null)
+  const [columnId, setColumnId] = useState<number | null>(null)
+  const [identifierType, setIdentifierType] = useState("assembly_accession")
+  const [selected, setSelected] = useState<string[]>([])
+  const [job, setJob] = useState<EnrichmentJob | null>(dataset.latest_enrichment ?? null)
+  const [error, setError] = useState("")
+
+  useEffect(() => {
+    getEnrichmentCatalog(dataset.id).then(data => {
+      setCatalog(data)
+      const suggested = data.identifier_columns.find(column => column.suggested_identifiers.length)
+      if (suggested) {
+        setColumnId(suggested.id)
+        setIdentifierType(suggested.suggested_identifiers[0])
+      }
+      setSelected(data.packs.filter(pack => pack.compatible).map(pack => pack.key))
+    }).catch(err => setError(err.message))
+  }, [dataset.id])
+
+  async function run() {
+    if (!columnId || !selected.length) return
+    setError("")
+    try {
+      let current = await startEnrichment(dataset.id, columnId, identifierType, selected)
+      setJob(current)
+      while (current.status === "queued" || current.status === "running") {
+        current = await advanceEnrichment(dataset.id, current.id)
+        setJob(current)
+        if (current.status === "running") await new Promise(resolve => setTimeout(resolve, 250))
+      }
+      if (current.status === "complete") onComplete()
+      if (current.status === "failed") setError(current.error_message)
+    } catch (err) { setError(err instanceof Error ? err.message : "Enrichment failed") }
+  }
+
+  function changeColumn(nextId: number) {
+    setColumnId(nextId)
+    const suggestion = catalog?.identifier_columns.find(column => column.id === nextId)?.suggested_identifiers[0]
+    if (suggestion) setIdentifierType(suggestion)
+  }
+
+  if (!catalog) return <div className="mt-4 text-xs text-neutral-500">Loading compatible enrichment packs…</div>
+  const running = job?.status === "queued" || job?.status === "running"
+
+  return <div className="mt-4 rounded-xl border border-violet-200 bg-violet-50/60 p-4 dark:border-violet-900 dark:bg-violet-950/20">
+    <div className="flex items-center gap-2 font-semibold"><FlaskConical size={16} /> Enrichment packs</div>
+    <p className="mt-1 text-xs text-neutral-500">1. Confirm the ID column · 2. Choose information to add · 3. Start enrichment. Original fields are never changed.</p>
+    <div className="mt-3 grid gap-2 sm:grid-cols-2">
+      <label className="text-xs">Identifier column<select value={columnId ?? ""} onChange={event => changeColumn(Number(event.target.value))} className="mt-1 w-full rounded-lg border bg-white p-2 dark:border-neutral-700 dark:bg-neutral-900">
+        <option value="">Choose a column</option>{catalog.identifier_columns.map(column => <option key={column.id} value={column.id}>{column.name}{column.suggested_identifiers.length ? " (detected)" : ""}</option>)}
+      </select></label>
+      <label className="text-xs">Identifier meaning<select value={identifierType} onChange={event => setIdentifierType(event.target.value)} className="mt-1 w-full rounded-lg border bg-white p-2 dark:border-neutral-700 dark:bg-neutral-900">
+        <option value="assembly_accession">NCBI assembly accession (GCA/GCF)</option><option value="tax_id">NCBI species TaxID</option>
+      </select></label>
+    </div>
+    {!catalog.detected_identifier_types.length && <p className="mt-2 rounded-lg bg-amber-50 p-2 text-xs text-amber-800 dark:bg-amber-950/30 dark:text-amber-200">No identifier was confidently detected. Choose a column and tell MetaGo whether it contains assembly accessions or TaxIDs.</p>}
+    <div className="mt-3 flex items-center justify-between text-xs"><strong>Information to add</strong><span className="flex gap-2"><button type="button" onClick={() => setSelected(catalog.packs.map(pack => pack.key))} className="text-violet-700">Select all</button><button type="button" onClick={() => setSelected([])} className="text-neutral-500">Clear</button></span></div>
+    <div className="mt-2 grid gap-2 md:grid-cols-2">
+      {catalog.packs.map(pack => <label key={pack.key} className="flex gap-2 rounded-lg border bg-white p-3 text-xs dark:border-neutral-800 dark:bg-neutral-900">
+        <input type="checkbox" checked={selected.includes(pack.key)} onChange={() => setSelected(value => value.includes(pack.key) ? value.filter(key => key !== pack.key) : [...value, pack.key])} />
+        <span><strong>{pack.name}</strong><span className="mt-0.5 block text-neutral-500">{pack.description}</span><span className="mt-1 block text-[10px] text-violet-600">{pack.cost} · {pack.fields.length} fields</span></span>
+      </label>)}
+    </div>
+    {job && <div className="mt-3">
+      <div className="mb-1 flex justify-between text-xs"><span>{job.current_stage}</span><span>{job.progress}%</span></div>
+      <div className="h-2 overflow-hidden rounded-full bg-violet-100 dark:bg-violet-950"><div className="h-full bg-violet-600 transition-all" style={{ width: `${job.progress}%` }} /></div>
+      {job.status === "complete" && <p className="mt-2 flex items-center gap-1 text-xs text-green-700"><ShieldCheck size={13} />Matched {job.matched_rows.toLocaleString()} rows and added {job.added_columns.length} documented columns.</p>}
+    </div>}
+    {error && <p className="mt-2 text-xs text-red-600">{error}</p>}
+    <button disabled={!columnId || !selected.length || running} onClick={run} className="mt-3 flex items-center gap-2 rounded-lg bg-violet-700 px-3 py-2 text-xs font-medium text-white disabled:opacity-50">
+      {running && <LoaderCircle size={14} className="animate-spin" />}{running ? "Enriching…" : `Enrich ${selected.length || "selected"} pack${selected.length === 1 ? "" : "s"}`}
+    </button>
+  </div>
+}
