@@ -7,6 +7,7 @@ import { API_BASE_URL } from "@/lib/api/client"
 
 type FilterState = {
   filters: { confidence_mode?: string; official_only?: boolean; min_reference_score?: number }
+  dataset?: { id: string; name: string; row_count: number } | null
   result_count: number
   query_ms: number
 }
@@ -39,16 +40,33 @@ export default function FilterStatus({ conversationId, revision, onModeChange, d
     }).catch(() => undefined)
   }, [conversationId, revision, session?.access])
 
-  async function download() {
+  async function download(allMatches = false) {
     if (!session?.access) return
-    const response = await fetch(`${API_BASE_URL}/api/v1/metadata/export/${conversationId}`, {
+    const endpoint = state?.dataset
+      ? `${API_BASE_URL}/api/v1/datasets/${state.dataset.id}/export?conversation_id=${conversationId}&all_matches=${allMatches}`
+      : `${API_BASE_URL}/api/v1/metadata/export/${conversationId}?all_matches=${allMatches}`
+    const response = await fetch(endpoint, {
       headers: { Authorization: `Bearer ${session.access}` }
     })
     if (!response.ok) return
     const url = URL.createObjectURL(await response.blob())
     const link = document.createElement("a")
     link.href = url
-    link.download = `metago-selection-${conversationId}.csv`
+    link.download = `${state?.dataset?.name ?? "metago-selection"}-${allMatches ? "all" : "preview"}.csv`
+    link.click()
+    URL.revokeObjectURL(url)
+  }
+
+  async function downloadManifest() {
+    if (!session?.access || !state?.dataset) return
+    const response = await fetch(`${API_BASE_URL}/api/v1/datasets/${state.dataset.id}/manifest?conversation_id=${conversationId}`, {
+      headers: { Authorization: `Bearer ${session.access}` }
+    })
+    if (!response.ok) return
+    const url = URL.createObjectURL(await response.blob())
+    const link = document.createElement("a")
+    link.href = url
+    link.download = `${state.dataset.name}-provenance.json`
     link.click()
     URL.revokeObjectURL(url)
   }
@@ -68,7 +86,7 @@ export default function FilterStatus({ conversationId, revision, onModeChange, d
         <span className="flex items-center gap-1.5 font-semibold text-neutral-900 dark:text-white">
           <SlidersHorizontal size={15} /> Metadata filter
         </span>
-        <div className="min-w-80 rounded-xl border border-blue-100 bg-blue-50 px-3 py-2 text-blue-950 dark:border-blue-900 dark:bg-blue-950 dark:text-blue-50">
+        {!state?.dataset && <div className="min-w-80 rounded-xl border border-blue-100 bg-blue-50 px-3 py-2 text-blue-950 dark:border-blue-900 dark:bg-blue-950 dark:text-blue-50">
           <div className="mb-1.5 flex items-center justify-between px-1">
             <span className="font-semibold">Candidate coverage</span>
             <span className="text-[11px] opacity-70">{disabled ? "Updating…" : MODE_HELP[draftMode]}</span>
@@ -108,12 +126,14 @@ export default function FilterStatus({ conversationId, revision, onModeChange, d
             <span>Smaller, precise</span>
             <span>Larger, fewer misses</span>
           </div>
-        </div>
-        <span>{state?.filters?.official_only ? "Official references only" : "References + candidates"}</span>
+        </div>}
+        {state?.dataset ? <span className="font-medium">{state.dataset.name} · {state.dataset.row_count.toLocaleString()} total rows</span> : <span>{state?.filters?.official_only ? "Official references only" : "References + candidates"}</span>}
         <span className="flex items-center gap-1"><Gauge size={14} /> {state?.result_count?.toLocaleString() ?? 0} matches · {(state?.query_ms ?? 0).toFixed(1)} ms</span>
-        <button onClick={download} className="ml-auto flex items-center gap-1.5 rounded-lg bg-neutral-900 px-3 py-2 font-medium text-white hover:bg-neutral-700 dark:bg-white dark:text-neutral-900">
-          <Download size={14} /> Download CSV
+        <button onClick={() => download(false)} className="ml-auto flex items-center gap-1.5 rounded-lg border border-neutral-300 px-3 py-2 font-medium hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-900">
+          <Download size={14} /> Preview CSV
         </button>
+        <button onClick={() => download(true)} className="flex items-center gap-1.5 rounded-lg bg-neutral-900 px-3 py-2 font-medium text-white hover:bg-neutral-700 dark:bg-white dark:text-neutral-900"><Download size={14} /> All matches</button>
+        {state?.dataset && <button onClick={downloadManifest} className="flex items-center gap-1.5 rounded-lg border border-neutral-300 px-3 py-2 font-medium hover:bg-neutral-100 dark:border-neutral-700"><Download size={14} /> Provenance</button>}
       </div>
     </div>
   )

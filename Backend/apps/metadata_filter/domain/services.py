@@ -229,7 +229,7 @@ class MetadataQueryService:
         return Path(settings.METADATA_DATABASE_PATH)
 
     @classmethod
-    def build_query(cls, filters: dict, *, count: bool = False) -> tuple[str, list]:
+    def build_query(cls, filters: dict, *, count: bool = False, include_limit: bool = True) -> tuple[str, list]:
         where = ["1=1"]
         params = []
         if filters.get("official_only"):
@@ -307,9 +307,11 @@ class MetadataQueryService:
             select = f"{', '.join(base_columns)}, {score_sql} AS query_relevance_score, {basis_sql} AS query_match_basis"
         sql = f"SELECT {select} FROM genome_metadata WHERE {' AND '.join(where)}"
         if not count:
-            sql += " ORDER BY query_relevance_score DESC, official_reference DESC, reference_suitability_score DESC, assembly LIMIT ?"
+            sql += " ORDER BY query_relevance_score DESC, official_reference DESC, reference_suitability_score DESC, assembly"
             score_params.extend(params)
-            score_params.append(filters.get("max_results", 100))
+            if include_limit:
+                sql += " LIMIT ?"
+                score_params.append(filters.get("max_results", 100))
             return sql, score_params
         return sql, params
 
@@ -336,6 +338,30 @@ class MetadataQueryService:
         writer.writeheader()
         writer.writerows(rows)
         return output.getvalue()
+
+    @classmethod
+    def stream_csv(cls, filters: dict, *, all_matches: bool, accession_only: bool = False):
+        sql, params = cls.build_query(filters, include_limit=not all_matches)
+        if accession_only:
+            sql = f"SELECT assembly FROM ({sql}) selected"
+        connection = duckdb.connect(str(cls.database_path()), read_only=True)
+        cursor = connection.execute(sql, params)
+        columns = [item[0] for item in cursor.description]
+        output = io.StringIO()
+        writer = csv.writer(output)
+        writer.writerow(columns)
+        yield output.getvalue()
+        try:
+            while True:
+                rows = cursor.fetchmany(2000)
+                if not rows:
+                    break
+                output.seek(0)
+                output.truncate(0)
+                writer.writerows(rows)
+                yield output.getvalue()
+        finally:
+            connection.close()
 
 
 class MetadataChatService:

@@ -6,7 +6,7 @@ export function proxy(request: NextRequest) {
     request.cookies.get("next-auth.session-token") ||
     request.cookies.get("__Secure-next-auth.session-token")
 
-  const protectedPaths = ["/app", "/chat", "/dashboard"]
+  const protectedPaths = ["/app", "/chat", "/dashboard", "/datasets"]
 
   const isProtected = protectedPaths.some(path =>
     request.nextUrl.pathname.startsWith(path)
@@ -24,5 +24,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/", "/app/:path*", "/chat/:path*", "/dashboard/:path*"],
+  matcher: ["/", "/app/:path*", "/chat/:path*", "/dashboard/:path*", "/datasets/:path*"],
 }
