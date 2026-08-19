@@ -80,6 +80,22 @@ export default function FilterStatus({ conversationId, revision, onModeChange, d
     if (!disabled && draftMode !== activeMode) onModeChange(draftMode)
   }
 
+  const downloadButton = (label: string, help: string, action: () => void, primary = false) => (
+    <div className="group relative">
+      <button
+        type="button"
+        onClick={action}
+        aria-label={`${label}. ${help}`}
+        className={`flex items-center gap-1.5 rounded-lg px-3 py-2 font-medium ${primary ? "bg-neutral-900 text-white hover:bg-neutral-700 dark:bg-white dark:text-neutral-900" : "border border-neutral-300 hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-900"}`}
+      >
+        <Download size={14} /> {label}
+      </button>
+      <div role="tooltip" className="pointer-events-none absolute bottom-full right-0 z-20 mb-2 hidden w-64 rounded-lg bg-neutral-950 px-3 py-2 text-left text-xs font-normal leading-relaxed text-white shadow-lg group-hover:block group-focus-within:block dark:bg-white dark:text-neutral-950">
+        {help}
+      </div>
+    </div>
+  )
+
   return (
     <div className="border-b border-neutral-200 bg-white/90 px-6 py-3 dark:border-neutral-800 dark:bg-neutral-950/90">
       <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-3 text-xs text-neutral-600 dark:text-neutral-300">
@@ -129,11 +145,9 @@ export default function FilterStatus({ conversationId, revision, onModeChange, d
         </div>}
         {state?.dataset ? <span className="font-medium">{state.dataset.name} · {state.dataset.row_count.toLocaleString()} total rows</span> : <span>{state?.filters?.official_only ? "Official references only" : "References + candidates"}</span>}
         <span className="flex items-center gap-1"><Gauge size={14} /> {state?.result_count?.toLocaleString() ?? 0} matches · {(state?.query_ms ?? 0).toFixed(1)} ms</span>
-        <button onClick={() => download(false)} className="ml-auto flex items-center gap-1.5 rounded-lg border border-neutral-300 px-3 py-2 font-medium hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-900">
-          <Download size={14} /> Preview CSV
-        </button>
-        <button onClick={() => download(true)} className="flex items-center gap-1.5 rounded-lg bg-neutral-900 px-3 py-2 font-medium text-white hover:bg-neutral-700 dark:bg-white dark:text-neutral-900"><Download size={14} /> All matches</button>
-        {state?.dataset && <button onClick={downloadManifest} className="flex items-center gap-1.5 rounded-lg border border-neutral-300 px-3 py-2 font-medium hover:bg-neutral-100 dark:border-neutral-700"><Download size={14} /> Provenance</button>}
+        <div className="ml-auto">{downloadButton("Preview CSV", "Download only the limited preview requested in chat, usually the top 100 matching rows.", () => download(false))}</div>
+        {downloadButton("All matches", "Download every row matching the current filters, not just the preview. Large exports may take longer.", () => download(true), true)}
+        {state?.dataset && downloadButton("Provenance", "Download the audit trail: source checksum, saved column meanings, enrichment history, filters, and match count.", downloadManifest)}
       </div>
     </div>
   )
