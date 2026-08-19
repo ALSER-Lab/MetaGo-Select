@@ -149,6 +149,10 @@ class GenericDatasetTests(TestCase):
         source_column = dataset.columns.get(name="assembly")
         self.assertIn("assembly_accession", catalog(dataset)["detected_identifier_types"])
         job = EnrichmentService.start(dataset, source_column, "assembly_accession", ["organism_identity", "pathogen_clinical"])
+        preview = EnrichmentService.preview(dataset, source_column, "assembly_accession", ["organism_identity", "pathogen_clinical"])
+        self.assertEqual(preview["matched_rows"], 1)
+        self.assertEqual(preview["unmatched_rows"], 1)
+        self.assertIn("enrich_symptoms", preview["fields"])
         EnrichmentService.advance(job)
         job.refresh_from_db()
         self.assertEqual(job.progress, 50)
@@ -159,3 +163,10 @@ class GenericDatasetTests(TestCase):
         with duckdb.connect(str(Path(self.temporary.name) / "datasets.duckdb"), read_only=True) as connection:
             row = connection.execute(f'SELECT enrich_scientific_name, enrich_symptoms FROM "{dataset.storage_table}" WHERE assembly = ?', ["GCF_TEST.1"]).fetchone()
         self.assertEqual(row, ("Test organism", "cough"))
+        removed = EnrichmentService.remove_all(dataset)
+        self.assertIn("enrich_symptoms", removed["removed_columns"])
+        job.refresh_from_db()
+        self.assertEqual(job.status, "reverted")
+        with duckdb.connect(str(Path(self.temporary.name) / "datasets.duckdb"), read_only=True) as connection:
+            columns = {row[0] for row in connection.execute(f'DESCRIBE "{dataset.storage_table}"').fetchall()}
+        self.assertNotIn("enrich_symptoms", columns)

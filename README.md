@@ -44,6 +44,13 @@ any combination of these packs:
 - pathogen clinical evidence; and
 - evidence provenance.
 
+Before any columns are added, **Preview matches** reports exact matched and
+unmatched row counts, example unmatched identifiers, and the number of fields
+that will be created. Detected mappings are shown as one plain-language
+sentence; the raw column/type selectors stay under **Change mapping**. A
+completed enrichment can be refreshed from a new preview or removed entirely,
+without touching the originally uploaded fields.
+
 The progress bar advances as each selected pack is actually committed. Source
 columns are never overwritten: additions use the `enrich_` prefix and are
 registered in the saved column profile. Exact assembly-accession and TaxID
@@ -51,6 +58,10 @@ joins are deterministic; symptom and disease fields retain their evidence
 scope and must not be treated as diagnoses. Completed jobs, matched-row counts,
 added fields, row-level match method, source SHA-256, source identifiers, and selected packs are included in the
 dataset provenance manifest.
+
+Uploaded-dataset chats show active conditions and priority sorting as removable
+chips. Removing a chip immediately reruns the deterministic query, making the
+LLM-generated plan visible and editable without another prompt.
 
 This first pack provider is deliberately local so the Docker demo is
 reproducible and does not depend on third-party API availability. The pack

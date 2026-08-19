@@ -52,6 +52,15 @@ export type EnrichmentCatalog = {
   packs: { key: string; name: string; description: string; compatible: boolean; fields: string[]; source: string; cost: string }[]
 }
 
+export type EnrichmentPreview = {
+  total_rows: number
+  matched_rows: number
+  unmatched_rows: number
+  unmatched_examples: string[]
+  fields: string[]
+  packs: string[]
+}
+
 async function authHeaders() {
   const session = await getSession()
   return { Authorization: `Bearer ${session?.access}` }
@@ -114,6 +123,20 @@ export async function startEnrichment(datasetId: string, sourceColumnId: number,
     body: JSON.stringify({ source_column_id: sourceColumnId, identifier_type: identifierType, packs })
   })
   return parseApiResponse<EnrichmentJob>(response)
+}
+
+export async function previewEnrichment(datasetId: string, sourceColumnId: number, identifierType: string, packs: string[]) {
+  const response = await fetch(`${API_BASE_URL}/api/v1/datasets/${datasetId}/enrichment/preview`, {
+    method: "POST",
+    headers: { ...(await authHeaders()), "Content-Type": "application/json" },
+    body: JSON.stringify({ source_column_id: sourceColumnId, identifier_type: identifierType, packs })
+  })
+  return parseApiResponse<EnrichmentPreview>(response)
+}
+
+export async function removeEnrichment(datasetId: string) {
+  const response = await fetch(`${API_BASE_URL}/api/v1/datasets/${datasetId}/enrichment`, { method: "DELETE", headers: await authHeaders() })
+  return parseApiResponse<{ removed_columns: string[] }>(response)
 }
 
 export async function advanceEnrichment(datasetId: string, jobId: string) {

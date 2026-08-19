@@ -85,6 +85,43 @@ def catalog(dataset: DatasetProfile) -> dict:
 
 
 class EnrichmentService:
+    @staticmethod
+    def preview(dataset: DatasetProfile, source_column: DatasetColumn, identifier_type: str, packs: list[str]) -> dict:
+        if source_column.dataset_id != dataset.id:
+            raise ValueError("Identifier column does not belong to this dataset")
+        if identifier_type not in {"assembly_accession", "tax_id"}:
+            raise ValueError("Unsupported identifier type")
+        selected = list(dict.fromkeys(packs))
+        if not selected or any(key not in PACKS for key in selected):
+            raise ValueError("Select one or more valid enrichment packs")
+        source_db = Path(settings.METADATA_DATABASE_PATH)
+        if not source_db.exists():
+            raise ValueError("The MetaGo source catalog is unavailable")
+        target = quote_identifier(dataset.storage_table)
+        identifier = quote_identifier(source_column.name)
+        key = "assembly" if identifier_type == "assembly_accession" else "species_tax_id"
+        source_expr = "upper(cast(source.assembly AS VARCHAR))" if key == "assembly" else "cast(source.species_tax_id AS VARCHAR)"
+        target_expr = f"upper(trim(cast(target.{identifier} AS VARCHAR)))" if key == "assembly" else f"trim(cast(try_cast(target.{identifier} AS BIGINT) AS VARCHAR))"
+        with duckdb.connect(settings.GENERIC_DATA_DATABASE_PATH, read_only=True) as connection:
+            connection.execute(f"ATTACH '{quote_path(source_db)}' AS metago (READ_ONLY)")
+            matched = connection.execute(f"SELECT count(*) FROM {target} target WHERE EXISTS (SELECT 1 FROM metago.genome_metadata source WHERE {target_expr} = {source_expr})").fetchone()[0]
+            unmatched = [str(row[0]) for row in connection.execute(f"SELECT target.{identifier} FROM {target} target WHERE NOT EXISTS (SELECT 1 FROM metago.genome_metadata source WHERE {target_expr} = {source_expr}) LIMIT 5").fetchall()]
+        fields = list(dict.fromkeys(["enrich_match_method", "enrich_source_dataset", "enrich_source_sha256", *[f"enrich_{field[0]}" for pack_key in selected for field in PACKS[pack_key].fields]]))
+        return {"total_rows": dataset.row_count, "matched_rows": matched, "unmatched_rows": dataset.row_count - matched, "unmatched_examples": unmatched, "fields": fields, "packs": selected}
+
+    @staticmethod
+    def remove_all(dataset: DatasetProfile) -> dict:
+        columns = list(dataset.columns.filter(name__startswith="enrich_").values_list("name", flat=True))
+        target = quote_identifier(dataset.storage_table)
+        with duckdb.connect(settings.GENERIC_DATA_DATABASE_PATH) as connection:
+            existing = {row[0] for row in connection.execute(f"DESCRIBE {target}").fetchall()}
+            for name in columns:
+                if name in existing:
+                    connection.execute(f"ALTER TABLE {target} DROP COLUMN {quote_identifier(name)}")
+        dataset.columns.filter(name__in=columns).delete()
+        dataset.enrichment_jobs.filter(status__in=["queued", "running", "complete", "failed"]).update(status="reverted", current_stage="Enrichment removed")
+        return {"removed_columns": columns}
+
     @classmethod
     def start(cls, dataset: DatasetProfile, source_column: DatasetColumn, identifier_type: str, packs: list[str]) -> EnrichmentJob:
         if source_column.dataset_id != dataset.id:
