@@ -5,6 +5,7 @@ from unittest.mock import MagicMock, patch
 import duckdb
 
 from django.core.files.uploadedfile import SimpleUploadedFile
+from django.core.management import call_command
 from django.test import TestCase, override_settings
 
 from apps.metadata_filter.domain.generic import (
@@ -61,6 +62,15 @@ class GenericDatasetTests(TestCase):
         self.assertEqual(dataset.columns.count(), 3)
         self.assertIn("fox", dataset.columns.get(name="animal_name").sample_values)
         self.assertEqual(len(dataset.sha256), 64)
+
+    def test_storage_reconciliation_marks_missing_uploaded_table_failed(self):
+        dataset = self.upload()
+        with duckdb.connect(str(Path(self.temporary.name) / "datasets.duckdb")) as connection:
+            connection.execute(f'DROP TABLE "{dataset.storage_table}"')
+        call_command("reconcile_dataset_storage")
+        dataset.refresh_from_db()
+        self.assertEqual(dataset.status, "failed")
+        self.assertIn("missing", dataset.error_message)
 
     def test_authenticated_upload_api_accepts_multipart_csv(self):
         uploaded = SimpleUploadedFile("tiny.csv", b"city,value\nBoston,2\n", content_type="text/csv")
