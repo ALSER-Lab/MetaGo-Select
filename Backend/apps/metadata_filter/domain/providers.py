@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from datetime import timedelta
 from urllib.parse import quote
+import re
 
 import duckdb
 import requests
@@ -22,6 +23,9 @@ def nested(payload: dict, path: str):
 
 
 NCBI_FIELDS = (
+    ("ncbi_resolution_match_count", "BIGINT", "_resolution_match_count", "Number of NCBI assemblies related to the supplied identifier."),
+    ("ncbi_resolved_accessions", "VARCHAR", "_resolved_accessions", "All related assembly accessions, ranked and separated by semicolons."),
+    ("ncbi_resolution_policy", "VARCHAR", "_resolution_policy", "Policy used when one identifier relates to multiple assemblies."),
     ("ncbi_current_accession", "VARCHAR", "current_accession", "Current NCBI assembly accession."),
     ("ncbi_paired_accession", "VARCHAR", "paired_accession", "Paired GenBank or RefSeq assembly accession."),
     ("ncbi_source_database", "VARCHAR", "source_database", "NCBI source database."),
@@ -96,18 +100,105 @@ class NCBIAssemblyProvider:
                 cached[accession] = report
         return cached
 
+    @staticmethod
+    def _preferred(reports: list[dict]) -> list[dict]:
+        level = {"Complete Genome": 4, "Chromosome": 3, "Scaffold": 2, "Contig": 1}
+        return sorted(reports, key=lambda report: (
+            bool(nested(report, "assembly_info.refseq_category")),
+            report.get("accession", "").startswith("GCF_"),
+            nested(report, "assembly_info.assembly_status") == "current",
+            level.get(nested(report, "assembly_info.assembly_level"), 0),
+        ), reverse=True)
+
+    @classmethod
+    def _fetch_related(cls, identifier_type: str, identifiers: list[str]) -> dict[str, list[dict]]:
+        route = {"biosample_accession": "biosample", "bioproject_accession": "bioproject"}[identifier_type]
+        cleaned = list(dict.fromkeys(str(value).strip().upper() for value in identifiers if str(value).strip()))
+        if len(cleaned) > settings.NCBI_ENRICHMENT_MAX_IDENTIFIERS:
+            raise ValueError(f"NCBI enrichment supports at most {settings.NCBI_ENRICHMENT_MAX_IDENTIFIERS:,} unique identifiers per job")
+        headers = {"Accept": "application/json", "User-Agent": "MetaGo-Select/1.0 (genomic metadata enrichment)"}
+        if settings.NCBI_API_KEY:
+            headers["api-key"] = settings.NCBI_API_KEY
+        resolved = {}
+        for identifier in cleaned:
+            url = f"{settings.NCBI_DATASETS_API_URL}/genome/{route}/{quote(identifier, safe='')}/dataset_report"
+            reports, token = [], None
+            while True:
+                params = {"page_size": 1000}
+                if token:
+                    params["page_token"] = token
+                response = requests.get(url, params=params, headers=headers, timeout=45)
+                response.raise_for_status()
+                payload = response.json()
+                reports.extend(payload.get("reports", []))
+                token = payload.get("next_page_token")
+                if not token or len(reports) >= settings.NCBI_ENRICHMENT_MAX_IDENTIFIERS:
+                    break
+            if reports:
+                retrieved = timezone.now().isoformat()
+                ranked = cls._preferred(reports[:settings.NCBI_ENRICHMENT_MAX_IDENTIFIERS])
+                accessions = [report.get("accession", "") for report in ranked if report.get("accession")]
+                for report in ranked:
+                    report["_retrieved_at"], report["_source_url"] = retrieved, url
+                    report["_resolution_match_count"] = len(reports)
+                    report["_resolved_accessions"] = ";".join(accessions)
+                    report["_resolution_policy"] = "preferred assembly: RefSeq/reference/current/completeness; all accessions retained"
+                resolved[identifier] = ranked
+        return resolved
+
+    @classmethod
+    def resolve(cls, identifiers: dict[str, list[str]]) -> dict[tuple[str, str], list[dict]]:
+        resolved = {}
+        assembly = cls.fetch(identifiers.get("assembly_accession", []))
+        for identifier, report in assembly.items():
+            report["_resolution_match_count"] = 1
+            report["_resolved_accessions"] = report.get("accession", identifier)
+            report["_resolution_policy"] = "exact assembly accession"
+            resolved[("assembly_accession", identifier)] = [report]
+        for kind in ("biosample_accession", "bioproject_accession"):
+            for identifier, reports in cls._fetch_related(kind, identifiers.get(kind, [])).items():
+                resolved[(kind, identifier)] = reports
+        sra_values = list(dict.fromkeys(str(value).strip().upper() for value in identifiers.get("sra_run_accession", []) if str(value).strip()))
+        if len(sra_values) > settings.NCBI_ENRICHMENT_MAX_IDENTIFIERS:
+            raise ValueError(f"NCBI enrichment supports at most {settings.NCBI_ENRICHMENT_MAX_IDENTIFIERS:,} unique identifiers per job")
+        headers = {"Accept": "application/json", "User-Agent": "MetaGo-Select/1.0 (genomic metadata enrichment)"}
+        for sra in sra_values:
+            search = requests.get("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi", params={"db": "sra", "term": f"{sra}[Accession]", "retmode": "json"}, headers=headers, timeout=45)
+            search.raise_for_status()
+            ids = search.json().get("esearchresult", {}).get("idlist", [])
+            if not ids:
+                continue
+            summary = requests.get("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi", params={"db": "sra", "id": ids[0], "retmode": "json"}, headers=headers, timeout=45)
+            summary.raise_for_status()
+            record = summary.json().get("result", {}).get(ids[0], {})
+            xml = record.get("expxml", "")
+            biosample = re.search(r"<Biosample>([^<]+)</Biosample>", xml, re.I)
+            bioproject = re.search(r"<Bioproject>([^<]+)</Bioproject>", xml, re.I)
+            linked = None
+            if biosample:
+                linked = cls._fetch_related("biosample_accession", [biosample.group(1)]).get(biosample.group(1).upper())
+            if not linked and bioproject:
+                linked = cls._fetch_related("bioproject_accession", [bioproject.group(1)]).get(bioproject.group(1).upper())
+            if linked:
+                for report in linked:
+                    report["_resolution_policy"] = f"SRA run resolved through {'BioSample' if biosample else 'BioProject'}; " + report["_resolution_policy"]
+                resolved[("sra_run_accession", sra)] = linked
+        return resolved
+
     @classmethod
     def apply(cls, job) -> tuple[int, list[str]]:
         target = quote_identifier(job.dataset.storage_table)
         raw_mappings = job.identifier_mappings or [{"column_id": job.source_column_id, "identifier_type": job.identifier_type, "priority": 0}]
         columns = {column.id: column for column in job.dataset.columns.filter(id__in=[item["column_id"] for item in raw_mappings])}
-        mappings = [item for item in raw_mappings if item["identifier_type"] == "assembly_accession" and item["column_id"] in columns]
+        supported = {"assembly_accession", "biosample_accession", "bioproject_accession", "sra_run_accession"}
+        mappings = [item for item in raw_mappings if item["identifier_type"] in supported and item["column_id"] in columns]
         with duckdb.connect(settings.GENERIC_DATA_DATABASE_PATH) as connection:
-            accessions = [str(row[0]) for mapping in mappings for row in connection.execute(f"SELECT DISTINCT {quote_identifier(columns[mapping['column_id']].name)} FROM {target} WHERE {quote_identifier(columns[mapping['column_id']].name)} IS NOT NULL").fetchall()]
-        reports = cls.fetch(accessions)
+            identifiers = {kind: [str(row[0]) for mapping in mappings if mapping["identifier_type"] == kind for row in connection.execute(f"SELECT DISTINCT {quote_identifier(columns[mapping['column_id']].name)} FROM {target} WHERE {quote_identifier(columns[mapping['column_id']].name)} IS NOT NULL").fetchall()] for kind in supported}
+        reports = cls.resolve(identifiers)
         rows = []
-        for accession, report in reports.items():
-            rows.append([accession, *[nested(report, path) for _, _, path, _ in NCBI_FIELDS]])
+        for (kind, identifier), matches in reports.items():
+            report = matches[0]
+            rows.append([kind, identifier, *[nested(report, path) for _, _, path, _ in NCBI_FIELDS]])
         with duckdb.connect(settings.GENERIC_DATA_DATABASE_PATH) as connection:
             existing = {row[0] for row in connection.execute(f"DESCRIBE {target}").fetchall()}
             for name, field_type, _, description in NCBI_FIELDS:
@@ -116,16 +207,17 @@ class NCBIAssemblyProvider:
                 DatasetColumn.objects.update_or_create(dataset=job.dataset, name=name, defaults={"data_type": field_type, "description": description, "semantic_status": "known", "question": "", "sample_values": []})
                 connection.execute(f"UPDATE {target} SET {quote_identifier(name)} = NULL")
             if rows:
-                definitions = ", ".join(["accession VARCHAR", *[f"{quote_identifier(name)} {field_type}" for name, field_type, _, _ in NCBI_FIELDS]])
+                definitions = ", ".join(["identifier_type VARCHAR", "identifier VARCHAR", *[f"{quote_identifier(name)} {field_type}" for name, field_type, _, _ in NCBI_FIELDS]])
                 connection.execute(f"CREATE TEMP TABLE ncbi_results ({definitions})")
-                placeholders = ",".join("?" for _ in range(len(NCBI_FIELDS) + 1))
+                placeholders = ",".join("?" for _ in range(len(NCBI_FIELDS) + 2))
                 connection.executemany(f"INSERT INTO ncbi_results VALUES ({placeholders})", rows)
                 assignments = ", ".join(f"{quote_identifier(name)} = source.{quote_identifier(name)}" for name, _, _, _ in NCBI_FIELDS)
                 clauses = []
                 for mapping in mappings:
                     source_column = quote_identifier(columns[mapping["column_id"]].name)
-                    connection.execute(f"UPDATE {target} target SET {assignments} FROM ncbi_results source WHERE target.ncbi_current_accession IS NULL AND upper(trim(cast(target.{source_column} AS VARCHAR))) = source.accession")
-                    clauses.append(f"EXISTS (SELECT 1 FROM ncbi_results source WHERE upper(trim(cast(target.{source_column} AS VARCHAR))) = source.accession)")
+                    kind = mapping["identifier_type"]
+                    connection.execute(f"UPDATE {target} target SET {assignments} FROM ncbi_results source WHERE target.ncbi_current_accession IS NULL AND source.identifier_type = ? AND upper(trim(cast(target.{source_column} AS VARCHAR))) = source.identifier", [kind])
+                    clauses.append(f"EXISTS (SELECT 1 FROM ncbi_results source WHERE source.identifier_type = '{kind}' AND upper(trim(cast(target.{source_column} AS VARCHAR))) = source.identifier)")
                 matched = connection.execute(f"SELECT count(*) FROM {target} target WHERE {' OR '.join(clauses)}").fetchone()[0]
             else:
                 matched = 0

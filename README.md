@@ -92,11 +92,13 @@ The default job limit is 10,000 unique accessions to prevent an accidental
 unbounded external request. NCBI availability and its submitted BioSample
 metadata quality remain external constraints.
 
-Recognizing an identifier does not imply that every provider is installed for
-it. The current local packs accept assembly accessions and species TaxIDs; the
-live NCBI pack accepts assembly accessions. BioSample, BioProject, and SRA IDs
-are recognized and can be mapped now, while packs that safely resolve their
-one-to-many relationships can be added without changing the upload workflow.
+The current local packs accept assembly accessions and species TaxIDs. The live
+NCBI pack accepts assembly, BioSample, BioProject, and SRA run accessions. For
+one-to-many relationships it preserves the uploaded row, records the complete
+ranked accession list and match count, and selects one scalar metadata record
+deterministically: reference category, then RefSeq, current status, and assembly
+completeness. This policy is written into `ncbi_resolution_policy` rather than
+silently discarding alternate assemblies.
 
 For a quick demonstration, upload
 [`examples/demo_genome_metadata.csv`](examples/demo_genome_metadata.csv). The

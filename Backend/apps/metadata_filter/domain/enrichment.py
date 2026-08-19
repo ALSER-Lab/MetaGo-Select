@@ -56,7 +56,7 @@ PACKS = {
         "ncbi_assembly_biosample", "NCBI Assembly and BioSample (live)",
         "Current assembly statistics, BioSample context, quality metrics, annotation, and project metadata retrieved from NCBI.",
         tuple((name, field_type, description) for name, field_type, _, description in NCBI_FIELDS),
-        identifiers=("assembly_accession",), provider="ncbi_datasets_v2", cost="live network metadata lookup",
+        identifiers=("assembly_accession", "biosample_accession", "bioproject_accession", "sra_run_accession"), provider="ncbi_datasets_v2", cost="live network metadata lookup",
     ),
 }
 
@@ -147,18 +147,18 @@ class EnrichmentService:
         target = quote_identifier(dataset.storage_table)
         matched, unmatched, provider_coverage, conflicts = 0, [], {}, 0
         fields = ["enrich_match_method", "enrich_source_dataset", "enrich_source_sha256"] if local_selected else []
-        ncbi_reports = {}
+        ncbi_resolved = {}
         if any(PACKS[key].provider == "ncbi_datasets_v2" for key in selected):
             with duckdb.connect(settings.GENERIC_DATA_DATABASE_PATH, read_only=True) as connection:
-                values = [str(row[0]) for mapping in mappings if mapping["identifier_type"] == "assembly_accession" for row in connection.execute(f"SELECT DISTINCT {quote_identifier(mapping['column'].name)} FROM {target} WHERE {quote_identifier(mapping['column'].name)} IS NOT NULL").fetchall()]
-            ncbi_reports = NCBIAssemblyProvider.fetch(values)
+                identifiers = {kind: [str(row[0]) for mapping in mappings if mapping["identifier_type"] == kind for row in connection.execute(f"SELECT DISTINCT {quote_identifier(mapping['column'].name)} FROM {target} WHERE {quote_identifier(mapping['column'].name)} IS NOT NULL").fetchall()] for kind in ("assembly_accession", "biosample_accession", "bioproject_accession", "sra_run_accession")}
+            ncbi_resolved = NCBIAssemblyProvider.resolve(identifiers)
         with duckdb.connect(settings.GENERIC_DATA_DATABASE_PATH) as connection:
             clauses, labels = [], []
             if local_selected:
                 connection.execute(f"ATTACH '{quote_path(source_db)}' AS metago (READ_ONLY)")
-            if ncbi_reports:
-                connection.execute("CREATE TEMP TABLE ncbi_preview_keys (accession VARCHAR)")
-                connection.executemany("INSERT INTO ncbi_preview_keys VALUES (?)", [(key,) for key in ncbi_reports])
+            if ncbi_resolved:
+                connection.execute("CREATE TEMP TABLE ncbi_preview_keys (identifier_type VARCHAR, identifier VARCHAR)")
+                connection.executemany("INSERT INTO ncbi_preview_keys VALUES (?, ?)", [(kind, value) for (kind, value) in ncbi_resolved])
             for index, mapping in enumerate(mappings):
                 identifier = quote_identifier(mapping["column"].name)
                 kind = mapping["identifier_type"]
@@ -168,8 +168,8 @@ class EnrichmentService:
                     target_expr = f"upper(trim(cast(target.{identifier} AS VARCHAR)))" if kind == "assembly_accession" else f"try_cast(target.{identifier} AS BIGINT)"
                     source_expr = "upper(source.assembly)" if kind == "assembly_accession" else "source.species_tax_id"
                     mapping_clauses.append(f"EXISTS (SELECT 1 FROM metago.genome_metadata source WHERE {target_expr} = {source_expr})")
-                if ncbi_reports and kind == "assembly_accession":
-                    mapping_clauses.append(f"EXISTS (SELECT 1 FROM ncbi_preview_keys source WHERE upper(trim(cast(target.{identifier} AS VARCHAR))) = source.accession)")
+                if ncbi_resolved and kind in {"assembly_accession", "biosample_accession", "bioproject_accession", "sra_run_accession"}:
+                    mapping_clauses.append(f"EXISTS (SELECT 1 FROM ncbi_preview_keys source WHERE source.identifier_type = '{kind}' AND upper(trim(cast(target.{identifier} AS VARCHAR))) = source.identifier)")
                 if mapping_clauses:
                     clause = "(" + " OR ".join(mapping_clauses) + ")"
                     clauses.append(clause)

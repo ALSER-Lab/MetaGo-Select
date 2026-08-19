@@ -26,6 +26,7 @@ import {
 } from "@/lib/api/conversations"
 
 import { getCurrentUser } from "@/lib/api/users"
+import { ApiError } from "@/lib/api/client"
 
 interface SidebarProps {
   isOpen?: boolean
@@ -54,6 +55,14 @@ export default function Sidebar({
 
   const [chatHistory, setChatHistory] = useState<Conversation[]>([])
 
+  async function handleLoadError(err: unknown) {
+    if (err instanceof ApiError && err.status === 401) {
+      await signOut({ callbackUrl: "/login" })
+      return
+    }
+    console.error(err)
+  }
+
   useEffect(() => {
     document.documentElement.classList.toggle("dark", darkMode)
   }, [darkMode])
@@ -64,9 +73,7 @@ export default function Sidebar({
       try {
         const conversations = await listConversations()
         setChatHistory(conversations)
-      } catch (err) {
-        console.error(err)
-      }
+      } catch (err) { await handleLoadError(err) }
     }
 
     loadConversations()
@@ -78,9 +85,7 @@ export default function Sidebar({
       try {
         const u = await getCurrentUser()
         setUser(u)
-      } catch (err) {
-        console.error(err)
-      }
+      } catch (err) { await handleLoadError(err) }
     }
 
     loadUser()

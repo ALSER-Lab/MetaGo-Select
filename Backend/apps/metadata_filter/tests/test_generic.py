@@ -72,6 +72,10 @@ class GenericDatasetTests(TestCase):
         self.assertEqual(response.status_code, 200, response.content)
         self.assertEqual(response.json()["data"]["row_count"], 1)
 
+    def test_expired_or_invalid_token_returns_401_instead_of_server_error(self):
+        response = self.client.get("/api/v1/datasets/", HTTP_AUTHORIZATION="Bearer expired-token")
+        self.assertEqual(response.status_code, 401)
+
     def test_built_in_catalog_endpoint_reports_actual_source(self):
         response = self.client.get("/api/v1/datasets/built-in", **self.auth())
         self.assertEqual(response.status_code, 200, response.content)
@@ -198,3 +202,25 @@ class GenericDatasetTests(TestCase):
             row = connection.execute(f'SELECT ncbi_biosample_accession, ncbi_host, ncbi_total_sequence_length FROM "{dataset.storage_table}" WHERE assembly_accession = ?', ["GCF_TEST.1"]).fetchone()
         self.assertEqual(row, ("SAMN1", "human", 1234))
         get.assert_called_once()
+
+    @patch("apps.metadata_filter.domain.providers.requests.get")
+    def test_biosample_identifier_resolves_multiple_assemblies_without_duplicating_rows(self, get):
+        get.return_value.raise_for_status.return_value = None
+        get.return_value.json.return_value = {"reports": [
+            {"accession": "GCA_TEST.1", "current_accession": "GCA_TEST.1", "organism": {"organism_name": "Draft"}, "assembly_info": {"assembly_level": "Contig", "assembly_status": "current", "biosample": {"accession": "SAMN1"}}},
+            {"accession": "GCF_TEST.2", "current_accession": "GCF_TEST.2", "organism": {"organism_name": "Preferred"}, "assembly_info": {"assembly_level": "Complete Genome", "assembly_status": "current", "refseq_category": "reference genome", "biosample": {"accession": "SAMN1"}}},
+        ]}
+        uploaded = SimpleUploadedFile("samples.csv", b"biosample_accession,value\nSAMN1,7\n", content_type="text/csv")
+        with patch.object(DatasetSemanticProfiler, "profile", wraps=DatasetSemanticProfiler.fallback):
+            dataset = DatasetImportService.import_upload(user=self.user, upload=uploaded, name="BioSamples")
+        column = dataset.columns.get(name="biosample_accession")
+        mappings = [{"column": column, "identifier_type": "biosample_accession"}]
+        preview = EnrichmentService.preview(dataset, mappings, ["ncbi_assembly_biosample"])
+        self.assertEqual(preview["matched_rows"], 1)
+        job = EnrichmentService.start(dataset, mappings, ["ncbi_assembly_biosample"])
+        EnrichmentService.advance(job)
+        job.refresh_from_db()
+        self.assertEqual(job.status, "complete")
+        with duckdb.connect(str(Path(self.temporary.name) / "datasets.duckdb"), read_only=True) as connection:
+            row = connection.execute(f'SELECT count(*), max(ncbi_current_accession), max(ncbi_resolution_match_count), max(ncbi_resolved_accessions) FROM "{dataset.storage_table}"').fetchone()
+        self.assertEqual(row, (1, "GCF_TEST.2", 2, "GCF_TEST.2;GCA_TEST.1"))

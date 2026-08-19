@@ -88,6 +88,7 @@ export default function EnrichmentPanel({ dataset, onComplete }: { dataset: Data
   if (!catalog) return <div className="mt-4 text-xs text-neutral-500">Loading compatible enrichment packs…</div>
   const running = job?.status === "queued" || job?.status === "running"
   const mappedTypes = new Set(mappings.map(mapping => mapping.identifier_type))
+  const hasOneToManyIdentifier = mappings.some(mapping => ["biosample_accession", "bioproject_accession", "sra_run_accession"].includes(mapping.identifier_type))
 
   return <div className="mt-4 rounded-xl border border-violet-200 bg-violet-50/60 p-4 dark:border-violet-900 dark:bg-violet-950/20">
     <div className="flex items-center gap-2 font-semibold"><FlaskConical size={16} /> Enrichment packs</div>
@@ -105,6 +106,7 @@ export default function EnrichmentPanel({ dataset, onComplete }: { dataset: Data
       <button type="button" onClick={addMapping} disabled={mappings.length >= catalog.identifier_columns.length} className="w-full rounded-lg border border-violet-300 px-3 py-2 text-xs text-violet-700 disabled:opacity-40">Add another identifier column</button>
     </div>}
     {!catalog.detected_identifier_types.length && <p className="mt-2 rounded-lg bg-amber-50 p-2 text-xs text-amber-800 dark:bg-amber-950/30 dark:text-amber-200">No identifier was confidently detected. Choose a column and tell MetaGo whether it contains assembly accessions or TaxIDs.</p>}
+    {hasOneToManyIdentifier && <p className="mt-2 rounded-lg bg-blue-50 p-2 text-xs text-blue-900 dark:bg-blue-950/30 dark:text-blue-100"><strong>One-to-many relationship:</strong> a BioSample, BioProject, or SRA run can link to several assemblies. MetaGo keeps the original row, stores every resolved accession, and fills scalar metadata from a deterministic preferred assembly (reference/RefSeq, current status, then assembly completeness).</p>}
     <div className="mt-3 flex items-center justify-between text-xs"><strong>Information to add</strong><span className="flex gap-2"><button type="button" onClick={() => { setSelected(catalog.packs.filter(pack => pack.identifiers.some(identifier => mappedTypes.has(identifier))).map(pack => pack.key)); setPreview(null) }} className="text-violet-700">Select all compatible</button><button type="button" onClick={() => { setSelected([]); setPreview(null) }} className="text-neutral-500">Clear</button></span></div>
     <div className="mt-2 grid gap-2 md:grid-cols-2">
       {catalog.packs.map(pack => { const compatible = pack.identifiers.some(identifier => mappedTypes.has(identifier)); return <label key={pack.key} className={`flex gap-2 rounded-lg border bg-white p-3 text-xs dark:border-neutral-800 dark:bg-neutral-900 ${compatible ? "" : "opacity-45"}`}>
