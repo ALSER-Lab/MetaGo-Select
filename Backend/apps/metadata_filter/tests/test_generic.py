@@ -83,6 +83,16 @@ class GenericDatasetTests(TestCase):
         self.assertNotIn("OR 1=1", sql)
         self.assertIn("or 1=1", params[0])
 
+    def test_contains_any_builds_parameterized_or_filter(self):
+        dataset = self.upload()
+        plan = {"conditions": [{"column": "habitat", "operator": "contains_any", "value": "forest, ocean"}], "sort": [], "limit": 100}
+        sql, params = GenericQueryService.build_query(dataset, plan)
+        self.assertIn(" OR ", sql)
+        self.assertEqual(params[:2], ["%forest%", "%ocean%"])
+        rows, count, _ = GenericQueryService.execute(dataset, plan)
+        self.assertEqual(count, 2)
+        self.assertEqual(len(rows), 2)
+
     def test_all_match_export_is_not_limited_by_preview(self):
         dataset = self.upload()
         plan = {"conditions": [], "sort": [], "limit": 1}
