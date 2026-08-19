@@ -3,6 +3,7 @@ from django.utils import timezone
 from django.conf import settings
 import duckdb
 import re
+from pathlib import Path
 from ninja import File, Form, Router, Schema, UploadedFile
 
 from apps.conversations.domain.services import ConversationService
@@ -50,6 +51,21 @@ def serialize(dataset: DatasetProfile, *, include_columns=True):
 def list_datasets(request: HttpRequest):
     datasets = DatasetProfile.objects.filter(owner=request.user).prefetch_related("columns").order_by("-created_at")
     return {"success": True, "data": [serialize(dataset) for dataset in datasets]}
+
+
+@router.get("/built-in")
+def built_in_catalog(request: HttpRequest):
+    database_path = Path(settings.METADATA_DATABASE_PATH)
+    if not database_path.exists():
+        return {"success": True, "data": {"available": False, "name": "Built-in Genome Catalog", "row_count": 0, "columns": [], "description": "The local catalog has not been built yet."}, "error": None}
+    with duckdb.connect(str(database_path), read_only=True) as connection:
+        row_count = connection.execute("SELECT count(*) FROM genome_metadata").fetchone()[0]
+        columns = [row[0] for row in connection.execute("DESCRIBE genome_metadata").fetchall()]
+    return {"success": True, "data": {
+        "available": True, "name": "Built-in Genome Catalog", "row_count": row_count,
+        "columns": columns,
+        "description": "MetaGo's read-only catalog of genome assemblies, reference rankings, taxonomy, and pathogen evidence.",
+    }, "error": None}
 
 
 @router.post("/upload")

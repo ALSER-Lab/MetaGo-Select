@@ -23,6 +23,14 @@ export type DatasetProfile = {
   latest_enrichment?: EnrichmentJob | null
 }
 
+export type BuiltInCatalog = {
+  available: boolean
+  name: string
+  row_count: number
+  columns: string[]
+  description: string
+}
+
 export type EnrichmentJob = {
   id: string
   dataset_id: string
@@ -52,6 +60,11 @@ async function authHeaders() {
 export async function listDatasets() {
   const response = await fetch(`${API_BASE_URL}/api/v1/datasets/`, { headers: await authHeaders() })
   return parseApiResponse<DatasetProfile[]>(response)
+}
+
+export async function getBuiltInCatalog() {
+  const response = await fetch(`${API_BASE_URL}/api/v1/datasets/built-in`, { headers: await authHeaders() })
+  return parseApiResponse<BuiltInCatalog>(response)
 }
 
 export async function uploadDataset(name: string, file: File) {
