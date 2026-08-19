@@ -5,6 +5,48 @@ LLM turns follow-up requests into a constrained filter plan; a deterministic,
 parameterized DuckDB query applies it to 2,072,992 assembly records. The UI
 preserves filter state, shows ranked previews, and exports results as CSV.
 
+The filtering workspace is dataset-agnostic. The pathogen catalog remains the
+built-in example, while authenticated users can upload arbitrary CSV or Parquet
+metadata from the **Datasets** page. Each upload is stored as its own isolated
+DuckDB table.
+
+## Using another dataset
+
+1. Open **Datasets** and upload a CSV or Parquet file.
+2. MetaGo inspects column types and representative values, then asks about any
+   column whose meaning is not sufficiently clear.
+3. Answer in natural language, either by clicking the column or in chat—for
+   example, `The column xq means the laboratory's internal specimen quality code.`
+4. The definition is saved in that dataset's reusable schema profile.
+5. Choose **Chat with dataset** and describe filters or priority ordering in
+   ordinary language.
+
+The LLM produces a constrained plan containing only known column names and
+supported operators. DuckDB applies the validated plan; the LLM never executes
+arbitrary SQL. Uploaded cell values are treated as untrusted data rather than
+instructions.
+
+Generic dataset conversations provide separate downloads for the preview and
+all matching rows. Full exports are streamed in chunks rather than accumulated
+in application memory. A provenance JSON download records the source SHA-256,
+saved column semantics, exact filter plan, match count, and generation time.
+
+## Measuring candidate recall
+
+Claims such as “Broad has high recall” must be measured with known-positive
+cases. Copy `Backend/scripts/recall_cases.example.json`, replace the placeholder
+with independently confirmed cases, and run:
+
+```bash
+cd Backend
+uv run python scripts/evaluate_recall.py /path/to/validated_cases.json \
+  --cutoffs 100,1000,10000
+```
+
+The report calculates Recall@N and preserves per-case match counts and query
+times. MetaGo does not display an accuracy percentage until supporting cases
+have actually been evaluated.
+
 ## Quick start with Docker
 
 Requirements: Docker Desktop, an OpenRouter API key, and the demo DuckDB file.

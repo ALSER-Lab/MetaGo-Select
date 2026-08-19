@@ -6,6 +6,8 @@ from django.http import HttpRequest, StreamingHttpResponse
 
 from apps.messages.domain.services import ChatService
 from apps.metadata_filter.domain.services import MetadataChatService
+from apps.metadata_filter.domain.generic import GenericDatasetChatService
+from apps.metadata_filter.models import FilterSession
 from apps.conversations.domain.exceptions import ConversationNotFoundError
 from apps.messages.domain.exceptions import (
     InvalidMessageContentError,
@@ -136,11 +138,9 @@ def stream_message(request: HttpRequest, payload: ChatSendInput):
 
     def events():
         try:
-            reply = MetadataChatService.respond(
-                user=request.user,
-                conversation_id=payload.conversation_id,
-                content=payload.message,
-            )
+            session = FilterSession.objects.filter(conversation_id=payload.conversation_id).first()
+            service = GenericDatasetChatService if session and session.dataset_id else MetadataChatService
+            reply = service.respond(user=request.user, conversation_id=payload.conversation_id, content=payload.message)
             yield json.dumps({"type": "delta", "content": reply}) + "\n"
             yield json.dumps({"type": "done"}) + "\n"
         except ConversationNotFoundError:

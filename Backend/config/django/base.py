@@ -34,6 +34,11 @@ OPENROUTER_BASE_URL = os.getenv("OPENROUTER_BASE_URL", "https://openrouter.ai/ap
 METADATA_DATABASE_PATH = os.getenv(
     "METADATA_DATABASE_PATH", str(BASE_DIR / "data" / "metago_demo.duckdb")
 )
+GENERIC_DATA_DATABASE_PATH = os.getenv(
+    "GENERIC_DATA_DATABASE_PATH", str(BASE_DIR / "data" / "user_datasets.duckdb")
+)
+DATASET_UPLOAD_MAX_BYTES = int(os.getenv("DATASET_UPLOAD_MAX_BYTES", str(1024 * 1024 * 1024)))
+DATASET_MAX_COLUMNS = int(os.getenv("DATASET_MAX_COLUMNS", "500"))
 
 ALLOWED_HOSTS = [
     host.strip()

@@ -1,0 +1,11 @@
+[
+  {
+    "name": "replace-with-validated-case",
+    "filters": {
+      "confidence_mode": "broad",
+      "human_host_only": true,
+      "symptoms": ["cough"]
+    },
+    "expected_assemblies": ["GCA_REPLACE_WITH_CONFIRMED_POSITIVE"]
+  }
+]

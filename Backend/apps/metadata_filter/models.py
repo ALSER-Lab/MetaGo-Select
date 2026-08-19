@@ -1,4 +1,42 @@
 from django.db import models
+import uuid
+
+
+class DatasetProfile(models.Model):
+    STATUS_CHOICES = [
+        ("profiling", "Profiling"),
+        ("needs_semantics", "Needs column definitions"),
+        ("ready", "Ready"),
+        ("failed", "Failed"),
+    ]
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    owner = models.ForeignKey("users.User", on_delete=models.CASCADE, related_name="datasets")
+    name = models.CharField(max_length=200)
+    original_filename = models.CharField(max_length=255)
+    source_format = models.CharField(max_length=20)
+    storage_table = models.CharField(max_length=80, unique=True)
+    sha256 = models.CharField(max_length=64, blank=True)
+    row_count = models.PositiveBigIntegerField(default=0)
+    status = models.CharField(max_length=30, choices=STATUS_CHOICES, default="profiling")
+    error_message = models.TextField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+
+class DatasetColumn(models.Model):
+    STATUS_CHOICES = [("known", "Known"), ("ambiguous", "Ambiguous"), ("user_defined", "User defined")]
+    dataset = models.ForeignKey(DatasetProfile, on_delete=models.CASCADE, related_name="columns")
+    name = models.CharField(max_length=255)
+    data_type = models.CharField(max_length=100)
+    description = models.TextField(blank=True)
+    semantic_status = models.CharField(max_length=20, choices=STATUS_CHOICES, default="ambiguous")
+    question = models.TextField(blank=True)
+    sample_values = models.JSONField(default=list)
+    filterable = models.BooleanField(default=True)
+    rankable = models.BooleanField(default=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["dataset", "name"], name="unique_dataset_column")]
 
 
 class FilterSession(models.Model):
@@ -8,8 +46,9 @@ class FilterSession(models.Model):
         related_name="filter_session",
     )
     filters = models.JSONField(default=dict)
+    dataset = models.ForeignKey(
+        DatasetProfile, null=True, blank=True, on_delete=models.SET_NULL, related_name="filter_sessions"
+    )
     last_result_count = models.PositiveIntegerField(default=0)
     last_query_ms = models.FloatField(default=0)
     updated_at = models.DateTimeField(auto_now=True)
-
-

@@ -159,8 +159,9 @@ export default function Sidebar({
 
         <SidebarButton
           icon={<FolderOpen size={18} />}
-          label="Projects"
+          label="Datasets"
           isOpen={isOpen}
+          onClick={() => router.push("/datasets")}
         />
 
       </div>
