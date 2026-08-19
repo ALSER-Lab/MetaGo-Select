@@ -59,6 +59,13 @@ CARD, InterPro, virulence, mobile-element, and other providers. Sequence-based
 packs will require explicit genome downloads and are not represented as simple
 metadata lookups.
 
+For a quick demonstration, upload
+[`examples/demo_genome_metadata.csv`](examples/demo_genome_metadata.csv). The
+app should detect `assembly_accession` automatically. Select all five packs and
+start enrichment; five rows should match the local catalog and the deliberately
+invalid `GCA_999999999.9` row should remain unmatched, demonstrating that the
+application does not fabricate annotations for unknown identifiers.
+
 ## Measuring candidate recall
 
 Claims such as “Broad has high recall” must be measured with known-positive

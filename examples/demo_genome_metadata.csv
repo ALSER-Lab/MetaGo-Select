@@ -1,0 +1,7 @@
+assembly_accession,sample_label,relative_abundance,collection_context
+GCA_009035845.1,respiratory_sample_A,0.31,human respiratory specimen
+GCA_001941585.1,water_sample_B,0.18,building water system
+GCA_000195955.2,respiratory_sample_C,0.14,human respiratory specimen
+GCA_000006945.2,food_sample_D,0.09,food-associated specimen
+GCA_020736045.1,respiratory_sample_E,0.06,human respiratory specimen
+GCA_999999999.9,unknown_sample_F,0.02,unmatched demonstration record
