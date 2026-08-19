@@ -33,9 +33,11 @@ saved column semantics, exact filter plan, match count, and generation time.
 
 ## Optional genomic enrichment
 
-Uploaded datasets with an NCBI assembly accession or species TaxID column can
-be enriched from the local curated MetaGo catalog. Open a dataset, choose
-**Enrich dataset**, confirm which column contains the identifier, and select
+Uploaded datasets can map more than one identifier column. MetaGo recognizes
+NCBI assembly accessions, species TaxIDs, BioSample accessions, BioProject
+accessions, and SRA run accessions. Installed packs are enabled only when they
+support at least one confirmed identifier. Open a dataset, choose **Enrich
+dataset**, confirm the suggested primary and fallback identifiers, and select
 any combination of these packs:
 
 - organism identity;
@@ -45,9 +47,11 @@ any combination of these packs:
 - evidence provenance.
 
 Before any columns are added, **Preview matches** reports exact matched and
-unmatched row counts, example unmatched identifiers, and the number of fields
-that will be created. Detected mappings are shown as one plain-language
-sentence; the raw column/type selectors stay under **Change mapping**. A
+unmatched row counts, coverage for each identifier, identifier disagreements,
+example unmatched identifiers, and the number of fields that will be created.
+Identifiers are tried in the displayed priority order, so an exact assembly
+accession can be primary and species TaxID can fill otherwise-unmatched rows.
+The raw column/type selectors stay under **Change mappings**. A
 completed enrichment can be refreshed from a new preview or removed entirely,
 without touching the originally uploaded fields.
 
@@ -63,12 +67,11 @@ Uploaded-dataset chats show active conditions and priority sorting as removable
 chips. Removing a chip immediately reruns the deterministic query, making the
 LLM-generated plan visible and editable without another prompt.
 
-The built-in pack provider is deliberately local so the Docker demo is
-reproducible and does not depend on third-party API availability. The pack
-catalog and execution service provide the extension point for future NCBI,
-CARD, InterPro, virulence, mobile-element, and other providers. Sequence-based
-packs will require explicit genome downloads and are not represented as simple
-metadata lookups.
+The built-in pack provider is deliberately local so the Docker demo remains
+usable without third-party API availability. MetaGo is a metadata selection
+application: it may consume documented annotations from external providers,
+but downloading or analyzing genome/protein sequences belongs to the separate
+downstream pipeline.
 
 ### Independent enrichment providers
 
@@ -89,11 +92,11 @@ The default job limit is 10,000 unique accessions to prevent an accidental
 unbounded external request. NCBI availability and its submitted BioSample
 metadata quality remain external constraints.
 
-CARD, InterPro, virulence-factor, plasmid/mobile-element, phage, and similar
-sequence-derived providers are **not implemented yet**. Those require explicit
-sequence acquisition, tool/database versioning, compute estimates, and separate
-analysis runners; the interface must not label them as ordinary metadata
-lookups until those pipelines exist.
+Recognizing an identifier does not imply that every provider is installed for
+it. The current local packs accept assembly accessions and species TaxIDs; the
+live NCBI pack accepts assembly accessions. BioSample, BioProject, and SRA IDs
+are recognized and can be mapped now, while packs that safely resolve their
+one-to-many relationships can be added without changing the upload workflow.
 
 For a quick demonstration, upload
 [`examples/demo_genome_metadata.csv`](examples/demo_genome_metadata.csv). The

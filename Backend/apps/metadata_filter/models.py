@@ -45,6 +45,7 @@ class EnrichmentJob(models.Model):
     dataset = models.ForeignKey(DatasetProfile, on_delete=models.CASCADE, related_name="enrichment_jobs")
     source_column = models.ForeignKey(DatasetColumn, on_delete=models.PROTECT, related_name="enrichment_jobs")
     identifier_type = models.CharField(max_length=30)
+    identifier_mappings = models.JSONField(default=list)
     packs = models.JSONField(default=list)
     completed_packs = models.JSONField(default=list)
     added_columns = models.JSONField(default=list)

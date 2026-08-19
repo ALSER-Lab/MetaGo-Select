@@ -99,9 +99,11 @@ class NCBIAssemblyProvider:
     @classmethod
     def apply(cls, job) -> tuple[int, list[str]]:
         target = quote_identifier(job.dataset.storage_table)
-        source_column = quote_identifier(job.source_column.name)
+        raw_mappings = job.identifier_mappings or [{"column_id": job.source_column_id, "identifier_type": job.identifier_type, "priority": 0}]
+        columns = {column.id: column for column in job.dataset.columns.filter(id__in=[item["column_id"] for item in raw_mappings])}
+        mappings = [item for item in raw_mappings if item["identifier_type"] == "assembly_accession" and item["column_id"] in columns]
         with duckdb.connect(settings.GENERIC_DATA_DATABASE_PATH) as connection:
-            accessions = [str(row[0]) for row in connection.execute(f"SELECT DISTINCT {source_column} FROM {target} WHERE {source_column} IS NOT NULL").fetchall()]
+            accessions = [str(row[0]) for mapping in mappings for row in connection.execute(f"SELECT DISTINCT {quote_identifier(columns[mapping['column_id']].name)} FROM {target} WHERE {quote_identifier(columns[mapping['column_id']].name)} IS NOT NULL").fetchall()]
         reports = cls.fetch(accessions)
         rows = []
         for accession, report in reports.items():
@@ -112,14 +114,19 @@ class NCBIAssemblyProvider:
                 if name not in existing:
                     connection.execute(f"ALTER TABLE {target} ADD COLUMN {quote_identifier(name)} {field_type}")
                 DatasetColumn.objects.update_or_create(dataset=job.dataset, name=name, defaults={"data_type": field_type, "description": description, "semantic_status": "known", "question": "", "sample_values": []})
+                connection.execute(f"UPDATE {target} SET {quote_identifier(name)} = NULL")
             if rows:
                 definitions = ", ".join(["accession VARCHAR", *[f"{quote_identifier(name)} {field_type}" for name, field_type, _, _ in NCBI_FIELDS]])
                 connection.execute(f"CREATE TEMP TABLE ncbi_results ({definitions})")
                 placeholders = ",".join("?" for _ in range(len(NCBI_FIELDS) + 1))
                 connection.executemany(f"INSERT INTO ncbi_results VALUES ({placeholders})", rows)
                 assignments = ", ".join(f"{quote_identifier(name)} = source.{quote_identifier(name)}" for name, _, _, _ in NCBI_FIELDS)
-                connection.execute(f"UPDATE {target} target SET {assignments} FROM ncbi_results source WHERE upper(trim(cast(target.{source_column} AS VARCHAR))) = source.accession")
-                matched = connection.execute(f"SELECT count(*) FROM {target} target JOIN ncbi_results source ON upper(trim(cast(target.{source_column} AS VARCHAR))) = source.accession").fetchone()[0]
+                clauses = []
+                for mapping in mappings:
+                    source_column = quote_identifier(columns[mapping["column_id"]].name)
+                    connection.execute(f"UPDATE {target} target SET {assignments} FROM ncbi_results source WHERE target.ncbi_current_accession IS NULL AND upper(trim(cast(target.{source_column} AS VARCHAR))) = source.accession")
+                    clauses.append(f"EXISTS (SELECT 1 FROM ncbi_results source WHERE upper(trim(cast(target.{source_column} AS VARCHAR))) = source.accession)")
+                matched = connection.execute(f"SELECT count(*) FROM {target} target WHERE {' OR '.join(clauses)}").fetchone()[0]
             else:
                 matched = 0
         return matched, [field[0] for field in NCBI_FIELDS]

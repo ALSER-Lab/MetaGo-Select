@@ -23,9 +23,21 @@ class BindInput(Schema):
 
 
 class EnrichmentInput(Schema):
-    source_column_id: int
-    identifier_type: str
+    source_column_id: int | None = None
+    identifier_type: str | None = None
+    identifier_mappings: list[dict] | None = None
     packs: list[str]
+
+
+def resolve_mappings(dataset: DatasetProfile, payload: EnrichmentInput):
+    raw = payload.identifier_mappings or ([{"column_id": payload.source_column_id, "identifier_type": payload.identifier_type}] if payload.source_column_id and payload.identifier_type else [])
+    mappings = []
+    for priority, item in enumerate(raw):
+        column = dataset.columns.get(id=int(item["column_id"]))
+        mappings.append({"column": column, "identifier_type": str(item["identifier_type"]), "priority": priority})
+    if not mappings:
+        raise ValueError("Confirm at least one identifier mapping")
+    return mappings
 
 
 def serialize(dataset: DatasetProfile, *, include_columns=True):
@@ -86,10 +98,9 @@ def enrichment_catalog(request: HttpRequest, dataset_id: str):
 @router.post("/{dataset_id}/enrichment/preview")
 def preview_enrichment(request: HttpRequest, dataset_id: str, payload: EnrichmentInput):
     dataset = DatasetProfile.objects.get(id=dataset_id, owner=request.user)
-    source_column = dataset.columns.get(id=payload.source_column_id)
     try:
-        data = EnrichmentService.preview(dataset, source_column, payload.identifier_type, payload.packs)
-    except ValueError as exc:
+        data = EnrichmentService.preview(dataset, resolve_mappings(dataset, payload), payload.packs)
+    except (ValueError, KeyError, TypeError) as exc:
         return JsonResponse({"success": False, "data": None, "error": {"code": "INVALID_ENRICHMENT", "message": str(exc)}}, status=400)
     return {"success": True, "data": data, "error": None}
 
@@ -103,10 +114,9 @@ def remove_enrichment(request: HttpRequest, dataset_id: str):
 @router.post("/{dataset_id}/enrichment/jobs")
 def start_enrichment(request: HttpRequest, dataset_id: str, payload: EnrichmentInput):
     dataset = DatasetProfile.objects.get(id=dataset_id, owner=request.user)
-    source_column = dataset.columns.get(id=payload.source_column_id)
     try:
-        job = EnrichmentService.start(dataset, source_column, payload.identifier_type, payload.packs)
-    except ValueError as exc:
+        job = EnrichmentService.start(dataset, resolve_mappings(dataset, payload), payload.packs)
+    except (ValueError, KeyError, TypeError) as exc:
         return JsonResponse({"success": False, "data": None, "error": {"code": "INVALID_ENRICHMENT", "message": str(exc)}}, status=400)
     return {"success": True, "data": serialize_job(job), "error": None}
 

@@ -44,13 +44,18 @@ export type EnrichmentJob = {
   error_message: string
   source_name: string
   source_sha256: string
+  identifier_mappings: IdentifierMapping[]
 }
 
 export type EnrichmentCatalog = {
   identifier_columns: { id: number; name: string; suggested_identifiers: string[] }[]
   detected_identifier_types: string[]
+  inferred_row_entity: string
+  recommended_mappings: IdentifierMapping[]
   packs: { key: string; name: string; description: string; compatible: boolean; fields: string[]; source: string; provider: string; identifiers: string[]; cost: string }[]
 }
+
+export type IdentifierMapping = { column_id: number; column_name: string; identifier_type: string }
 
 export type EnrichmentPreview = {
   total_rows: number
@@ -60,6 +65,7 @@ export type EnrichmentPreview = {
   fields: string[]
   packs: string[]
   provider_coverage?: Record<string, number>
+  conflicting_rows: number
 }
 
 async function authHeaders() {
@@ -117,20 +123,20 @@ export async function getEnrichmentCatalog(datasetId: string) {
   return parseApiResponse<EnrichmentCatalog>(response)
 }
 
-export async function startEnrichment(datasetId: string, sourceColumnId: number, identifierType: string, packs: string[]) {
+export async function startEnrichment(datasetId: string, identifierMappings: IdentifierMapping[], packs: string[]) {
   const response = await fetch(`${API_BASE_URL}/api/v1/datasets/${datasetId}/enrichment/jobs`, {
     method: "POST",
     headers: { ...(await authHeaders()), "Content-Type": "application/json" },
-    body: JSON.stringify({ source_column_id: sourceColumnId, identifier_type: identifierType, packs })
+    body: JSON.stringify({ identifier_mappings: identifierMappings, packs })
   })
   return parseApiResponse<EnrichmentJob>(response)
 }
 
-export async function previewEnrichment(datasetId: string, sourceColumnId: number, identifierType: string, packs: string[]) {
+export async function previewEnrichment(datasetId: string, identifierMappings: IdentifierMapping[], packs: string[]) {
   const response = await fetch(`${API_BASE_URL}/api/v1/datasets/${datasetId}/enrichment/preview`, {
     method: "POST",
     headers: { ...(await authHeaders()), "Content-Type": "application/json" },
-    body: JSON.stringify({ source_column_id: sourceColumnId, identifier_type: identifierType, packs })
+    body: JSON.stringify({ identifier_mappings: identifierMappings, packs })
   })
   return parseApiResponse<EnrichmentPreview>(response)
 }

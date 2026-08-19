@@ -143,15 +143,18 @@ class GenericDatasetTests(TestCase):
         )
 
     def test_enrichment_catalog_detects_accession_and_applies_selected_pack(self):
-        uploaded = SimpleUploadedFile("genomes.csv", b"assembly,value\nGCF_TEST.1,7\nUNKNOWN,8\n", content_type="text/csv")
+        uploaded = SimpleUploadedFile("genomes.csv", b"assembly,tax_id,value\nGCF_TEST.1,999,7\nUNKNOWN,42,8\n", content_type="text/csv")
         with patch.object(DatasetSemanticProfiler, "profile", wraps=DatasetSemanticProfiler.fallback):
             dataset = DatasetImportService.import_upload(user=self.user, upload=uploaded, name="Genomes")
         source_column = dataset.columns.get(name="assembly")
+        tax_column = dataset.columns.get(name="tax_id")
+        mappings = [{"column": source_column, "identifier_type": "assembly_accession"}, {"column": tax_column, "identifier_type": "tax_id"}]
         self.assertIn("assembly_accession", catalog(dataset)["detected_identifier_types"])
-        job = EnrichmentService.start(dataset, source_column, "assembly_accession", ["organism_identity", "pathogen_clinical"])
-        preview = EnrichmentService.preview(dataset, source_column, "assembly_accession", ["organism_identity", "pathogen_clinical"])
-        self.assertEqual(preview["matched_rows"], 1)
-        self.assertEqual(preview["unmatched_rows"], 1)
+        job = EnrichmentService.start(dataset, mappings, ["organism_identity", "pathogen_clinical"])
+        preview = EnrichmentService.preview(dataset, mappings, ["organism_identity", "pathogen_clinical"])
+        self.assertEqual(preview["matched_rows"], 2)
+        self.assertEqual(preview["unmatched_rows"], 0)
+        self.assertEqual(preview["conflicting_rows"], 1)
         self.assertIn("enrich_symptoms", preview["fields"])
         EnrichmentService.advance(job)
         job.refresh_from_db()
@@ -159,10 +162,11 @@ class GenericDatasetTests(TestCase):
         EnrichmentService.advance(job)
         job.refresh_from_db()
         self.assertEqual(job.status, "complete")
-        self.assertEqual(job.matched_rows, 1)
+        self.assertEqual(job.matched_rows, 2)
         with duckdb.connect(str(Path(self.temporary.name) / "datasets.duckdb"), read_only=True) as connection:
-            row = connection.execute(f'SELECT enrich_scientific_name, enrich_symptoms FROM "{dataset.storage_table}" WHERE assembly = ?', ["GCF_TEST.1"]).fetchone()
-        self.assertEqual(row, ("Test organism", "cough"))
+            rows = connection.execute(f'SELECT enrich_scientific_name, enrich_symptoms, enrich_match_method FROM "{dataset.storage_table}" ORDER BY value').fetchall()
+        self.assertEqual(rows[0], ("Test organism", "cough", "exact_assembly_accession"))
+        self.assertEqual(rows[1], ("Test organism", "cough", "exact_species_taxid_fallback"))
         removed = EnrichmentService.remove_all(dataset)
         self.assertIn("enrich_symptoms", removed["removed_columns"])
         job.refresh_from_db()
@@ -185,7 +189,7 @@ class GenericDatasetTests(TestCase):
         with patch.object(DatasetSemanticProfiler, "profile", wraps=DatasetSemanticProfiler.fallback):
             dataset = DatasetImportService.import_upload(user=self.user, upload=uploaded, name="NCBI")
         source_column = dataset.columns.get(name="assembly_accession")
-        job = EnrichmentService.start(dataset, source_column, "assembly_accession", ["ncbi_assembly_biosample"])
+        job = EnrichmentService.start(dataset, [{"column": source_column, "identifier_type": "assembly_accession"}], ["ncbi_assembly_biosample"])
         EnrichmentService.advance(job)
         job.refresh_from_db()
         self.assertEqual(job.status, "complete")
