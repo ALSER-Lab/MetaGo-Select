@@ -241,6 +241,29 @@ container-internal URL used by NextAuth.
 
 Google OAuth is optional. Credentials login works without Google values.
 
+### Optional remote metadata snapshots
+
+Two additional metadata-only enrichment packs can be synchronized into the
+same Docker runtime volume. GTDB supplies a versioned bacterial/archaeal
+taxonomy release; NCBI Pathogen Detection supplies outbreak, AMR, AST, stress,
+and virulence fields for explicitly selected pathogen groups. Nothing here
+downloads or analyzes genome sequence data.
+
+```bash
+cd Backend
+docker compose run --rm backend uv run python manage.py sync_remote_enrichment \
+  --pathogen-group Legionella_pneumophila
+```
+
+Repeat `--pathogen-group GROUP_NAME` for each NCBI Pathogen Detection group you
+intend to support, or use `--skip-gtdb` when only updating pathogen groups.
+The dataset page labels these as versioned snapshots, disables packs that have
+not been synchronized, and preserves release/source URL, retrieval time, and a
+snapshot checksum in the enrichment audit trail. Assembly, BioSample,
+BioProject, and SRA columns are auto-detected and may be combined in priority
+order. Ambiguous relationships use a deterministic assembly and report the
+number of matches; **unique only** rejects them instead.
+
 ## Example conversations
 
 - `Show strict official complete reference genomes, top 50.`

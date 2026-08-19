@@ -27,6 +27,7 @@ class GenericDatasetTests(TestCase):
         self.settings_override = override_settings(
             GENERIC_DATA_DATABASE_PATH=str(Path(self.temporary.name) / "datasets.duckdb"),
             METADATA_DATABASE_PATH=str(Path(self.temporary.name) / "source.duckdb"),
+            REMOTE_ENRICHMENT_DATABASE_PATH=str(Path(self.temporary.name) / "remote.duckdb"),
             OPENROUTER_API_KEY="",
         )
         self.settings_override.enable()
@@ -200,6 +201,40 @@ class GenericDatasetTests(TestCase):
         self.assertEqual(response.status_code, 200, response.content)
         self.assertFalse(DatasetProfile.objects.filter(id=dataset.id).exists())
         self.assertFalse(EnrichmentJob.objects.filter(id=job.id).exists())
+
+    def test_versioned_snapshot_packs_enrich_exact_ids_and_handle_ambiguity(self):
+        remote = Path(self.temporary.name) / "remote.duckdb"
+        with duckdb.connect(str(remote)) as connection:
+            connection.execute("""CREATE TABLE gtdb_taxonomy AS SELECT 'GCF_TEST.1' assembly_accession,
+                '232.0' gtdb_release, 'd__Bacteria' gtdb_domain, 'p__Test' gtdb_phylum,
+                'c__Test' gtdb_class, 'o__Testales' gtdb_order, 'f__Testaceae' gtdb_family,
+                'g__Testus' gtdb_genus, 's__Testus organism' gtdb_species,
+                'https://gtdb.example/release' gtdb_source_url, '2026-08-19T00:00:00Z' gtdb_retrieved_at""")
+            connection.execute("""CREATE TABLE pathogen_detection AS SELECT * FROM (VALUES
+                ('GCA_A.1','PD1','First','SAMN1','PRJNA1','SRR1','','blaA','','','','1','2','https://ncbi.example/1','2026-08-19T00:00:00Z','Test'),
+                ('GCF_B.1','PD1','Second','SAMN2','PRJNA1','SRR2','','blaB','','','','1','2','https://ncbi.example/1','2026-08-19T00:00:00Z','Test'))
+                t(assembly_accession,pd_snapshot,pd_scientific_name,pd_biosample_accession,pd_bioproject_accession,pd_sra_runs,pd_outbreak,pd_amr_genotypes,pd_ast_phenotypes,pd_stress_genotypes,pd_virulence_genotypes,pd_amrfinder_version,pd_refgene_db_version,pd_source_url,pd_retrieved_at,pd_organism_group)""")
+        uploaded = SimpleUploadedFile("snapshots.csv", b"assembly_accession,bioproject_accession\nGCF_TEST.1,PRJNA1\n", content_type="text/csv")
+        with patch.object(DatasetSemanticProfiler, "profile", wraps=DatasetSemanticProfiler.fallback):
+            dataset = DatasetImportService.import_upload(user=self.user, upload=uploaded, name="Snapshots")
+        mappings = [
+            {"column": dataset.columns.get(name="assembly_accession"), "identifier_type": "assembly_accession"},
+            {"column": dataset.columns.get(name="bioproject_accession"), "identifier_type": "bioproject_accession"},
+        ]
+        available = {pack["key"]: pack for pack in catalog(dataset)["packs"]}
+        self.assertTrue(available["gtdb_taxonomy"]["available"])
+        self.assertEqual(EnrichmentService.preview(dataset, mappings, ["pathogen_detection"], "unique_only")["matched_rows"], 0)
+        job = EnrichmentService.start(dataset, mappings, ["gtdb_taxonomy", "pathogen_detection"])
+        EnrichmentService.advance(job)
+        EnrichmentService.advance(job)
+        job.refresh_from_db()
+        self.assertEqual(job.status, "complete")
+        with duckdb.connect(str(Path(self.temporary.name) / "datasets.duckdb"), read_only=True) as connection:
+            row = connection.execute(f'SELECT gtdb_release, gtdb_species, pd_scientific_name, pd_amr_genotypes FROM "{dataset.storage_table}"').fetchone()
+        self.assertEqual(row, ("232.0", "s__Testus organism", "First", "blaA"))
+        removed = EnrichmentService.remove_all(dataset)
+        self.assertIn("gtdb_species", removed["removed_columns"])
+        self.assertIn("pd_amr_genotypes", removed["removed_columns"])
 
     @patch("apps.metadata_filter.domain.providers.requests.get")
     def test_live_ncbi_provider_adds_independent_biosample_metadata(self, get):

@@ -45,6 +45,7 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:-metago}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-metago-local-change-me}
       GENERIC_DATA_DATABASE_PATH: /app/runtime/user_datasets.duckdb
+      REMOTE_ENRICHMENT_DATABASE_PATH: /app/runtime/remote_enrichment.duckdb
     command: ["uv", "run", "gunicorn", "config.wsgi:application", "--bind", "0.0.0.0:8000", "--workers", "2", "--timeout", "120", "--access-logfile", "-"]
     volumes:
       - metago_runtime:/app/runtime
@@ -78,6 +79,7 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:-metago}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-metago-local-change-me}
       GENERIC_DATA_DATABASE_PATH: /app/runtime/user_datasets.duckdb
+      REMOTE_ENRICHMENT_DATABASE_PATH: /app/runtime/remote_enrichment.duckdb
     volumes:
       - metago_runtime:/app/runtime
     depends_on:
