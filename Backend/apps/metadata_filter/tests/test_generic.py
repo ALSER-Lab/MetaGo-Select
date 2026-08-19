@@ -72,6 +72,13 @@ class GenericDatasetTests(TestCase):
         self.assertEqual(response.status_code, 200, response.content)
         self.assertEqual(response.json()["data"]["row_count"], 1)
 
+    def test_built_in_catalog_endpoint_reports_actual_source(self):
+        response = self.client.get("/api/v1/datasets/built-in", **self.auth())
+        self.assertEqual(response.status_code, 200, response.content)
+        self.assertTrue(response.json()["data"]["available"])
+        self.assertEqual(response.json()["data"]["row_count"], 1)
+        self.assertIn("symptoms", response.json()["data"]["columns"])
+
     def test_generic_query_uses_validated_columns_and_parameters(self):
         dataset = self.upload()
         plan = {
