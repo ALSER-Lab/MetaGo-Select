@@ -62,6 +62,38 @@ SYMPTOM_CONCEPTS = {
 }
 
 
+class RequestScopeGuard:
+    """Prevent real-world clues from being forced into incompatible metadata fields."""
+
+    AGRICULTURAL_PATTERNS = (
+        r"\bcrops?\b", r"\bharvest\b", r"\bplants?\b", r"\bfields?\b",
+        r"\blivestock\b", r"\bsoil\b", r"\bwilting\b", r"\bblight\b",
+    )
+    HUMAN_HEALTH_PATTERNS = (
+        r"\bmy\b", r"\bme\b", r"\bpeople\b", r"\bhuman\b", r"\bpatient",
+        r"\bhair loss\b", r"\bvomit", r"\bcough", r"\bfever\b", r"\brash\b",
+        r"\beyes? burn", r"\bheadache\b", r"\bdiarrh",
+    )
+
+    @classmethod
+    def clarify(cls, message: str) -> str | None:
+        text = message.casefold()
+        agricultural = any(re.search(pattern, text) for pattern in cls.AGRICULTURAL_PATTERNS)
+        if not agricultural:
+            return None
+        human_health = any(re.search(pattern, text) for pattern in cls.HUMAN_HEALTH_PATTERNS)
+        if human_health:
+            return (
+                "I found both a **human-health clue** and an **agricultural/environmental clue**. "
+                "This catalog can filter documented pathogen metadata, but it does not represent crop failure as a human symptom. "
+                "Are you investigating **one shared environmental/toxin exposure**, **an organism affecting both humans and plants**, or **two separate events**?"
+            )
+        return (
+            "That sounds like an **agricultural or plant-health outcome**, which is not a human symptom in this catalog. "
+            "Do you want to search for a plant pathogen, an environmental/toxin exposure, or organisms associated with a particular crop or host?"
+        )
+
+
 class FilterPlanner:
     """Conservative conversational parser; unknown intent triggers a question."""
 
@@ -164,7 +196,7 @@ class LLMFilterPlanner:
         "required": ["filters", "should_query", "assistant_question", "change_summary"],
         "additionalProperties": False,
     }
-    SYSTEM = """You are MetaGo Select's metadata-filter planner. Convert the conversational request into the complete supplied filter object. Preserve current values unless changed or reset. Ask one concise follow-up only when a scientifically important choice is ambiguous. Never invent columns, SQL, organisms, symptoms, or evidence. strict excludes low-confidence inference; balanced allows direct evidence and records without symptom evidence; broad permits explicitly labeled group inference. reference_suitability_score is a ranking heuristic, not a probability. human_host_only means EID2 evidence of occurrence in humans, not proof of disease causation. Symptom matching is literal against documented metadata."""
+    SYSTEM = """You are MetaGo Select's metadata-filter planner. Convert the conversational request into the complete supplied filter object. Preserve current values unless changed or reset. Ask one concise follow-up when a scientifically important choice is ambiguous. Never invent columns, SQL, organisms, symptoms, or evidence. Only put actual human clinical signs or symptoms in symptoms. Agricultural outcomes (for example crop failure, poor harvest, plant wilting), environmental observations, animal outcomes, and suspected toxin exposures are not human symptoms. If a clue has no compatible supplied filter field, do not force it into another field: preserve the current filters, set should_query false, and explain the missing metadata or ask which interpretation the user means. Mixed human and agricultural/environmental clues require clarification about a shared exposure, a cross-host organism, or separate events. strict excludes low-confidence inference; balanced allows direct evidence and records without symptom evidence; broad permits explicitly labeled group inference. reference_suitability_score is a ranking heuristic, not a probability. human_host_only means EID2 evidence of occurrence in humans, not proof of disease causation. Symptom matching is literal against documented metadata."""
 
     @classmethod
     def configured(cls) -> bool:
@@ -192,6 +224,9 @@ class LLMFilterPlanner:
 
     @classmethod
     def plan_with_fallback(cls, current: dict, message: str) -> tuple[dict, list[str], str | None, str]:
+        scope_question = RequestScopeGuard.clarify(message)
+        if scope_question:
+            return {**DEFAULT_FILTERS, **current}, [], scope_question, "schema-aware validation"
         if cls.configured():
             try:
                 filters, changes, question = cls.plan(current, message)

@@ -1,6 +1,6 @@
 from django.test import SimpleTestCase
 
-from apps.metadata_filter.domain.services import DEFAULT_FILTERS, FilterPlanner, MetadataQueryService
+from apps.metadata_filter.domain.services import DEFAULT_FILTERS, FilterPlanner, LLMFilterPlanner, MetadataQueryService
 
 
 class FilterPlannerTests(SimpleTestCase):
@@ -22,6 +22,25 @@ class FilterPlannerTests(SimpleTestCase):
         _, changes, follow_up = FilterPlanner.update({}, "Help me search")
         self.assertEqual(changes, [])
         self.assertIn("strict", follow_up)
+
+    def test_mixed_human_and_agricultural_clues_are_not_mapped_to_symptoms(self):
+        current = {**DEFAULT_FILTERS, "symptoms": ["cough"]}
+        filters, changes, follow_up, source = LLMFilterPlanner.plan_with_fallback(
+            current, "My hair is falling out and my crops are failing"
+        )
+        self.assertEqual(filters["symptoms"], ["cough"])
+        self.assertEqual(changes, [])
+        self.assertIn("crop failure as a human symptom", follow_up)
+        self.assertIn("shared environmental/toxin exposure", follow_up)
+        self.assertEqual(source, "schema-aware validation")
+
+    def test_agricultural_only_request_asks_for_supported_interpretation(self):
+        filters, changes, follow_up, _ = LLMFilterPlanner.plan_with_fallback(
+            DEFAULT_FILTERS, "Find whatever is causing crop blight and poor harvests"
+        )
+        self.assertEqual(filters["symptoms"], [])
+        self.assertEqual(changes, [])
+        self.assertIn("plant-health outcome", follow_up)
 
     def test_query_uses_parameters_for_user_values(self):
         term = "x%' OR 1=1 --"

@@ -274,6 +274,10 @@ number of matches; **unique only** rejects them instead.
 
 The score is for priority ranking, not a probability. Human-host and symptom
 evidence must not be interpreted as a clinical diagnosis or proof of causation.
+The planner validates clues against the available metadata domains before
+querying. Agricultural outcomes, environmental observations, and suspected
+exposures are never silently stored as human symptoms; mixed-domain requests
+pause for clarification instead.
 
 Evidence modes are recall controls rather than statistical confidence
 intervals. Strict keeps direct assembly annotations. Balanced adds close
