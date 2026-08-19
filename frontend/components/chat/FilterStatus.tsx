@@ -1,12 +1,16 @@
 "use client"
 
-import { Download, Gauge, SlidersHorizontal } from "lucide-react"
+import { Download, Gauge, SlidersHorizontal, X } from "lucide-react"
 import { useSession } from "next-auth/react"
 import { useEffect, useState } from "react"
 import { API_BASE_URL } from "@/lib/api/client"
 
 type FilterState = {
-  filters: { confidence_mode?: string; official_only?: boolean; min_reference_score?: number }
+  filters: {
+    confidence_mode?: string; official_only?: boolean; min_reference_score?: number
+    conditions?: { column: string; operator: string; value: string | null }[]
+    sort?: { column: string; direction: string }[]
+  }
   dataset?: { id: string; name: string; row_count: number } | null
   result_count: number
   query_ms: number
@@ -69,6 +73,18 @@ export default function FilterStatus({ conversationId, revision, onModeChange, d
     link.download = `${state.dataset.name}-provenance.json`
     link.click()
     URL.revokeObjectURL(url)
+  }
+
+  async function removeFilter(kind: "conditions" | "sort", index: number) {
+    if (!session?.access) return
+    const response = await fetch(`${API_BASE_URL}/api/v1/metadata/filters/${conversationId}/remove`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${session.access}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ kind, index })
+    })
+    if (!response.ok) return
+    const body = await response.json()
+    setState(current => current ? { ...current, ...body.data } : current)
   }
 
   const activeMode = (state?.filters?.confidence_mode ?? "balanced") as EvidenceMode
@@ -149,6 +165,12 @@ export default function FilterStatus({ conversationId, revision, onModeChange, d
         {downloadButton("All matches", "Download every row matching the current filters, not just the preview. Large exports may take longer.", () => download(true), true)}
         {state?.dataset && downloadButton("Provenance", "Download the audit trail: source checksum, saved column meanings, enrichment history, filters, and match count.", downloadManifest)}
       </div>
+      {state?.dataset && <div className="mx-auto mt-2 flex max-w-5xl flex-wrap items-center gap-1.5 text-[11px]">
+        <span className="mr-1 font-medium text-neutral-500">Active filters:</span>
+        {!state.filters.conditions?.length && !state.filters.sort?.length && <span className="text-neutral-400">None — all rows are included</span>}
+        {state.filters.conditions?.map((condition, index) => <span key={`condition-${index}`} className="flex items-center gap-1 rounded-full bg-blue-100 px-2.5 py-1 text-blue-900 dark:bg-blue-950 dark:text-blue-100"><span className="font-mono">{condition.column}</span> {condition.operator.replaceAll("_", " ")} {condition.value}<button type="button" aria-label={`Remove filter on ${condition.column}`} onClick={() => removeFilter("conditions", index)} className="rounded-full hover:bg-blue-200 dark:hover:bg-blue-900"><X size={12} /></button></span>)}
+        {state.filters.sort?.map((sort, index) => <span key={`sort-${index}`} className="flex items-center gap-1 rounded-full bg-violet-100 px-2.5 py-1 text-violet-900 dark:bg-violet-950 dark:text-violet-100">Sort <span className="font-mono">{sort.column}</span> {sort.direction}<button type="button" aria-label={`Remove sorting on ${sort.column}`} onClick={() => removeFilter("sort", index)} className="rounded-full hover:bg-violet-200 dark:hover:bg-violet-900"><X size={12} /></button></span>)}
+      </div>}
     </div>
   )
 }

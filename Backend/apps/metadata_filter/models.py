@@ -40,7 +40,7 @@ class DatasetColumn(models.Model):
 
 
 class EnrichmentJob(models.Model):
-    STATUS_CHOICES = [("queued", "Queued"), ("running", "Running"), ("complete", "Complete"), ("failed", "Failed")]
+    STATUS_CHOICES = [("queued", "Queued"), ("running", "Running"), ("complete", "Complete"), ("failed", "Failed"), ("reverted", "Reverted")]
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     dataset = models.ForeignKey(DatasetProfile, on_delete=models.CASCADE, related_name="enrichment_jobs")
     source_column = models.ForeignKey(DatasetColumn, on_delete=models.PROTECT, related_name="enrichment_jobs")

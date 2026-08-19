@@ -83,6 +83,23 @@ def enrichment_catalog(request: HttpRequest, dataset_id: str):
     return {"success": True, "data": catalog(dataset), "error": None}
 
 
+@router.post("/{dataset_id}/enrichment/preview")
+def preview_enrichment(request: HttpRequest, dataset_id: str, payload: EnrichmentInput):
+    dataset = DatasetProfile.objects.get(id=dataset_id, owner=request.user)
+    source_column = dataset.columns.get(id=payload.source_column_id)
+    try:
+        data = EnrichmentService.preview(dataset, source_column, payload.identifier_type, payload.packs)
+    except ValueError as exc:
+        return JsonResponse({"success": False, "data": None, "error": {"code": "INVALID_ENRICHMENT", "message": str(exc)}}, status=400)
+    return {"success": True, "data": data, "error": None}
+
+
+@router.delete("/{dataset_id}/enrichment")
+def remove_enrichment(request: HttpRequest, dataset_id: str):
+    dataset = DatasetProfile.objects.get(id=dataset_id, owner=request.user)
+    return {"success": True, "data": EnrichmentService.remove_all(dataset), "error": None}
+
+
 @router.post("/{dataset_id}/enrichment/jobs")
 def start_enrichment(request: HttpRequest, dataset_id: str, payload: EnrichmentInput):
     dataset = DatasetProfile.objects.get(id=dataset_id, owner=request.user)
