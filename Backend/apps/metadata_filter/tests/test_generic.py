@@ -2,6 +2,8 @@ import tempfile
 from pathlib import Path
 from unittest.mock import patch
 
+import duckdb
+
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase, override_settings
 
@@ -10,6 +12,7 @@ from apps.metadata_filter.domain.generic import (
     DatasetSemanticProfiler,
     GenericQueryService,
 )
+from apps.metadata_filter.domain.enrichment import EnrichmentService, catalog
 from apps.metadata_filter.models import DatasetColumn
 from apps.users.models import User
 from rest_framework_simplejwt.tokens import AccessToken
@@ -21,11 +24,23 @@ class GenericDatasetTests(TestCase):
         self.addCleanup(self.temporary.cleanup)
         self.settings_override = override_settings(
             GENERIC_DATA_DATABASE_PATH=str(Path(self.temporary.name) / "datasets.duckdb"),
+            METADATA_DATABASE_PATH=str(Path(self.temporary.name) / "source.duckdb"),
             OPENROUTER_API_KEY="",
         )
         self.settings_override.enable()
         self.addCleanup(self.settings_override.disable)
         self.user = User.objects.create_user(username="tester", email="tester@example.com", password="password")
+        with duckdb.connect(str(Path(self.temporary.name) / "source.duckdb")) as connection:
+            connection.execute("""CREATE TABLE genome_metadata AS SELECT
+                'GCF_TEST.1'::VARCHAR assembly, 'Test organism'::VARCHAR scientific_name,
+                42::BIGINT species_tax_id, 'bacteria'::VARCHAR organism_group, 'Complete Genome'::VARCHAR "level",
+                98.5::DOUBLE reference_suitability_score, 'excellent'::VARCHAR reference_suitability_tier,
+                true::BOOLEAN official_reference, 'curated reference'::VARCHAR selection_reason,
+                4::BIGINT genus_tax_id, 'Testus'::VARCHAR genus_name, 3::BIGINT family_tax_id,
+                'Testaceae'::VARCHAR family_name, 2::BIGINT order_tax_id, 'Testales'::VARCHAR order_name,
+                true::BOOLEAN human_host_evidence, 'test disease'::VARCHAR diseases, 'cough'::VARCHAR symptoms,
+                'curated'::VARCHAR confidence_tiers, 'direct_assembly'::VARCHAR evidence_scope,
+                'GCF_TEST.1'::VARCHAR evidence_assemblies, '42'::VARCHAR evidence_tax_ids""")
 
     def upload(self):
         uploaded = SimpleUploadedFile(
@@ -109,3 +124,21 @@ class GenericDatasetTests(TestCase):
             DatasetSemanticProfiler.extract_user_definitions(["xq"], "Show rows where xq is high"),
             [],
         )
+
+    def test_enrichment_catalog_detects_accession_and_applies_selected_pack(self):
+        uploaded = SimpleUploadedFile("genomes.csv", b"assembly,value\nGCF_TEST.1,7\nUNKNOWN,8\n", content_type="text/csv")
+        with patch.object(DatasetSemanticProfiler, "profile", wraps=DatasetSemanticProfiler.fallback):
+            dataset = DatasetImportService.import_upload(user=self.user, upload=uploaded, name="Genomes")
+        source_column = dataset.columns.get(name="assembly")
+        self.assertIn("assembly_accession", catalog(dataset)["detected_identifier_types"])
+        job = EnrichmentService.start(dataset, source_column, "assembly_accession", ["organism_identity", "pathogen_clinical"])
+        EnrichmentService.advance(job)
+        job.refresh_from_db()
+        self.assertEqual(job.progress, 50)
+        EnrichmentService.advance(job)
+        job.refresh_from_db()
+        self.assertEqual(job.status, "complete")
+        self.assertEqual(job.matched_rows, 1)
+        with duckdb.connect(str(Path(self.temporary.name) / "datasets.duckdb"), read_only=True) as connection:
+            row = connection.execute(f'SELECT enrich_scientific_name, enrich_symptoms FROM "{dataset.storage_table}" WHERE assembly = ?', ["GCF_TEST.1"]).fetchone()
+        self.assertEqual(row, ("Test organism", "cough"))

@@ -7,7 +7,8 @@ from ninja import File, Form, Router, Schema, UploadedFile
 
 from apps.conversations.domain.services import ConversationService
 from apps.metadata_filter.domain.generic import DatasetImportService, GenericQueryService, quote_identifier
-from apps.metadata_filter.models import DatasetProfile, FilterSession
+from apps.metadata_filter.domain.enrichment import EnrichmentService, catalog, serialize_job
+from apps.metadata_filter.models import DatasetProfile, EnrichmentJob, FilterSession
 
 router = Router(tags=["Datasets"])
 
@@ -18,6 +19,12 @@ class DefinitionInput(Schema):
 
 class BindInput(Schema):
     conversation_id: int
+
+
+class EnrichmentInput(Schema):
+    source_column_id: int
+    identifier_type: str
+    packs: list[str]
 
 
 def serialize(dataset: DatasetProfile, *, include_columns=True):
@@ -34,6 +41,8 @@ def serialize(dataset: DatasetProfile, *, include_columns=True):
             "description": column.description, "semantic_status": column.semantic_status,
             "question": column.question, "sample_values": column.sample_values,
         } for column in dataset.columns.all()]
+        latest_job = dataset.enrichment_jobs.order_by("-created_at").first()
+        data["latest_enrichment"] = serialize_job(latest_job) if latest_job else None
     return data
 
 
@@ -50,6 +59,37 @@ def upload_dataset(request: HttpRequest, name: Form[str], file: File[UploadedFil
     except ValueError as exc:
         return JsonResponse({"success": False, "data": None, "error": {"code": "INVALID_DATASET", "message": str(exc)}}, status=400)
     return {"success": True, "data": serialize(dataset), "error": None}
+
+
+@router.get("/{dataset_id}/enrichment/catalog")
+def enrichment_catalog(request: HttpRequest, dataset_id: str):
+    dataset = DatasetProfile.objects.get(id=dataset_id, owner=request.user)
+    return {"success": True, "data": catalog(dataset), "error": None}
+
+
+@router.post("/{dataset_id}/enrichment/jobs")
+def start_enrichment(request: HttpRequest, dataset_id: str, payload: EnrichmentInput):
+    dataset = DatasetProfile.objects.get(id=dataset_id, owner=request.user)
+    source_column = dataset.columns.get(id=payload.source_column_id)
+    try:
+        job = EnrichmentService.start(dataset, source_column, payload.identifier_type, payload.packs)
+    except ValueError as exc:
+        return JsonResponse({"success": False, "data": None, "error": {"code": "INVALID_ENRICHMENT", "message": str(exc)}}, status=400)
+    return {"success": True, "data": serialize_job(job), "error": None}
+
+
+@router.get("/{dataset_id}/enrichment/jobs/{job_id}")
+def enrichment_status(request: HttpRequest, dataset_id: str, job_id: str):
+    job = EnrichmentJob.objects.get(id=job_id, dataset_id=dataset_id, dataset__owner=request.user)
+    return {"success": True, "data": serialize_job(job), "error": None}
+
+
+@router.post("/{dataset_id}/enrichment/jobs/{job_id}/advance")
+def advance_enrichment(request: HttpRequest, dataset_id: str, job_id: str):
+    job = EnrichmentJob.objects.select_related("dataset", "source_column").get(
+        id=job_id, dataset_id=dataset_id, dataset__owner=request.user
+    )
+    return {"success": True, "data": serialize_job(EnrichmentService.advance(job)), "error": None}
 
 
 @router.delete("/{dataset_id}")
@@ -119,6 +159,7 @@ def manifest(request: HttpRequest, dataset_id: str, conversation_id: int):
             {"name": column.name, "type": column.data_type, "description": column.description, "semantic_status": column.semantic_status}
             for column in dataset.columns.all()
         ],
+        "enrichment_jobs": [serialize_job(job) for job in dataset.enrichment_jobs.filter(status="complete").order_by("created_at")],
         "filter_plan": session.filters,
         "matching_rows": session.last_result_count,
         "generated_at": timezone.now().isoformat(),

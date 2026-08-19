@@ -31,6 +31,34 @@ all matching rows. Full exports are streamed in chunks rather than accumulated
 in application memory. A provenance JSON download records the source SHA-256,
 saved column semantics, exact filter plan, match count, and generation time.
 
+## Optional genomic enrichment
+
+Uploaded datasets with an NCBI assembly accession or species TaxID column can
+be enriched from the local curated MetaGo catalog. Open a dataset, choose
+**Enrich dataset**, confirm which column contains the identifier, and select
+any combination of these packs:
+
+- organism identity;
+- taxonomic lineage;
+- assembly and reference quality;
+- pathogen clinical evidence; and
+- evidence provenance.
+
+The progress bar advances as each selected pack is actually committed. Source
+columns are never overwritten: additions use the `enrich_` prefix and are
+registered in the saved column profile. Exact assembly-accession and TaxID
+joins are deterministic; symptom and disease fields retain their evidence
+scope and must not be treated as diagnoses. Completed jobs, matched-row counts,
+added fields, row-level match method, source SHA-256, source identifiers, and selected packs are included in the
+dataset provenance manifest.
+
+This first pack provider is deliberately local so the Docker demo is
+reproducible and does not depend on third-party API availability. The pack
+catalog and execution service provide the extension point for future NCBI,
+CARD, InterPro, virulence, mobile-element, and other providers. Sequence-based
+packs will require explicit genome downloads and are not represented as simple
+metadata lookups.
+
 ## Measuring candidate recall
 
 Claims such as “Broad has high recall” must be measured with known-positive
