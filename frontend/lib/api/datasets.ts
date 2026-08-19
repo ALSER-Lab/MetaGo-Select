@@ -55,7 +55,7 @@ export type EnrichmentCatalog = {
   detected_identifier_types: string[]
   inferred_row_entity: string
   recommended_mappings: IdentifierMapping[]
-  packs: { key: string; name: string; description: string; compatible: boolean; fields: string[]; source: string; provider: string; identifiers: string[]; cost: string }[]
+  packs: { key: string; name: string; description: string; compatible: boolean; available: boolean; unavailable_reason: string; fields: string[]; source: string; provider: string; identifiers: string[]; cost: string }[]
 }
 
 export type IdentifierMapping = { column_id: number; column_name: string; identifier_type: string }

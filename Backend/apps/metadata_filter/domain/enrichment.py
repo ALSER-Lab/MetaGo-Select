@@ -8,6 +8,7 @@ from django.conf import settings
 
 from apps.metadata_filter.domain.generic import locked_duckdb, quote_identifier, quote_path
 from apps.metadata_filter.domain.providers import NCBIAssemblyProvider, NCBI_FIELDS
+from apps.metadata_filter.domain.snapshot_providers import GTDB_FIELDS, PATHOGEN_FIELDS, SnapshotProvider
 from apps.metadata_filter.models import DatasetColumn, DatasetProfile, EnrichmentJob
 
 
@@ -57,6 +58,17 @@ PACKS = {
         tuple((name, field_type, description) for name, field_type, _, description in NCBI_FIELDS),
         identifiers=("assembly_accession", "biosample_accession", "bioproject_accession", "sra_run_accession"), provider="ncbi_datasets_v2", cost="live network metadata lookup",
     ),
+    "gtdb_taxonomy": Pack(
+        "gtdb_taxonomy", "GTDB taxonomy (snapshot)",
+        "Genome Taxonomy Database lineage and species assignments from a synchronized release.",
+        GTDB_FIELDS, identifiers=("assembly_accession",), provider="gtdb_snapshot", cost="local synchronized snapshot",
+    ),
+    "pathogen_detection": Pack(
+        "pathogen_detection", "NCBI Pathogen Detection (snapshot)",
+        "Outbreak, antimicrobial resistance, susceptibility, stress, and virulence metadata from synchronized pathogen groups.",
+        PATHOGEN_FIELDS, identifiers=("assembly_accession", "biosample_accession", "bioproject_accession", "sra_run_accession"),
+        provider="pathogen_detection_snapshot", cost="local synchronized snapshot",
+    ),
 }
 
 
@@ -100,9 +112,11 @@ def catalog(dataset: DatasetProfile) -> dict:
         "recommended_mappings": [{"column_id": column["id"], "column_name": column["name"], "identifier_type": column["suggested_identifiers"][0]} for column in columns if column["suggested_identifiers"]],
         "packs": [{
             "key": pack.key, "name": pack.name, "description": pack.description,
-            "compatible": bool(set(pack.identifiers) & set(detected)),
+            "compatible": bool(set(pack.identifiers) & set(detected)) and (pack.provider not in SnapshotProvider.TABLES or SnapshotProvider.available(pack.provider)),
+            "available": pack.provider not in SnapshotProvider.TABLES or SnapshotProvider.available(pack.provider),
+            "unavailable_reason": "Run the remote enrichment synchronization command first." if pack.provider in SnapshotProvider.TABLES and not SnapshotProvider.available(pack.provider) else "",
             "fields": [f"enrich_{field[0]}" if pack.provider == "local_metago" else field[0] for field in pack.fields],
-            "source": "MetaGo curated genome catalog" if pack.provider == "local_metago" else "NCBI Datasets v2 API",
+            "source": {"local_metago": "MetaGo curated genome catalog", "ncbi_datasets_v2": "NCBI Datasets v2 API", "gtdb_snapshot": "GTDB synchronized release", "pathogen_detection_snapshot": "NCBI Pathogen Detection synchronized snapshot"}[pack.provider],
             "provider": pack.provider, "identifiers": list(pack.identifiers), "cost": pack.cost,
         } for pack in PACKS.values()],
     }
@@ -126,6 +140,8 @@ class EnrichmentService:
                 raise ValueError("Invalid identifier mapping")
             normalized.append({"column": column, "identifier_type": kind, "priority": priority})
         for key in selected:
+            if PACKS[key].provider in SnapshotProvider.TABLES and not SnapshotProvider.available(PACKS[key].provider):
+                raise ValueError(f"{PACKS[key].name} is unavailable until its remote snapshot is synchronized")
             if not any(mapping["identifier_type"] in PACKS[key].identifiers for mapping in normalized):
                 raise ValueError(f"{PACKS[key].name} is not compatible with the confirmed identifiers")
         return normalized, selected
@@ -149,12 +165,15 @@ class EnrichmentService:
         matched, unmatched, provider_coverage, conflicts = 0, [], {}, 0
         fields = ["enrich_match_method", "enrich_source_dataset", "enrich_source_sha256"] if local_selected else []
         ncbi_resolved = {}
+        snapshot_keys = {}
         if any(PACKS[key].provider == "ncbi_datasets_v2" for key in selected):
             with locked_duckdb(read_only=True) as connection:
                 identifiers = {kind: [str(row[0]) for mapping in mappings if mapping["identifier_type"] == kind for row in connection.execute(f"SELECT DISTINCT {quote_identifier(mapping['column'].name)} FROM {target} WHERE {quote_identifier(mapping['column'].name)} IS NOT NULL").fetchall()] for kind in ("assembly_accession", "biosample_accession", "bioproject_accession", "sra_run_accession")}
             ncbi_resolved = NCBIAssemblyProvider.resolve(identifiers)
             if relationship_policy == "unique_only":
                 ncbi_resolved = {key: reports for key, reports in ncbi_resolved.items() if len(reports) == 1}
+        for provider in {PACKS[key].provider for key in selected} & set(SnapshotProvider.TABLES):
+            snapshot_keys[provider] = SnapshotProvider.preview_keys(provider, mappings, relationship_policy)
         with locked_duckdb() as connection:
             clauses, labels = [], []
             if local_selected:
@@ -162,6 +181,10 @@ class EnrichmentService:
             if ncbi_resolved:
                 connection.execute("CREATE TEMP TABLE ncbi_preview_keys (identifier_type VARCHAR, identifier VARCHAR)")
                 connection.executemany("INSERT INTO ncbi_preview_keys VALUES (?, ?)", [(kind, value) for (kind, value) in ncbi_resolved])
+            connection.execute("CREATE TEMP TABLE snapshot_preview_keys (provider VARCHAR, identifier_type VARCHAR, identifier VARCHAR)")
+            rows = [(provider, kind, value) for provider, keys in snapshot_keys.items() for kind, value in keys]
+            if rows:
+                connection.executemany("INSERT INTO snapshot_preview_keys VALUES (?, ?, ?)", rows)
             for index, mapping in enumerate(mappings):
                 identifier = quote_identifier(mapping["column"].name)
                 kind = mapping["identifier_type"]
@@ -173,6 +196,9 @@ class EnrichmentService:
                     mapping_clauses.append(f"EXISTS (SELECT 1 FROM metago.genome_metadata source WHERE {target_expr} = {source_expr})")
                 if ncbi_resolved and kind in {"assembly_accession", "biosample_accession", "bioproject_accession", "sra_run_accession"}:
                     mapping_clauses.append(f"EXISTS (SELECT 1 FROM ncbi_preview_keys source WHERE source.identifier_type = '{kind}' AND upper(trim(cast(target.{identifier} AS VARCHAR))) = source.identifier)")
+                for provider, keys in snapshot_keys.items():
+                    if any(key_kind == kind for key_kind, _ in keys):
+                        mapping_clauses.append(f"EXISTS (SELECT 1 FROM snapshot_preview_keys source WHERE source.provider = '{provider}' AND source.identifier_type = '{kind}' AND upper(trim(cast(target.{identifier} AS VARCHAR))) = source.identifier)")
                 if mapping_clauses:
                     clause = "(" + " OR ".join(mapping_clauses) + ")"
                     clauses.append(clause)
@@ -197,6 +223,8 @@ class EnrichmentService:
     def remove_all(dataset: DatasetProfile) -> dict:
         columns = list(dataset.columns.filter(name__startswith="enrich_").values_list("name", flat=True))
         columns += list(dataset.columns.filter(name__startswith="ncbi_").values_list("name", flat=True))
+        columns += list(dataset.columns.filter(name__startswith="gtdb_").values_list("name", flat=True))
+        columns += list(dataset.columns.filter(name__startswith="pd_").values_list("name", flat=True))
         columns = list(dict.fromkeys(columns))
         target = quote_identifier(dataset.storage_table)
         with locked_duckdb() as connection:
@@ -222,12 +250,17 @@ class EnrichmentService:
             with source_path.open("rb") as source_file:
                 for block in iter(lambda: source_file.read(1024 * 1024), b""):
                     digest.update(block)
+        if any(PACKS[key].provider in SnapshotProvider.TABLES for key in selected):
+            snapshot_path = Path(settings.REMOTE_ENRICHMENT_DATABASE_PATH)
+            with snapshot_path.open("rb") as source_file:
+                for block in iter(lambda: source_file.read(1024 * 1024), b""):
+                    digest.update(block)
         providers = {PACKS[key].provider for key in selected}
         return EnrichmentJob.objects.create(
             dataset=dataset, source_column=mappings[0]["column"], identifier_type=mappings[0]["identifier_type"],
             identifier_mappings=[{"column_id": item["column"].id, "column_name": item["column"].name, "identifier_type": item["identifier_type"], "priority": item["priority"]} for item in mappings],
-            packs=selected, current_stage="Ready to enrich", source_sha256=digest.hexdigest() if local_selected else "",
-            source_name=" + ".join(sorted(providers)),
+            packs=selected, current_stage="Ready to enrich",
+            source_name=" + ".join(sorted(providers)), source_sha256=digest.hexdigest() if (local_selected or any(provider in SnapshotProvider.TABLES for provider in providers)) else "",
             relationship_policy=relationship_policy,
         )
 
@@ -267,6 +300,8 @@ class EnrichmentService:
     def _apply_pack(job: EnrichmentJob, pack: Pack) -> tuple[int, list[str]]:
         if pack.provider == "ncbi_datasets_v2":
             return NCBIAssemblyProvider.apply(job)
+        if pack.provider in SnapshotProvider.TABLES:
+            return SnapshotProvider.apply(job, pack.provider, EnrichmentService.job_mappings(job))
         source_db = Path(settings.METADATA_DATABASE_PATH)
         if not source_db.exists():
             raise ValueError("The MetaGo source catalog is unavailable")

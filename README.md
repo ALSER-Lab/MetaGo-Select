@@ -241,6 +241,29 @@ container-internal URL used by NextAuth.
 
 Google OAuth is optional. Credentials login works without Google values.
 
+### Optional remote metadata snapshots
+
+Two additional metadata-only enrichment packs can be synchronized into the
+same Docker runtime volume. GTDB supplies a versioned bacterial/archaeal
+taxonomy release; NCBI Pathogen Detection supplies outbreak, AMR, AST, stress,
+and virulence fields for explicitly selected pathogen groups. Nothing here
+downloads or analyzes genome sequence data.
+
+```bash
+cd Backend
+docker compose run --rm backend uv run python manage.py sync_remote_enrichment \
+  --pathogen-group Legionella_pneumophila
+```
+
+Repeat `--pathogen-group GROUP_NAME` for each NCBI Pathogen Detection group you
+intend to support, or use `--skip-gtdb` when only updating pathogen groups.
+The dataset page labels these as versioned snapshots, disables packs that have
+not been synchronized, and preserves release/source URL, retrieval time, and a
+snapshot checksum in the enrichment audit trail. Assembly, BioSample,
+BioProject, and SRA columns are auto-detected and may be combined in priority
+order. Ambiguous relationships use a deterministic assembly and report the
+number of matches; **unique only** rejects them instead.
+
 ## Example conversations
 
 - `Show strict official complete reference genomes, top 50.`
@@ -251,6 +274,10 @@ Google OAuth is optional. Credentials login works without Google values.
 
 The score is for priority ranking, not a probability. Human-host and symptom
 evidence must not be interpreted as a clinical diagnosis or proof of causation.
+The planner validates clues against the available metadata domains before
+querying. Agricultural outcomes, environmental observations, and suspected
+exposures are never silently stored as human symptoms; mixed-domain requests
+pause for clarification instead.
 
 Evidence modes are recall controls rather than statistical confidence
 intervals. Strict keeps direct assembly annotations. Balanced adds close
