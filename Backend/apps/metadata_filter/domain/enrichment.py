@@ -4,10 +4,9 @@ from dataclasses import dataclass
 import hashlib
 from pathlib import Path
 
-import duckdb
 from django.conf import settings
 
-from apps.metadata_filter.domain.generic import quote_identifier, quote_path
+from apps.metadata_filter.domain.generic import locked_duckdb, quote_identifier, quote_path
 from apps.metadata_filter.domain.providers import NCBIAssemblyProvider, NCBI_FIELDS
 from apps.metadata_filter.models import DatasetColumn, DatasetProfile, EnrichmentJob
 
@@ -151,12 +150,12 @@ class EnrichmentService:
         fields = ["enrich_match_method", "enrich_source_dataset", "enrich_source_sha256"] if local_selected else []
         ncbi_resolved = {}
         if any(PACKS[key].provider == "ncbi_datasets_v2" for key in selected):
-            with duckdb.connect(settings.GENERIC_DATA_DATABASE_PATH, read_only=True) as connection:
+            with locked_duckdb(read_only=True) as connection:
                 identifiers = {kind: [str(row[0]) for mapping in mappings if mapping["identifier_type"] == kind for row in connection.execute(f"SELECT DISTINCT {quote_identifier(mapping['column'].name)} FROM {target} WHERE {quote_identifier(mapping['column'].name)} IS NOT NULL").fetchall()] for kind in ("assembly_accession", "biosample_accession", "bioproject_accession", "sra_run_accession")}
             ncbi_resolved = NCBIAssemblyProvider.resolve(identifiers)
             if relationship_policy == "unique_only":
                 ncbi_resolved = {key: reports for key, reports in ncbi_resolved.items() if len(reports) == 1}
-        with duckdb.connect(settings.GENERIC_DATA_DATABASE_PATH) as connection:
+        with locked_duckdb() as connection:
             clauses, labels = [], []
             if local_selected:
                 connection.execute(f"ATTACH '{quote_path(source_db)}' AS metago (READ_ONLY)")
@@ -200,7 +199,7 @@ class EnrichmentService:
         columns += list(dataset.columns.filter(name__startswith="ncbi_").values_list("name", flat=True))
         columns = list(dict.fromkeys(columns))
         target = quote_identifier(dataset.storage_table)
-        with duckdb.connect(settings.GENERIC_DATA_DATABASE_PATH) as connection:
+        with locked_duckdb() as connection:
             existing = {row[0] for row in connection.execute(f"DESCRIBE {target}").fetchall()}
             for name in columns:
                 if name in existing:
@@ -274,7 +273,7 @@ class EnrichmentService:
         target = quote_identifier(job.dataset.storage_table)
         mappings = [mapping for mapping in EnrichmentService.job_mappings(job) if mapping["identifier_type"] in pack.identifiers]
         added = []
-        with duckdb.connect(settings.GENERIC_DATA_DATABASE_PATH) as connection:
+        with locked_duckdb() as connection:
             connection.execute(f"ATTACH '{quote_path(source_db)}' AS metago (READ_ONLY)")
             existing = {row[0] for row in connection.execute(f"DESCRIBE {target}").fetchall()}
             common = (
@@ -328,6 +327,7 @@ def serialize_job(job: EnrichmentJob) -> dict:
         "packs": job.packs, "completed_packs": job.completed_packs,
         "added_columns": job.added_columns, "matched_rows": job.matched_rows,
         "error_message": job.error_message, "created_at": job.created_at.isoformat(),
+        "updated_at": job.updated_at.isoformat(), "dataset_name": job.dataset.name,
         "source_name": job.source_name, "source_sha256": job.source_sha256,
         "identifier_mappings": job.identifier_mappings,
         "relationship_policy": job.relationship_policy,

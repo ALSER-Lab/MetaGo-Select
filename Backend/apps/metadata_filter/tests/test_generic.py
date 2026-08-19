@@ -1,6 +1,6 @@
 import tempfile
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 import duckdb
 
@@ -13,7 +13,8 @@ from apps.metadata_filter.domain.generic import (
     GenericQueryService,
 )
 from apps.metadata_filter.domain.enrichment import EnrichmentService, catalog
-from apps.metadata_filter.models import DatasetColumn
+from apps.metadata_filter.domain.providers import NCBIAssemblyProvider
+from apps.metadata_filter.models import DatasetColumn, EnrichmentJob
 from apps.users.models import User
 from rest_framework_simplejwt.tokens import AccessToken
 
@@ -226,3 +227,64 @@ class GenericDatasetTests(TestCase):
         with duckdb.connect(str(Path(self.temporary.name) / "datasets.duckdb"), read_only=True) as connection:
             row = connection.execute(f'SELECT count(*), max(ncbi_current_accession), max(ncbi_resolution_match_count), max(ncbi_resolved_accessions) FROM "{dataset.storage_table}"').fetchone()
         self.assertEqual(row, (1, "GCF_TEST.2", 2, "GCF_TEST.2;GCA_TEST.1"))
+
+    @patch("apps.metadata_filter.domain.providers.time.sleep")
+    @patch("apps.metadata_filter.domain.providers.requests.get")
+    def test_ncbi_retries_rate_limit_then_succeeds(self, get, sleep):
+        limited, success = MagicMock(status_code=429), MagicMock(status_code=200)
+        limited.headers = {"Retry-After": "0.1"}
+        success.headers = {}
+        success.raise_for_status.return_value = None
+        get.side_effect = [limited, success]
+        result = NCBIAssemblyProvider._get("https://example.test", params={}, headers={})
+        self.assertIs(result, success)
+        self.assertEqual(get.call_count, 2)
+        sleep.assert_called_once_with(0.1)
+
+    @patch("apps.metadata_filter.domain.providers.requests.get")
+    def test_ncbi_related_lookup_follows_pagination_and_caches_result(self, get):
+        first, second = MagicMock(status_code=200), MagicMock(status_code=200)
+        first.headers = second.headers = {}
+        first.raise_for_status.return_value = second.raise_for_status.return_value = None
+        first.json.return_value = {"reports": [{"accession": "GCA_PAGE.1"}], "next_page_token": "next"}
+        second.json.return_value = {"reports": [{"accession": "GCF_PAGE.2"}]}
+        get.side_effect = [first, second]
+        resolved = NCBIAssemblyProvider._fetch_related("bioproject_accession", ["PRJNA1"])
+        self.assertEqual(len(resolved["PRJNA1"]), 2)
+        self.assertEqual(get.call_count, 2)
+        again = NCBIAssemblyProvider._fetch_related("bioproject_accession", ["PRJNA1"])
+        self.assertEqual(len(again["PRJNA1"]), 2)
+        self.assertEqual(get.call_count, 2)
+
+    def test_cancellation_is_not_overwritten_when_current_pack_finishes(self):
+        uploaded = SimpleUploadedFile("cancel.csv", b"assembly_accession\nGCF_TEST.1\n", content_type="text/csv")
+        with patch.object(DatasetSemanticProfiler, "profile", wraps=DatasetSemanticProfiler.fallback):
+            dataset = DatasetImportService.import_upload(user=self.user, upload=uploaded, name="Cancel")
+        column = dataset.columns.get(name="assembly_accession")
+        job = EnrichmentService.start(dataset, [{"column": column, "identifier_type": "assembly_accession"}], ["organism_identity"])
+
+        def cancel_during_pack(active_job, pack):
+            EnrichmentJob.objects.filter(id=active_job.id).update(status="canceled", current_stage="Canceled by user")
+            return 1, []
+
+        with patch.object(EnrichmentService, "_apply_pack", side_effect=cancel_during_pack):
+            EnrichmentService.advance(job)
+        job.refresh_from_db()
+        self.assertEqual(job.status, "canceled")
+
+    @patch("apps.api.routers.datasets.enqueue_enrichment")
+    def test_failed_job_can_be_retried_and_is_visible_in_queue(self, enqueue):
+        uploaded = SimpleUploadedFile("retry.csv", b"assembly_accession\nGCF_TEST.1\n", content_type="text/csv")
+        with patch.object(DatasetSemanticProfiler, "profile", wraps=DatasetSemanticProfiler.fallback):
+            dataset = DatasetImportService.import_upload(user=self.user, upload=uploaded, name="Retry")
+        column = dataset.columns.get(name="assembly_accession")
+        job = EnrichmentService.start(dataset, [{"column": column, "identifier_type": "assembly_accession"}], ["organism_identity"])
+        EnrichmentJob.objects.filter(id=job.id).update(status="failed", error_message="temporary")
+        with self.captureOnCommitCallbacks(execute=True):
+            response = self.client.post(f"/api/v1/datasets/{dataset.id}/enrichment/jobs/{job.id}/retry", **self.auth())
+        self.assertEqual(response.status_code, 200, response.content)
+        self.assertEqual(response.json()["data"]["status"], "queued")
+        enqueue.assert_called_once_with(str(job.id))
+        queue = self.client.get("/api/v1/datasets/jobs/enrichment", **self.auth())
+        self.assertEqual(queue.status_code, 200, queue.content)
+        self.assertEqual(queue.json()["data"][0]["dataset_name"], "Retry")

@@ -5,12 +5,11 @@ from urllib.parse import quote
 import re
 import time
 
-import duckdb
 import requests
 from django.conf import settings
 from django.utils import timezone
 
-from apps.metadata_filter.domain.generic import quote_identifier
+from apps.metadata_filter.domain.generic import locked_duckdb, quote_identifier
 from apps.metadata_filter.models import DatasetColumn, EnrichmentProviderCache
 
 
@@ -213,7 +212,7 @@ class NCBIAssemblyProvider:
         columns = {column.id: column for column in job.dataset.columns.filter(id__in=[item["column_id"] for item in raw_mappings])}
         supported = {"assembly_accession", "biosample_accession", "bioproject_accession", "sra_run_accession"}
         mappings = [item for item in raw_mappings if item["identifier_type"] in supported and item["column_id"] in columns]
-        with duckdb.connect(settings.GENERIC_DATA_DATABASE_PATH) as connection:
+        with locked_duckdb(read_only=True) as connection:
             identifiers = {kind: [str(row[0]) for mapping in mappings if mapping["identifier_type"] == kind for row in connection.execute(f"SELECT DISTINCT {quote_identifier(columns[mapping['column_id']].name)} FROM {target} WHERE {quote_identifier(columns[mapping['column_id']].name)} IS NOT NULL").fetchall()] for kind in supported}
         reports = cls.resolve(identifiers)
         if job.relationship_policy == "unique_only":
@@ -222,7 +221,7 @@ class NCBIAssemblyProvider:
         for (kind, identifier), matches in reports.items():
             report = matches[0]
             rows.append([kind, identifier, *[nested(report, path) for _, _, path, _ in NCBI_FIELDS]])
-        with duckdb.connect(settings.GENERIC_DATA_DATABASE_PATH) as connection:
+        with locked_duckdb() as connection:
             existing = {row[0] for row in connection.execute(f"DESCRIBE {target}").fetchall()}
             for name, field_type, _, description in NCBI_FIELDS:
                 if name not in existing:

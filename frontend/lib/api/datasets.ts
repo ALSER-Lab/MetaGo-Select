@@ -46,6 +46,8 @@ export type EnrichmentJob = {
   source_sha256: string
   identifier_mappings: IdentifierMapping[]
   relationship_policy: "preferred" | "unique_only"
+  dataset_name: string
+  updated_at: string
 }
 
 export type EnrichmentCatalog = {
@@ -162,4 +164,14 @@ export async function getEnrichmentJob(datasetId: string, jobId: string) {
 export async function cancelEnrichment(datasetId: string, jobId: string) {
   const response = await fetch(`${API_BASE_URL}/api/v1/datasets/${datasetId}/enrichment/jobs/${jobId}/cancel`, { method: "POST", headers: await authHeaders() })
   return parseApiResponse<EnrichmentJob>(response)
+}
+
+export async function retryEnrichment(datasetId: string, jobId: string) {
+  const response = await fetch(`${API_BASE_URL}/api/v1/datasets/${datasetId}/enrichment/jobs/${jobId}/retry`, { method: "POST", headers: await authHeaders() })
+  return parseApiResponse<EnrichmentJob>(response)
+}
+
+export async function listEnrichmentJobs() {
+  const response = await fetch(`${API_BASE_URL}/api/v1/datasets/jobs/enrichment`, { headers: await authHeaders() })
+  return parseApiResponse<EnrichmentJob[]>(response)
 }

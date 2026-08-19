@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react"
 import { FlaskConical, LoaderCircle, ShieldCheck, RotateCcw, Settings2 } from "lucide-react"
 import {
-  cancelEnrichment, getEnrichmentCatalog, getEnrichmentJob, previewEnrichment, removeEnrichment, startEnrichment,
+  cancelEnrichment, getEnrichmentCatalog, getEnrichmentJob, previewEnrichment, removeEnrichment, retryEnrichment, startEnrichment,
   type DatasetProfile, type EnrichmentCatalog, type EnrichmentJob, type EnrichmentPreview
 } from "@/lib/api/datasets"
 import type { IdentifierMapping } from "@/lib/api/datasets"
@@ -92,6 +92,12 @@ export default function EnrichmentPanel({ dataset, onComplete }: { dataset: Data
     catch (err) { setError(err instanceof Error ? err.message : "Could not cancel enrichment") }
   }
 
+  async function retry() {
+    if (!job) return
+    try { setJob(await retryEnrichment(dataset.id, job.id)) }
+    catch (err) { setError(err instanceof Error ? err.message : "Could not retry enrichment") }
+  }
+
   if (!catalog) return <div className="mt-4 text-xs text-neutral-500">Loading compatible enrichment packs…</div>
   const running = job?.status === "queued" || job?.status === "running"
   const mappedTypes = new Set(mappings.map(mapping => mapping.identifier_type))
@@ -127,11 +133,14 @@ export default function EnrichmentPanel({ dataset, onComplete }: { dataset: Data
       <div className="mb-1 flex justify-between text-xs"><span>{job.current_stage}</span><span>{job.progress}%</span></div>
       <div className="h-2 overflow-hidden rounded-full bg-violet-100 dark:bg-violet-950"><div className="h-full bg-violet-600 transition-all" style={{ width: `${job.progress}%` }} /></div>
       {job.status === "complete" && <p className="mt-2 flex items-center gap-1 text-xs text-green-700"><ShieldCheck size={13} />Matched {job.matched_rows.toLocaleString()} rows and added {job.added_columns.length} documented columns.</p>}
+      {job.status === "failed" && <p className="mt-2 text-xs text-red-700">{job.error_message || "Enrichment failed."}</p>}
+      {job.status === "canceled" && <p className="mt-2 text-xs text-amber-700">Canceled. Completed packs remain recorded and the job can be resumed.</p>}
     </div>}
     {error && <p className="mt-2 text-xs text-red-600">{error}</p>}
     <div className="mt-3 flex flex-wrap gap-2"><button disabled={!mappings.length || !selected.length || running || previewing} onClick={checkCoverage} className="flex items-center gap-2 rounded-lg border border-violet-300 px-3 py-2 text-xs font-medium text-violet-700 disabled:opacity-50">{previewing && <LoaderCircle size={14} className="animate-spin" />}{job?.status === "complete" ? "Preview refresh" : "Preview matches"}</button>
     <button disabled={!preview || running} onClick={run} className="flex items-center gap-2 rounded-lg bg-violet-700 px-3 py-2 text-xs font-medium text-white disabled:opacity-50">{running && <LoaderCircle size={14} className="animate-spin" />}{running ? "Enriching…" : job?.status === "complete" ? "Refresh enrichment" : "Apply enrichment"}</button>
     {running && <button onClick={cancel} className="rounded-lg border border-amber-300 px-3 py-2 text-xs text-amber-800">Cancel</button>}
+    {(job?.status === "failed" || job?.status === "canceled") && <button onClick={retry} className="rounded-lg border border-violet-300 px-3 py-2 text-xs text-violet-700">Retry job</button>}
     {job?.status === "complete" && <button onClick={undo} className="flex items-center gap-1 rounded-lg border border-red-200 px-3 py-2 text-xs text-red-700"><RotateCcw size={13} />Remove enrichment</button>}</div>
   </div>
 }

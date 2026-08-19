@@ -8,7 +8,7 @@ from pathlib import Path
 from ninja import File, Form, Router, Schema, UploadedFile
 
 from apps.conversations.domain.services import ConversationService
-from apps.metadata_filter.domain.generic import DatasetImportService, GenericQueryService, quote_identifier
+from apps.metadata_filter.domain.generic import DatasetImportService, GenericQueryService, locked_duckdb, quote_identifier
 from apps.metadata_filter.domain.enrichment import EnrichmentService, catalog, serialize_job
 from apps.metadata_filter.models import DatasetProfile, EnrichmentJob, FilterSession
 from apps.metadata_filter.tasks import enqueue_enrichment
@@ -83,6 +83,12 @@ def built_in_catalog(request: HttpRequest):
     }, "error": None}
 
 
+@router.get("/jobs/enrichment")
+def recent_enrichment_jobs(request: HttpRequest):
+    jobs = EnrichmentJob.objects.filter(dataset__owner=request.user).select_related("dataset").order_by("-updated_at")[:25]
+    return {"success": True, "data": [serialize_job(job) for job in jobs], "error": None}
+
+
 @router.post("/upload")
 def upload_dataset(request: HttpRequest, name: Form[str], file: File[UploadedFile]):
     try:
@@ -149,10 +155,23 @@ def cancel_enrichment(request: HttpRequest, dataset_id: str, job_id: str):
     return {"success": True, "data": serialize_job(job), "error": None}
 
 
+@router.post("/{dataset_id}/enrichment/jobs/{job_id}/retry")
+def retry_enrichment(request: HttpRequest, dataset_id: str, job_id: str):
+    job = EnrichmentJob.objects.get(id=job_id, dataset_id=dataset_id, dataset__owner=request.user)
+    if job.status not in {"failed", "canceled"}:
+        return JsonResponse({"success": False, "data": None, "error": {"code": "JOB_NOT_RETRYABLE", "message": "Only failed or canceled jobs can be retried."}}, status=409)
+    job.status = "queued"
+    job.current_stage = "Queued for retry"
+    job.error_message = ""
+    job.save(update_fields=["status", "current_stage", "error_message", "updated_at"])
+    transaction.on_commit(lambda: enqueue_enrichment(str(job.id)))
+    return {"success": True, "data": serialize_job(job), "error": None}
+
+
 @router.delete("/{dataset_id}")
 def delete_dataset(request: HttpRequest, dataset_id: str):
     dataset = DatasetProfile.objects.get(id=dataset_id, owner=request.user)
-    with duckdb.connect(settings.GENERIC_DATA_DATABASE_PATH) as connection:
+    with locked_duckdb() as connection:
         connection.execute(f"DROP TABLE IF EXISTS {quote_identifier(dataset.storage_table)}")
     dataset.delete()
     return {"success": True, "data": None, "error": None}

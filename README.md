@@ -157,7 +157,10 @@ docker compose up --build
 ```
 
 Open <http://localhost:3000>. Database migrations run automatically whenever
-the backend container starts. Log in with `demo@metago.local` and
+the backend container starts. Docker uses PostgreSQL for concurrent application
+state, Redis/Celery for durable background jobs, a shared locked DuckDB volume
+for uploaded tables, Gunicorn for Django, and the standalone production Next.js
+server. Both application images run as non-root users. Log in with `demo@metago.local` and
 `MetaGoDemo-2026`, or register a separate local account.
 
 On later restarts:
@@ -169,6 +172,27 @@ docker compose up
 
 Stop foreground containers with `Ctrl+C`, or use `docker compose up -d` and
 `docker compose down` for background operation.
+
+Named volumes preserve PostgreSQL, Redis, and uploaded DuckDB data across
+ordinary `docker compose down`/`up` cycles. `docker compose down -v` deletes
+those volumes and therefore deletes application data. The former local
+`Backend/db.sqlite3` file is not deleted automatically and remains available as
+a rollback artifact when upgrading an older checkout.
+
+Back up both stores while the worker and backend are stopped:
+
+```bash
+cd Backend
+docker compose stop backend worker
+docker compose exec -T postgres pg_dump -U metago metago > metago-postgres.sql
+docker compose cp backend:/app/runtime/user_datasets.duckdb ./metago-user-datasets.duckdb
+docker compose start backend worker
+```
+
+The included compose file intentionally serves plain HTTP on localhost. For a
+public deployment, terminate TLS at a reverse proxy, configure the real allowed
+host, CORS origin, `NEXTAUTH_URL`, and backend URL, and leave HTTPS redirection
+and HSTS enabled as documented in `Backend/.env.example`.
 
 ## Local development
 
@@ -205,6 +229,11 @@ Backend variables are documented in `Backend/.env.example`. The metadata
 planner defaults to `openai/gpt-4.1-mini` through OpenRouter and can be changed
 with `OPENROUTER_MODEL`. A limited parser is retained as a labeled fallback if
 the provider is unavailable.
+
+The **Recent enrichment jobs** panel shows queued, running, completed, failed,
+and canceled work. Failed or canceled jobs can be retried without repeating
+packs already committed. `/api/v1/health/` checks process liveness;
+`/api/v1/health/ready` verifies PostgreSQL and Redis readiness.
 
 Frontend variables are documented in `frontend/.env.example`.
 `NEXT_PUBLIC_BACKEND_URL` is the URL used by the browser; `BACKEND_URL` is the
