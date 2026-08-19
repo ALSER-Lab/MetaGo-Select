@@ -3,6 +3,7 @@ from __future__ import annotations
 from datetime import timedelta
 from urllib.parse import quote
 import re
+import time
 
 import duckdb
 import requests
@@ -72,6 +73,20 @@ class NCBIAssemblyProvider:
     name = "NCBI Datasets: Assembly and BioSample"
     batch_size = 100
 
+    @staticmethod
+    def _get(url, *, params, headers):
+        response = None
+        for attempt in range(4):
+            response = requests.get(url, params=params, headers=headers, timeout=45)
+            if response.status_code not in {429, 500, 502, 503, 504}:
+                break
+            if attempt < 3:
+                retry_after = response.headers.get("Retry-After", "")
+                delay = min(float(retry_after), 30.0) if retry_after.replace(".", "", 1).isdigit() else min(2 ** attempt, 8)
+                time.sleep(delay)
+        response.raise_for_status()
+        return response
+
     @classmethod
     def fetch(cls, accessions: list[str]) -> dict[str, dict]:
         cleaned = list(dict.fromkeys(value.strip().upper() for value in accessions if value.strip().upper().startswith(("GCA_", "GCF_"))))
@@ -87,8 +102,7 @@ class NCBIAssemblyProvider:
             batch = missing[offset:offset + cls.batch_size]
             encoded = quote(",".join(batch), safe=",")
             url = f"{settings.NCBI_DATASETS_API_URL}/genome/accession/{encoded}/dataset_report"
-            response = requests.get(url, params={"page_size": 1000}, headers=headers, timeout=45)
-            response.raise_for_status()
+            response = cls._get(url, params={"page_size": 1000}, headers=headers)
             retrieved = timezone.now().isoformat()
             for report in response.json().get("reports", []):
                 accession = report.get("accession", "").upper()
@@ -119,16 +133,18 @@ class NCBIAssemblyProvider:
         headers = {"Accept": "application/json", "User-Agent": "MetaGo-Select/1.0 (genomic metadata enrichment)"}
         if settings.NCBI_API_KEY:
             headers["api-key"] = settings.NCBI_API_KEY
-        resolved = {}
-        for identifier in cleaned:
+        cutoff = timezone.now() - timedelta(days=settings.NCBI_CACHE_DAYS)
+        provider_key = f"{cls.key}_{route}_assemblies"
+        cached = {item.identifier: item.payload.get("reports", []) for item in EnrichmentProviderCache.objects.filter(provider=provider_key, identifier__in=cleaned, fetched_at__gte=cutoff)}
+        resolved = {identifier: reports for identifier, reports in cached.items() if reports}
+        for identifier in (value for value in cleaned if value not in cached):
             url = f"{settings.NCBI_DATASETS_API_URL}/genome/{route}/{quote(identifier, safe='')}/dataset_report"
             reports, token = [], None
             while True:
                 params = {"page_size": 1000}
                 if token:
                     params["page_token"] = token
-                response = requests.get(url, params=params, headers=headers, timeout=45)
-                response.raise_for_status()
+                response = cls._get(url, params=params, headers=headers)
                 payload = response.json()
                 reports.extend(payload.get("reports", []))
                 token = payload.get("next_page_token")
@@ -144,6 +160,7 @@ class NCBIAssemblyProvider:
                     report["_resolved_accessions"] = ";".join(accessions)
                     report["_resolution_policy"] = "preferred assembly: RefSeq/reference/current/completeness; all accessions retained"
                 resolved[identifier] = ranked
+                EnrichmentProviderCache.objects.update_or_create(provider=provider_key, identifier=identifier, defaults={"payload": {"reports": ranked}})
         return resolved
 
     @classmethod
@@ -162,14 +179,17 @@ class NCBIAssemblyProvider:
         if len(sra_values) > settings.NCBI_ENRICHMENT_MAX_IDENTIFIERS:
             raise ValueError(f"NCBI enrichment supports at most {settings.NCBI_ENRICHMENT_MAX_IDENTIFIERS:,} unique identifiers per job")
         headers = {"Accept": "application/json", "User-Agent": "MetaGo-Select/1.0 (genomic metadata enrichment)"}
-        for sra in sra_values:
-            search = requests.get("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi", params={"db": "sra", "term": f"{sra}[Accession]", "retmode": "json"}, headers=headers, timeout=45)
-            search.raise_for_status()
+        cutoff = timezone.now() - timedelta(days=settings.NCBI_CACHE_DAYS)
+        sra_cached = {item.identifier: item.payload.get("reports", []) for item in EnrichmentProviderCache.objects.filter(provider=f"{cls.key}_sra_assemblies", identifier__in=sra_values, fetched_at__gte=cutoff)}
+        for sra, reports in sra_cached.items():
+            if reports:
+                resolved[("sra_run_accession", sra)] = reports
+        for sra in (value for value in sra_values if value not in sra_cached):
+            search = cls._get("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi", params={"db": "sra", "term": f"{sra}[Accession]", "retmode": "json"}, headers=headers)
             ids = search.json().get("esearchresult", {}).get("idlist", [])
             if not ids:
                 continue
-            summary = requests.get("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi", params={"db": "sra", "id": ids[0], "retmode": "json"}, headers=headers, timeout=45)
-            summary.raise_for_status()
+            summary = cls._get("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi", params={"db": "sra", "id": ids[0], "retmode": "json"}, headers=headers)
             record = summary.json().get("result", {}).get(ids[0], {})
             xml = record.get("expxml", "")
             biosample = re.search(r"<Biosample>([^<]+)</Biosample>", xml, re.I)
@@ -183,6 +203,7 @@ class NCBIAssemblyProvider:
                 for report in linked:
                     report["_resolution_policy"] = f"SRA run resolved through {'BioSample' if biosample else 'BioProject'}; " + report["_resolution_policy"]
                 resolved[("sra_run_accession", sra)] = linked
+                EnrichmentProviderCache.objects.update_or_create(provider=f"{cls.key}_sra_assemblies", identifier=sra, defaults={"payload": {"reports": linked}})
         return resolved
 
     @classmethod
@@ -195,6 +216,8 @@ class NCBIAssemblyProvider:
         with duckdb.connect(settings.GENERIC_DATA_DATABASE_PATH) as connection:
             identifiers = {kind: [str(row[0]) for mapping in mappings if mapping["identifier_type"] == kind for row in connection.execute(f"SELECT DISTINCT {quote_identifier(columns[mapping['column_id']].name)} FROM {target} WHERE {quote_identifier(columns[mapping['column_id']].name)} IS NOT NULL").fetchall()] for kind in supported}
         reports = cls.resolve(identifiers)
+        if job.relationship_policy == "unique_only":
+            reports = {key: matches for key, matches in reports.items() if len(matches) == 1}
         rows = []
         for (kind, identifier), matches in reports.items():
             report = matches[0]

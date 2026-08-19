@@ -217,6 +217,8 @@ class GenericDatasetTests(TestCase):
         mappings = [{"column": column, "identifier_type": "biosample_accession"}]
         preview = EnrichmentService.preview(dataset, mappings, ["ncbi_assembly_biosample"])
         self.assertEqual(preview["matched_rows"], 1)
+        strict_preview = EnrichmentService.preview(dataset, mappings, ["ncbi_assembly_biosample"], "unique_only")
+        self.assertEqual(strict_preview["matched_rows"], 0)
         job = EnrichmentService.start(dataset, mappings, ["ncbi_assembly_biosample"])
         EnrichmentService.advance(job)
         job.refresh_from_db()

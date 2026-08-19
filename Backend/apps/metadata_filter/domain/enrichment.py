@@ -138,7 +138,9 @@ class EnrichmentService:
         return [{"column": columns[item["column_id"]], "identifier_type": item["identifier_type"], "priority": item.get("priority", index)} for index, item in enumerate(raw) if item["column_id"] in columns]
 
     @staticmethod
-    def preview(dataset: DatasetProfile, mappings: list[dict], packs: list[str]) -> dict:
+    def preview(dataset: DatasetProfile, mappings: list[dict], packs: list[str], relationship_policy: str = "preferred") -> dict:
+        if relationship_policy not in {"preferred", "unique_only"}:
+            raise ValueError("Invalid one-to-many relationship policy")
         mappings, selected = EnrichmentService._validate(dataset, mappings, packs)
         local_selected = any(PACKS[key].provider == "local_metago" for key in selected)
         source_db = Path(settings.METADATA_DATABASE_PATH)
@@ -152,6 +154,8 @@ class EnrichmentService:
             with duckdb.connect(settings.GENERIC_DATA_DATABASE_PATH, read_only=True) as connection:
                 identifiers = {kind: [str(row[0]) for mapping in mappings if mapping["identifier_type"] == kind for row in connection.execute(f"SELECT DISTINCT {quote_identifier(mapping['column'].name)} FROM {target} WHERE {quote_identifier(mapping['column'].name)} IS NOT NULL").fetchall()] for kind in ("assembly_accession", "biosample_accession", "bioproject_accession", "sra_run_accession")}
             ncbi_resolved = NCBIAssemblyProvider.resolve(identifiers)
+            if relationship_policy == "unique_only":
+                ncbi_resolved = {key: reports for key, reports in ncbi_resolved.items() if len(reports) == 1}
         with duckdb.connect(settings.GENERIC_DATA_DATABASE_PATH) as connection:
             clauses, labels = [], []
             if local_selected:
@@ -206,7 +210,9 @@ class EnrichmentService:
         return {"removed_columns": columns}
 
     @classmethod
-    def start(cls, dataset: DatasetProfile, mappings: list[dict], packs: list[str]) -> EnrichmentJob:
+    def start(cls, dataset: DatasetProfile, mappings: list[dict], packs: list[str], relationship_policy: str = "preferred") -> EnrichmentJob:
+        if relationship_policy not in {"preferred", "unique_only"}:
+            raise ValueError("Invalid one-to-many relationship policy")
         mappings, selected = cls._validate(dataset, mappings, packs)
         local_selected = any(PACKS[key].provider == "local_metago" for key in selected)
         source_path = Path(settings.METADATA_DATABASE_PATH)
@@ -223,11 +229,12 @@ class EnrichmentService:
             identifier_mappings=[{"column_id": item["column"].id, "column_name": item["column"].name, "identifier_type": item["identifier_type"], "priority": item["priority"]} for item in mappings],
             packs=selected, current_stage="Ready to enrich", source_sha256=digest.hexdigest() if local_selected else "",
             source_name=" + ".join(sorted(providers)),
+            relationship_policy=relationship_policy,
         )
 
     @classmethod
     def advance(cls, job: EnrichmentJob) -> EnrichmentJob:
-        if job.status in {"complete", "failed", "reverted"}:
+        if job.status in {"complete", "failed", "reverted", "canceled"}:
             return job
         job.status = "running"
         remaining = [key for key in job.packs if key not in job.completed_packs]
@@ -240,6 +247,9 @@ class EnrichmentService:
         job.save()
         try:
             matched, added = cls._apply_pack(job, PACKS[key])
+            job.refresh_from_db(fields=["status"])
+            if job.status == "canceled":
+                return job
             job.completed_packs = [*job.completed_packs, key]
             job.added_columns = list(dict.fromkeys([*job.added_columns, *added]))
             job.matched_rows = max(job.matched_rows, matched)
@@ -320,4 +330,5 @@ def serialize_job(job: EnrichmentJob) -> dict:
         "error_message": job.error_message, "created_at": job.created_at.isoformat(),
         "source_name": job.source_name, "source_sha256": job.source_sha256,
         "identifier_mappings": job.identifier_mappings,
+        "relationship_policy": job.relationship_policy,
     }

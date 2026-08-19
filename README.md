@@ -63,6 +63,13 @@ scope and must not be treated as diagnoses. Completed jobs, matched-row counts,
 added fields, row-level match method, source SHA-256, source identifiers, and selected packs are included in the
 dataset provenance manifest.
 
+Enrichment runs in a server-side Celery worker backed by Redis, so it continues
+if the browser closes. The interface polls durable job state and can cancel a
+queued job or stop a running job after its current pack. Transient NCBI
+responses (`429` and common `5xx` statuses) use bounded exponential backoff.
+Assembly, BioSample-to-assembly, BioProject-to-assembly, and
+SRA-to-assembly resolutions are cached for the configured retention period.
+
 Uploaded-dataset chats show active conditions and priority sorting as removable
 chips. Removing a chip immediately reruns the deterministic query, making the
 LLM-generated plan visible and editable without another prompt.

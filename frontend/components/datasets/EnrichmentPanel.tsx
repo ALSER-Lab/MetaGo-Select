@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react"
 import { FlaskConical, LoaderCircle, ShieldCheck, RotateCcw, Settings2 } from "lucide-react"
 import {
-  advanceEnrichment, getEnrichmentCatalog, previewEnrichment, removeEnrichment, startEnrichment,
+  cancelEnrichment, getEnrichmentCatalog, getEnrichmentJob, previewEnrichment, removeEnrichment, startEnrichment,
   type DatasetProfile, type EnrichmentCatalog, type EnrichmentJob, type EnrichmentPreview
 } from "@/lib/api/datasets"
 import type { IdentifierMapping } from "@/lib/api/datasets"
@@ -17,6 +17,7 @@ export default function EnrichmentPanel({ dataset, onComplete }: { dataset: Data
   const [preview, setPreview] = useState<EnrichmentPreview | null>(null)
   const [advanced, setAdvanced] = useState(false)
   const [previewing, setPreviewing] = useState(false)
+  const [relationshipPolicy, setRelationshipPolicy] = useState<"preferred" | "unique_only">("preferred")
 
   useEffect(() => {
     getEnrichmentCatalog(dataset.id).then(data => {
@@ -30,12 +31,12 @@ export default function EnrichmentPanel({ dataset, onComplete }: { dataset: Data
     if (!mappings.length || !selected.length || !preview) return
     setError("")
     try {
-      let current = await startEnrichment(dataset.id, mappings, selected)
+      let current = await startEnrichment(dataset.id, mappings, selected, relationshipPolicy)
       setJob(current)
       while (current.status === "queued" || current.status === "running") {
-        current = await advanceEnrichment(dataset.id, current.id)
+        await new Promise(resolve => setTimeout(resolve, 750))
+        current = await getEnrichmentJob(dataset.id, current.id)
         setJob(current)
-        if (current.status === "running") await new Promise(resolve => setTimeout(resolve, 250))
       }
       if (current.status === "complete") onComplete()
       if (current.status === "failed") setError(current.error_message)
@@ -74,7 +75,7 @@ export default function EnrichmentPanel({ dataset, onComplete }: { dataset: Data
   async function checkCoverage() {
     if (!mappings.length || !selected.length) return
     setPreviewing(true); setError("")
-    try { setPreview(await previewEnrichment(dataset.id, mappings, selected)) }
+    try { setPreview(await previewEnrichment(dataset.id, mappings, selected, relationshipPolicy)) }
     catch (err) { setError(err instanceof Error ? err.message : "Could not preview enrichment") }
     finally { setPreviewing(false) }
   }
@@ -83,6 +84,12 @@ export default function EnrichmentPanel({ dataset, onComplete }: { dataset: Data
     if (!window.confirm("Remove all enrichment columns from this dataset? Original uploaded columns will remain.")) return
     try { await removeEnrichment(dataset.id); setJob(null); setPreview(null); onComplete() }
     catch (err) { setError(err instanceof Error ? err.message : "Could not remove enrichment") }
+  }
+
+  async function cancel() {
+    if (!job) return
+    try { setJob(await cancelEnrichment(dataset.id, job.id)) }
+    catch (err) { setError(err instanceof Error ? err.message : "Could not cancel enrichment") }
   }
 
   if (!catalog) return <div className="mt-4 text-xs text-neutral-500">Loading compatible enrichment packs…</div>
@@ -107,6 +114,7 @@ export default function EnrichmentPanel({ dataset, onComplete }: { dataset: Data
     </div>}
     {!catalog.detected_identifier_types.length && <p className="mt-2 rounded-lg bg-amber-50 p-2 text-xs text-amber-800 dark:bg-amber-950/30 dark:text-amber-200">No identifier was confidently detected. Choose a column and tell MetaGo whether it contains assembly accessions or TaxIDs.</p>}
     {hasOneToManyIdentifier && <p className="mt-2 rounded-lg bg-blue-50 p-2 text-xs text-blue-900 dark:bg-blue-950/30 dark:text-blue-100"><strong>One-to-many relationship:</strong> a BioSample, BioProject, or SRA run can link to several assemblies. MetaGo keeps the original row, stores every resolved accession, and fills scalar metadata from a deterministic preferred assembly (reference/RefSeq, current status, then assembly completeness).</p>}
+    {hasOneToManyIdentifier && <label className="mt-2 block text-xs">When an identifier links to several assemblies<select value={relationshipPolicy} onChange={event => { setRelationshipPolicy(event.target.value as "preferred" | "unique_only"); setPreview(null) }} className="mt-1 w-full rounded-lg border bg-white p-2 dark:border-neutral-700 dark:bg-neutral-900"><option value="preferred">Keep all accession IDs and use the preferred assembly for scalar fields</option><option value="unique_only">Enrich only identifiers that resolve to exactly one assembly</option></select></label>}
     <div className="mt-3 flex items-center justify-between text-xs"><strong>Information to add</strong><span className="flex gap-2"><button type="button" onClick={() => { setSelected(catalog.packs.filter(pack => pack.identifiers.some(identifier => mappedTypes.has(identifier))).map(pack => pack.key)); setPreview(null) }} className="text-violet-700">Select all compatible</button><button type="button" onClick={() => { setSelected([]); setPreview(null) }} className="text-neutral-500">Clear</button></span></div>
     <div className="mt-2 grid gap-2 md:grid-cols-2">
       {catalog.packs.map(pack => { const compatible = pack.identifiers.some(identifier => mappedTypes.has(identifier)); return <label key={pack.key} className={`flex gap-2 rounded-lg border bg-white p-3 text-xs dark:border-neutral-800 dark:bg-neutral-900 ${compatible ? "" : "opacity-45"}`}>
@@ -123,6 +131,7 @@ export default function EnrichmentPanel({ dataset, onComplete }: { dataset: Data
     {error && <p className="mt-2 text-xs text-red-600">{error}</p>}
     <div className="mt-3 flex flex-wrap gap-2"><button disabled={!mappings.length || !selected.length || running || previewing} onClick={checkCoverage} className="flex items-center gap-2 rounded-lg border border-violet-300 px-3 py-2 text-xs font-medium text-violet-700 disabled:opacity-50">{previewing && <LoaderCircle size={14} className="animate-spin" />}{job?.status === "complete" ? "Preview refresh" : "Preview matches"}</button>
     <button disabled={!preview || running} onClick={run} className="flex items-center gap-2 rounded-lg bg-violet-700 px-3 py-2 text-xs font-medium text-white disabled:opacity-50">{running && <LoaderCircle size={14} className="animate-spin" />}{running ? "Enriching…" : job?.status === "complete" ? "Refresh enrichment" : "Apply enrichment"}</button>
+    {running && <button onClick={cancel} className="rounded-lg border border-amber-300 px-3 py-2 text-xs text-amber-800">Cancel</button>}
     {job?.status === "complete" && <button onClick={undo} className="flex items-center gap-1 rounded-lg border border-red-200 px-3 py-2 text-xs text-red-700"><RotateCcw size={13} />Remove enrichment</button>}</div>
   </div>
 }

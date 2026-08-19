@@ -1,5 +1,6 @@
 from django.http import HttpRequest, JsonResponse, StreamingHttpResponse
 from django.utils import timezone
+from django.db import transaction
 from django.conf import settings
 import duckdb
 import re
@@ -10,6 +11,7 @@ from apps.conversations.domain.services import ConversationService
 from apps.metadata_filter.domain.generic import DatasetImportService, GenericQueryService, quote_identifier
 from apps.metadata_filter.domain.enrichment import EnrichmentService, catalog, serialize_job
 from apps.metadata_filter.models import DatasetProfile, EnrichmentJob, FilterSession
+from apps.metadata_filter.tasks import enqueue_enrichment
 
 router = Router(tags=["Datasets"])
 
@@ -27,6 +29,7 @@ class EnrichmentInput(Schema):
     identifier_type: str | None = None
     identifier_mappings: list[dict] | None = None
     packs: list[str]
+    relationship_policy: str = "preferred"
 
 
 def resolve_mappings(dataset: DatasetProfile, payload: EnrichmentInput):
@@ -99,7 +102,7 @@ def enrichment_catalog(request: HttpRequest, dataset_id: str):
 def preview_enrichment(request: HttpRequest, dataset_id: str, payload: EnrichmentInput):
     dataset = DatasetProfile.objects.get(id=dataset_id, owner=request.user)
     try:
-        data = EnrichmentService.preview(dataset, resolve_mappings(dataset, payload), payload.packs)
+        data = EnrichmentService.preview(dataset, resolve_mappings(dataset, payload), payload.packs, payload.relationship_policy)
     except (ValueError, KeyError, TypeError) as exc:
         return JsonResponse({"success": False, "data": None, "error": {"code": "INVALID_ENRICHMENT", "message": str(exc)}}, status=400)
     return {"success": True, "data": data, "error": None}
@@ -115,7 +118,8 @@ def remove_enrichment(request: HttpRequest, dataset_id: str):
 def start_enrichment(request: HttpRequest, dataset_id: str, payload: EnrichmentInput):
     dataset = DatasetProfile.objects.get(id=dataset_id, owner=request.user)
     try:
-        job = EnrichmentService.start(dataset, resolve_mappings(dataset, payload), payload.packs)
+        job = EnrichmentService.start(dataset, resolve_mappings(dataset, payload), payload.packs, payload.relationship_policy)
+        transaction.on_commit(lambda: enqueue_enrichment(str(job.id)))
     except (ValueError, KeyError, TypeError) as exc:
         return JsonResponse({"success": False, "data": None, "error": {"code": "INVALID_ENRICHMENT", "message": str(exc)}}, status=400)
     return {"success": True, "data": serialize_job(job), "error": None}
@@ -133,6 +137,16 @@ def advance_enrichment(request: HttpRequest, dataset_id: str, job_id: str):
         id=job_id, dataset_id=dataset_id, dataset__owner=request.user
     )
     return {"success": True, "data": serialize_job(EnrichmentService.advance(job)), "error": None}
+
+
+@router.post("/{dataset_id}/enrichment/jobs/{job_id}/cancel")
+def cancel_enrichment(request: HttpRequest, dataset_id: str, job_id: str):
+    job = EnrichmentJob.objects.get(id=job_id, dataset_id=dataset_id, dataset__owner=request.user)
+    if job.status in {"queued", "running"}:
+        job.status = "canceled"
+        job.current_stage = "Canceled by user"
+        job.save(update_fields=["status", "current_stage", "updated_at"])
+    return {"success": True, "data": serialize_job(job), "error": None}
 
 
 @router.delete("/{dataset_id}")
