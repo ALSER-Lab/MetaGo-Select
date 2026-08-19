@@ -15,7 +15,7 @@ from apps.metadata_filter.domain.generic import (
 )
 from apps.metadata_filter.domain.enrichment import EnrichmentService, catalog
 from apps.metadata_filter.domain.providers import NCBIAssemblyProvider
-from apps.metadata_filter.models import DatasetColumn, EnrichmentJob
+from apps.metadata_filter.models import DatasetColumn, DatasetProfile, EnrichmentJob
 from apps.users.models import User
 from rest_framework_simplejwt.tokens import AccessToken
 
@@ -189,6 +189,17 @@ class GenericDatasetTests(TestCase):
         with duckdb.connect(str(Path(self.temporary.name) / "datasets.duckdb"), read_only=True) as connection:
             columns = {row[0] for row in connection.execute(f'DESCRIBE "{dataset.storage_table}"').fetchall()}
         self.assertNotIn("enrich_symptoms", columns)
+
+    def test_deleting_uploaded_dataset_removes_protected_enrichment_history(self):
+        uploaded = SimpleUploadedFile("delete.csv", b"assembly_accession\nGCF_TEST.1\n", content_type="text/csv")
+        with patch.object(DatasetSemanticProfiler, "profile", wraps=DatasetSemanticProfiler.fallback):
+            dataset = DatasetImportService.import_upload(user=self.user, upload=uploaded, name="Delete me")
+        column = dataset.columns.get(name="assembly_accession")
+        job = EnrichmentService.start(dataset, [{"column": column, "identifier_type": "assembly_accession"}], ["organism_identity"])
+        response = self.client.delete(f"/api/v1/datasets/{dataset.id}", **self.auth())
+        self.assertEqual(response.status_code, 200, response.content)
+        self.assertFalse(DatasetProfile.objects.filter(id=dataset.id).exists())
+        self.assertFalse(EnrichmentJob.objects.filter(id=job.id).exists())
 
     @patch("apps.metadata_filter.domain.providers.requests.get")
     def test_live_ncbi_provider_adds_independent_biosample_metadata(self, get):

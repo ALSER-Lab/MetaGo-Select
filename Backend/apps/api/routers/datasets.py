@@ -173,6 +173,10 @@ def delete_dataset(request: HttpRequest, dataset_id: str):
     dataset = DatasetProfile.objects.get(id=dataset_id, owner=request.user)
     with locked_duckdb() as connection:
         connection.execute(f"DROP TABLE IF EXISTS {quote_identifier(dataset.storage_table)}")
+    # EnrichmentJob.source_column intentionally protects provenance columns from
+    # accidental deletion. Explicit dataset deletion also explicitly removes
+    # that dataset's job history before Django cascades through its columns.
+    dataset.enrichment_jobs.all().delete()
     dataset.delete()
     return {"success": True, "data": None, "error": None}
 
