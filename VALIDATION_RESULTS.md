@@ -23,7 +23,62 @@
 | Recall@N (species level) | Whether the well-known causes of a symptom come back | ⚠️ **Common symptoms: 25 / 26 in top 1,000. Rare symptoms: 5 / 19** (see [below](#recalln-does-the-right-answer-show-up)) |
 | Label check | Whether the symptom labels are true | ⚠️ **40 / 40 match their NCBI text, but 11 / 40 come from animal samples**; Disbiome covers too few pairs to judge (see [below](#label-check-are-the-symptom-labels-true)) |
 
-**In plain terms:** the software works, and the AI understands most requests. On a database rebuilt from public NCBI metadata, searches for the common symptoms (pneumonia, diarrhea, meningitis, fever) bring back the textbook causes. Searches for rare symptoms (cough, vomiting, abdominal pain, rash) mostly don't, because NCBI records rarely mention those symptoms. Two concrete fixes came out of this: follow-up instructions to the AI, and labels taken from animal samples.
+> **Update, 2026-11-08 late evening:** the problems in this table were fixed on branch `fixes/validation-findings` and every check was rerun. See [After the fixes](#after-the-fixes-before--after) and [Progress timeline](#progress-timeline). The table above is the **before** state.
+
+**In plain terms (before fixes):** the software works, and the AI understands most requests. On a database rebuilt from public NCBI metadata, searches for the common symptoms (pneumonia, diarrhea, meningitis, fever) bring back the textbook causes. Searches for rare symptoms (cough, vomiting, abdominal pain, rash) mostly don't, because NCBI records rarely mention those symptoms. Two concrete fixes came out of this: follow-up instructions to the AI, and labels taken from animal samples.
+
+---
+
+## After the fixes (before → after)
+
+Each fix targets a problem that a validation test found. Every check was then rerun.
+
+| Check | Before | After | What changed |
+| --- | --- | --- | --- |
+| Backend tests | 35 / 35 | **42 / 42** | 7 new regression tests, one per fix |
+| AI test, same 44 questions, GPT-4.1-mini (whole app) | 37 / 44 (84%) | **43 / 44 (98%)** | Fixes below |
+| AI test, same 44 questions, Gemini 2.5 Flash (new default) | 39 / 44 (89%) | **44 / 44 (100%)** | Fixes below + model switch |
+| **AI test, 18 *new* questions never used while fixing** | 10 / 18 (56%) old code, GPT-4.1-mini | **17 / 18 (94%)** Gemini · **16 / 18 (89%)** GPT-4.1-mini | Honest check against overfitting |
+| Right bacteria, common symptoms (top 1,000, balanced) | 25 / 26 | 25 / 26 | Unchanged |
+| Right bacteria, rare symptoms (top 1,000, balanced) | 5 / 19 (26%) | **13 / 19 (68%)** | Curated symptom knowledge added |
+| Right bacteria, all 8 symptoms (top 1,000, balanced) | 30 / 45 (67%) | **38 / 45 (84%)** | |
+| Labels from animal samples (random 40) | 11 / 40 | **0 / 40** | Human-host records only |
+| Labels matching their NCBI text (random 40) | 40 / 40 | 40 / 40 | Unchanged |
+| Live NCBI check | 6 / 6 | 6 / 6 | Unchanged |
+
+**The fixes** (branch `fixes/validation-findings`):
+1. **"Start over" really resets.** A message that is only a reset ("start over", "reset filters", "clear everything") now returns every setting to its default in code, without asking the AI. "Start over with …" plans the rest of the message from the defaults. The AI's instructions also list the default values.
+2. **Synonyms map to catalog words.** "febrile" → fever, "diarrhoea" → diarrhea, "skin rash" → rash, "throwing up" → vomiting, and so on (`SYMPTOM_SYNONYMS` in `services.py`). The AI is also told the catalog's words and to write full species names ("E. coli" → *Escherichia coli*).
+3. **"Include candidates" changes the right setting.** The instructions now explain what `official_only` means, separately from the evidence mode.
+4. **Animals are no longer treated as people.** The keyword safety check now recognises pets, livestock, poultry, fish and birds and asks a question instead of searching. Mixed animal + human requests ask about organisms that spread between animals and people.
+5. **Default model is now `google/gemini-2.5-flash`** (`config/django/base.py`, `.env.example`, README; the local `Backend/.env` model line was updated too).
+6. **Symptom labels come only from human-host records** (`prepare_database_inputs.py`).
+7. **Curated symptom knowledge for rare symptoms.** `scripts/fetch_symptom_knowledge.py` builds `species_symptom_knowledge.csv` (273 taxa) from **Wikidata** (982 disease–symptom–organism links) and the **Human Disease Ontology** (47 links), both CC0. `build_demo_database.py --species-knowledge` adds it as species- or genus-level evidence tagged `curated_*_knowledge`. It is never treated as direct evidence about a single genome. Balanced mode accepts it (`services.py`). Strict mode still uses only direct genome evidence, so strict results are unchanged.
+
+**Read these numbers carefully**
+- **The 44 original questions were used to design the fixes**, so the 98–100% scores on them are optimistic. The **18 held-out questions** (`planner_cases_holdout.json`, written after the fixes and run on both old and new code) are the fair comparison: **56% → 89–94%**.
+- **The rare-symptom gain is partly expected.** Wikidata and my answer key both draw on standard medical knowledge, so they overlap. The gain shows the tool now *uses* that knowledge. It is not independent proof that the knowledge is complete. Some Wikidata links are animal diseases (for example *Mycobacterium avium* → paratuberculosis in cattle). These are tagged by source and could be filtered further.
+- Remaining AI misses: "what have you got?" still runs a search instead of asking (both models), and GPT-4.1-mini asked a question for "tick-borne rash illness in people" when it should have searched.
+- Results files: `planner_results_v2_*.json`, `planner_results_holdout_v2_*.json`, `recall_species_results_v2.json`. The "before" files are kept unchanged.
+- API cost of the fix round: about $0.10. The whole evening: about $0.55.
+
+---
+
+## Progress timeline
+
+The story of this validation, for the presentation:
+
+| When (2026-11-08, ET) | Step | Result |
+| --- | --- | --- |
+| 9:43 PM | Ran the existing code tests | 35 + 3 pass, but they only show the code does what it was designed to do |
+| 10:04 PM | Wrote 44 test questions and measured the AI | 83% vs 51% without AI. Found "start over", pet and synonym failures |
+| 10:45 PM | Live NCBI check | 6 / 6 |
+| 10:50 PM | Original database unavailable, so **rebuilt it** from the team's NCBI metadata files | 2,072,992 genomes. Found and fixed 2 bugs (symptom leakage, out of memory) |
+| 11:05 PM | "Right bacteria" test with a textbook answer key | Common 25/26. Rare 5/19, because NCBI records rarely mention those symptoms |
+| 11:10 PM | Label check | 40/40 accurate, but 11/40 from animals. Disbiome too sparse to judge |
+| 11:30 PM | Compared 6 AI models | 66–92%. **All six failed the same follow-ups**, so the fault was in the app's instructions |
+| 11:45 PM | Found free symptom knowledge (Wikidata, Disease Ontology) | 24 catalog species + 18 genera covered |
+| 11:50 PM–12:30 AM | **Fixed 7 problems**, added 7 regression tests, rebuilt, reran everything | 42/42 tests. Held-out AI questions 56% → 94%. Rare symptoms 26% → 68%. Animal labels 11 → 0 |
 
 ---
 
@@ -275,7 +330,7 @@ uv run python scripts/build_demo_database.py --scores OUT_DIR/all_assemblies_ref
 
 - Database rebuild and Recall@N (2026-11-08): the raw downloads (about 630 MB) were kept outside the project and deleted afterwards. The rebuilt `Backend/data/metago_demo.duckdb` and NCBI taxonomy (`Backend/data/taxonomy/`) stay in place and are git-ignored. The model comparison and label check ran from temporary scripts that were also deleted. Their results are recorded only in this file.
 
-**Additions to the project:** this file, the three planner-test files above, and `Backend/scripts/prepare_database_inputs.py`, `recall_species_cases.json`, `evaluate_species_recall.py` and `recall_species_results.json`. No application code was changed.
+**Additions to the project:** this file, the three planner-test files above, and `Backend/scripts/prepare_database_inputs.py`, `recall_species_cases.json`, `evaluate_species_recall.py` and `recall_species_results.json`. No application code was changed in the validation itself. The fixes on branch `fixes/validation-findings` change `services.py`, its tests, `config/django/base.py`, `build_demo_database.py`, `.env.example` and the README, and add `fetch_symptom_knowledge.py`, `species_symptom_knowledge.csv`, `planner_cases_holdout.json` and the `*_v2` result files.
 
 To repeat the backend tests yourself:
 

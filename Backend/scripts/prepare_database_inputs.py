@@ -26,10 +26,11 @@ Human host evidence: Host is Homo sapiens/human, or Source type is "human".
   (The original column name says EID2; this rebuild uses the assembly's own NCBI host field instead.)
 
 Diseases: the submitter's "Host disease" text, lower-cased, with placeholders such as
-  "not collected", "missing", "healthy" or "carriage" removed.
+  "not collected", "missing", "healthy" or "carriage" removed. Kept only for human-host records.
 
-Symptoms: one of the app's supported symptom words is recorded only when the Host disease or
-  Isolation source text literally names it (or an exact spelling variant, e.g. diarrhoea).
+Symptoms: one of the app's supported symptom words is recorded only when the record has a human
+  host and its Host disease or Isolation source text literally names it (or an exact spelling
+  variant, e.g. diarrhoea).
   "Streptococcus pneumonia(e)" / "Klebsiella pneumonia(e)" are organism names, not pneumonia, and are excluded.
 
 Evidence genomes: up to EVIDENCE_PER_SPECIES per species are written to the evidence CSV (direct
@@ -135,8 +136,12 @@ def main() -> None:
         for name, pattern in SYMPTOM_PATTERNS.items()
     )
     con.execute(f"""
-        CREATE TABLE enrich AS SELECT Assembly, species_tax_id, human_host, disease,
-          nullif(array_to_string(list_filter([{symptom_exprs}], x -> x IS NOT NULL), '; '), '') AS symptoms
+        CREATE TABLE enrich AS SELECT Assembly, species_tax_id, human_host,
+          -- The app treats symptoms as human symptoms, so disease/symptom text is kept only from human hosts
+          -- (validation found 11 of 40 sampled labels came from dogs, cattle and other animals).
+          CASE WHEN human_host THEN disease END AS disease,
+          CASE WHEN human_host THEN
+            nullif(array_to_string(list_filter([{symptom_exprs}], x -> x IS NOT NULL), '; '), '') END AS symptoms
         FROM base
     """)
     con.execute(f"""

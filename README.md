@@ -226,7 +226,7 @@ Open <http://localhost:3000> and use the demo login above. A good smoke test is:
 ## Configuration
 
 Backend variables are documented in `Backend/.env.example`. The metadata
-planner defaults to `openai/gpt-4.1-mini` through OpenRouter and can be changed
+planner defaults to `google/gemini-2.5-flash` through OpenRouter and can be changed
 with `OPENROUTER_MODEL`. A limited parser is retained as a labeled fallback if
 the provider is unavailable.
 

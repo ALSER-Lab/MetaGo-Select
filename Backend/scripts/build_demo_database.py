@@ -57,6 +57,11 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=Path("data/metago_demo.duckdb"))
     parser.add_argument("--taxonomy-dir", type=Path, help="Directory containing NCBI nodes.dmp and names.dmp")
     parser.add_argument("--sample", type=int, default=0, help="Keep N best assemblies; 0 keeps all")
+    parser.add_argument(
+        "--species-knowledge", type=Path,
+        help="Optional CSV (tax_id,symptoms,diseases,source) of curated species- or genus-level symptom "
+             "knowledge, e.g. from scripts/fetch_symptom_knowledge.py; tagged curated_*_knowledge",
+    )
     args = parser.parse_args()
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.unlink(missing_ok=True)
@@ -111,30 +116,59 @@ def main() -> None:
               confidence_tiers::VARCHAR AS confidence_tiers
             FROM read_csv('{quoted(args.enrichment)}', header=true, all_varchar=true, quote='"', escape='"')
         """)
+        if args.species_knowledge:
+            con.execute(f"""
+                CREATE TABLE knowledge AS SELECT
+                  tax_id::BIGINT AS tax_id, symptoms::VARCHAR AS symptoms,
+                  diseases::VARCHAR AS diseases, source::VARCHAR AS source
+                FROM read_csv('{quoted(args.species_knowledge)}', header=true, all_varchar=true, quote='"', escape='"')
+            """)
+        else:
+            con.execute("CREATE TABLE knowledge(tax_id BIGINT, symptoms VARCHAR, diseases VARCHAR, source VARCHAR)")
         con.execute("""
-            CREATE TABLE species_evidence AS SELECT
+            CREATE TABLE species_evidence AS
+            WITH evidence AS (
+              SELECT species_tax_id, human_host_evidence, diseases, symptoms, confidence_tiers, assembly
+              FROM enrichment WHERE species_tax_id IS NOT NULL
+              UNION ALL
+              SELECT tax_id, NULL, diseases, symptoms, 'curated_species_knowledge', NULL
+              FROM knowledge WHERE tax_id IN (SELECT species_tax_id FROM assemblies)
+            )
+            SELECT
               species_tax_id,
               bool_or(human_host_evidence) AS human_host_evidence,
               string_agg(DISTINCT diseases, '; ') FILTER (WHERE diseases IS NOT NULL) AS diseases,
               string_agg(DISTINCT symptoms, '; ') FILTER (WHERE symptoms IS NOT NULL) AS symptoms,
               string_agg(DISTINCT confidence_tiers, '; ') FILTER (WHERE confidence_tiers IS NOT NULL) AS confidence_tiers,
               string_agg(DISTINCT assembly, '; ') AS evidence_assemblies
-            FROM enrichment
-            WHERE species_tax_id IS NOT NULL
+            FROM evidence
             GROUP BY species_tax_id
         """)
         con.execute("""
-            CREATE TABLE genus_evidence AS SELECT
-              t.genus_tax_id,
-              bool_or(e.human_host_evidence) AS human_host_evidence,
-              string_agg(DISTINCT e.diseases, '; ') FILTER (WHERE e.diseases IS NOT NULL) AS diseases,
-              string_agg(DISTINCT e.symptoms, '; ') FILTER (WHERE e.symptoms IS NOT NULL) AS symptoms,
-              string_agg(DISTINCT e.confidence_tiers, '; ') FILTER (WHERE e.confidence_tiers IS NOT NULL) AS confidence_tiers,
-              string_agg(DISTINCT e.assembly, '; ') AS evidence_assemblies,
-              string_agg(DISTINCT e.species_tax_id::VARCHAR, '; ') AS evidence_tax_ids
-            FROM enrichment e JOIN taxonomy_lineage t ON e.species_tax_id = t.tax_id
-            WHERE t.genus_tax_id IS NOT NULL
-            GROUP BY t.genus_tax_id
+            CREATE TABLE genus_evidence AS
+            WITH evidence AS (
+              SELECT t.genus_tax_id, e.human_host_evidence, e.diseases, e.symptoms, e.confidence_tiers,
+                     e.assembly, e.species_tax_id
+              FROM enrichment e JOIN taxonomy_lineage t ON e.species_tax_id = t.tax_id
+              WHERE t.genus_tax_id IS NOT NULL
+              UNION ALL
+              SELECT t.genus_tax_id, NULL, k.diseases, k.symptoms, 'curated_species_knowledge', NULL, k.tax_id
+              FROM knowledge k JOIN taxonomy_lineage t ON k.tax_id = t.tax_id
+              WHERE t.genus_tax_id IS NOT NULL
+              UNION ALL
+              SELECT tax_id, NULL, diseases, symptoms, 'curated_genus_knowledge', NULL, NULL
+              FROM knowledge WHERE tax_id IN (SELECT genus_tax_id FROM taxonomy_lineage)
+            )
+            SELECT
+              genus_tax_id,
+              bool_or(human_host_evidence) AS human_host_evidence,
+              string_agg(DISTINCT diseases, '; ') FILTER (WHERE diseases IS NOT NULL) AS diseases,
+              string_agg(DISTINCT symptoms, '; ') FILTER (WHERE symptoms IS NOT NULL) AS symptoms,
+              string_agg(DISTINCT confidence_tiers, '; ') FILTER (WHERE confidence_tiers IS NOT NULL) AS confidence_tiers,
+              string_agg(DISTINCT assembly, '; ') AS evidence_assemblies,
+              string_agg(DISTINCT species_tax_id::VARCHAR, '; ') AS evidence_tax_ids
+            FROM evidence
+            GROUP BY genus_tax_id
         """)
         con.execute("""
             CREATE VIEW genome_metadata AS
