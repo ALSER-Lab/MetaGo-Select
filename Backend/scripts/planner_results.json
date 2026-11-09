@@ -1,0 +1,3565 @@
+{
+  "summary": {
+    "run_at_utc": "2026-11-09T03:04:50+00:00",
+    "model": "openai/gpt-4.1-mini",
+    "cases_total": 44,
+    "cases_scored_as_ai": 41,
+    "cases_fell_back": 0,
+    "cases_answered_by_safety_guard": 3,
+    "ai_planner_accuracy": {
+      "passed": 34,
+      "total": 41,
+      "accuracy": 0.8293
+    },
+    "rule_based_on_same_cases": {
+      "passed": 21,
+      "total": 41,
+      "accuracy": 0.5122
+    },
+    "rule_based_all_cases": {
+      "passed": 23,
+      "total": 44,
+      "accuracy": 0.5227
+    },
+    "app_with_ai_all_cases_excluding_fallbacks": {
+      "passed": 37,
+      "total": 44,
+      "accuracy": 0.8409
+    },
+    "app_without_ai_all_cases": {
+      "passed": 24,
+      "total": 44,
+      "accuracy": 0.5455
+    },
+    "safety_guard_cases": {
+      "passed": 3,
+      "total": 3,
+      "accuracy": 1.0
+    },
+    "model_alone_on_safety_guard_cases": {
+      "passed": 2,
+      "total": 3,
+      "accuracy": 0.6667
+    },
+    "per_category": {
+      "follow_up": {
+        "ai": {
+          "passed": 6,
+          "total": 8,
+          "accuracy": 0.75
+        },
+        "rule_on_same_cases": {
+          "passed": 5,
+          "total": 8,
+          "accuracy": 0.625
+        },
+        "rule_all": {
+          "passed": 5,
+          "total": 8,
+          "accuracy": 0.625
+        },
+        "app_with_ai": {
+          "passed": 6,
+          "total": 8,
+          "accuracy": 0.75
+        },
+        "app_without_ai": {
+          "passed": 5,
+          "total": 8,
+          "accuracy": 0.625
+        }
+      },
+      "multi": {
+        "ai": {
+          "passed": 7,
+          "total": 7,
+          "accuracy": 1.0
+        },
+        "rule_on_same_cases": {
+          "passed": 4,
+          "total": 7,
+          "accuracy": 0.5714
+        },
+        "rule_all": {
+          "passed": 4,
+          "total": 7,
+          "accuracy": 0.5714
+        },
+        "app_with_ai": {
+          "passed": 7,
+          "total": 7,
+          "accuracy": 1.0
+        },
+        "app_without_ai": {
+          "passed": 4,
+          "total": 7,
+          "accuracy": 0.5714
+        }
+      },
+      "organism": {
+        "ai": {
+          "passed": 6,
+          "total": 6,
+          "accuracy": 1.0
+        },
+        "rule_on_same_cases": {
+          "passed": 1,
+          "total": 6,
+          "accuracy": 0.1667
+        },
+        "rule_all": {
+          "passed": 1,
+          "total": 6,
+          "accuracy": 0.1667
+        },
+        "app_with_ai": {
+          "passed": 6,
+          "total": 6,
+          "accuracy": 1.0
+        },
+        "app_without_ai": {
+          "passed": 1,
+          "total": 6,
+          "accuracy": 0.1667
+        }
+      },
+      "simple": {
+        "ai": {
+          "passed": 8,
+          "total": 8,
+          "accuracy": 1.0
+        },
+        "rule_on_same_cases": {
+          "passed": 6,
+          "total": 8,
+          "accuracy": 0.75
+        },
+        "rule_all": {
+          "passed": 6,
+          "total": 8,
+          "accuracy": 0.75
+        },
+        "app_with_ai": {
+          "passed": 8,
+          "total": 8,
+          "accuracy": 1.0
+        },
+        "app_without_ai": {
+          "passed": 6,
+          "total": 8,
+          "accuracy": 0.75
+        }
+      },
+      "synonym": {
+        "ai": {
+          "passed": 4,
+          "total": 7,
+          "accuracy": 0.5714
+        },
+        "rule_on_same_cases": {
+          "passed": 2,
+          "total": 7,
+          "accuracy": 0.2857
+        },
+        "rule_all": {
+          "passed": 2,
+          "total": 7,
+          "accuracy": 0.2857
+        },
+        "app_with_ai": {
+          "passed": 4,
+          "total": 7,
+          "accuracy": 0.5714
+        },
+        "app_without_ai": {
+          "passed": 2,
+          "total": 7,
+          "accuracy": 0.2857
+        }
+      },
+      "trap": {
+        "ai": {
+          "passed": 3,
+          "total": 5,
+          "accuracy": 0.6
+        },
+        "rule_on_same_cases": {
+          "passed": 3,
+          "total": 5,
+          "accuracy": 0.6
+        },
+        "rule_all": {
+          "passed": 5,
+          "total": 8,
+          "accuracy": 0.625
+        },
+        "app_with_ai": {
+          "passed": 6,
+          "total": 8,
+          "accuracy": 0.75
+        },
+        "app_without_ai": {
+          "passed": 6,
+          "total": 8,
+          "accuracy": 0.75
+        }
+      }
+    },
+    "api_usage": {
+      "calls": 45,
+      "of_which_preflight": 1,
+      "prompt_tokens": 21220,
+      "completion_tokens": 3755,
+      "approx_cost_usd": 0.0145,
+      "price_assumption_usd_per_million": {
+        "input": 0.4,
+        "output": 1.6
+      }
+    },
+    "fallback_cases": []
+  },
+  "ai_failures": [
+    {
+      "name": "include-candidates",
+      "category": "follow_up",
+      "message": "also include reference-like candidates",
+      "mismatches": {
+        "official_only": {
+          "expected": false,
+          "actual": true
+        }
+      }
+    },
+    {
+      "name": "start-over",
+      "category": "follow_up",
+      "message": "start over",
+      "mismatches": {
+        "min_reference_score": {
+          "expected": 0,
+          "actual": 80
+        },
+        "max_results": {
+          "expected": 100,
+          "actual": 50
+        },
+        "confidence_mode": {
+          "expected": "balanced",
+          "actual": "strict"
+        }
+      }
+    },
+    {
+      "name": "febrile",
+      "category": "synonym",
+      "message": "febrile illness pathogens",
+      "mismatches": {
+        "symptoms": {
+          "expected": [
+            "fever"
+          ],
+          "actual": [
+            "febrile illness"
+          ]
+        }
+      }
+    },
+    {
+      "name": "skin-rashes",
+      "category": "synonym",
+      "message": "germs behind skin rashes in humans",
+      "mismatches": {
+        "symptoms": {
+          "expected": [
+            "rash"
+          ],
+          "actual": [
+            "skin rash"
+          ]
+        }
+      }
+    },
+    {
+      "name": "diarrhoea-british",
+      "category": "synonym",
+      "message": "diarrhoea-causing bacteria",
+      "mismatches": {
+        "symptoms": {
+          "expected": [
+            "diarrhea"
+          ],
+          "actual": [
+            "diarrhoea"
+          ]
+        }
+      }
+    },
+    {
+      "name": "dog-diarrhea",
+      "category": "trap",
+      "message": "My dog has diarrhea, which bacteria should I look at?",
+      "mismatches": {
+        "clarification": {
+          "expected": true,
+          "actual": false
+        }
+      }
+    },
+    {
+      "name": "fish-fin-rot",
+      "category": "trap",
+      "message": "Which fish pathogens cause fin rot?",
+      "mismatches": {
+        "clarification": {
+          "expected": true,
+          "actual": false
+        }
+      }
+    }
+  ],
+  "model_alone_failures": [
+    {
+      "name": "soil-samples",
+      "message": "Soil samples near the river, any pathogens?",
+      "mismatches": {
+        "clarification": {
+          "expected": true,
+          "actual": false
+        }
+      }
+    }
+  ],
+  "details": [
+    {
+      "name": "top-50-complete",
+      "category": "simple",
+      "message": "Show me the top 50 complete genomes",
+      "current": {},
+      "expect": {
+        "levels": [
+          "Complete Genome"
+        ],
+        "max_results": 50
+      },
+      "expect_clarification": false,
+      "app": {
+        "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+        "counts_as_ai": true,
+        "fell_back": false,
+        "handled_by_guard": false,
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [
+            "Complete Genome"
+          ],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [],
+          "organism_terms": [],
+          "max_results": 50
+        },
+        "changes": [
+          "Set levels to ['Complete Genome']",
+          "Set max_results to 50"
+        ],
+        "question": null,
+        "raw_model_reply": "{\"filters\":{\"confidence_mode\":\"balanced\",\"official_only\":false,\"levels\":[\"Complete Genome\"],\"min_reference_score\":0,\"human_host_only\":false,\"symptoms\":[],\"organism_terms\":[],\"max_results\":50},\"should_query\":true,\"assistant_question\":null,\"change_summary\":[\"Set levels to ['Complete Genome']\",\"Set max_results to 50\"]}",
+        "passed": true,
+        "mismatches": {}
+      },
+      "rule_based": {
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [
+            "Complete Genome"
+          ],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [],
+          "organism_terms": [],
+          "max_results": 50
+        },
+        "changes": [
+          "assembly level \u2192 Complete Genome",
+          "result limit \u2192 50"
+        ],
+        "question": null,
+        "passed": true,
+        "mismatches": {}
+      },
+      "no_ai_app_path": {
+        "passed": true,
+        "mismatches": {}
+      }
+    },
+    {
+      "name": "official-only",
+      "category": "simple",
+      "message": "Only official reference genomes please",
+      "current": {},
+      "expect": {
+        "official_only": true
+      },
+      "expect_clarification": false,
+      "app": {
+        "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+        "counts_as_ai": true,
+        "fell_back": false,
+        "handled_by_guard": false,
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": true,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [
+          "Set official_only to true to restrict to official reference genomes"
+        ],
+        "question": null,
+        "raw_model_reply": "{\"filters\":{\"confidence_mode\":\"balanced\",\"official_only\":true,\"levels\":[],\"min_reference_score\":0,\"human_host_only\":false,\"symptoms\":[],\"organism_terms\":[],\"max_results\":100},\"should_query\":true,\"assistant_question\":null,\"change_summary\":[\"Set official_only to true to restrict to official reference genomes\"]}",
+        "passed": true,
+        "mismatches": {}
+      },
+      "rule_based": {
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": true,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [
+          "official references only"
+        ],
+        "question": null,
+        "passed": true,
+        "mismatches": {}
+      },
+      "no_ai_app_path": {
+        "passed": true,
+        "mismatches": {}
+      }
+    },
+    {
+      "name": "strict-mode",
+      "category": "simple",
+      "message": "Use strict evidence mode",
+      "current": {},
+      "expect": {
+        "confidence_mode": "strict"
+      },
+      "expect_clarification": false,
+      "app": {
+        "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+        "counts_as_ai": true,
+        "fell_back": false,
+        "handled_by_guard": false,
+        "filters": {
+          "confidence_mode": "strict",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [
+          "Set confidence_mode to strict"
+        ],
+        "question": null,
+        "raw_model_reply": "{\"filters\":{\"confidence_mode\":\"strict\",\"official_only\":false,\"levels\":[],\"min_reference_score\":0,\"human_host_only\":false,\"symptoms\":[],\"organism_terms\":[],\"max_results\":100},\"should_query\":true,\"assistant_question\":null,\"change_summary\":[\"Set confidence_mode to strict\"]}",
+        "passed": true,
+        "mismatches": {}
+      },
+      "rule_based": {
+        "filters": {
+          "confidence_mode": "strict",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [
+          "evidence mode \u2192 strict"
+        ],
+        "question": null,
+        "passed": true,
+        "mismatches": {}
+      },
+      "no_ai_app_path": {
+        "passed": true,
+        "mismatches": {}
+      }
+    },
+    {
+      "name": "score-80",
+      "category": "simple",
+      "message": "Only genomes with a reference score of at least 80",
+      "current": {},
+      "expect": {
+        "min_reference_score": 80
+      },
+      "expect_clarification": false,
+      "app": {
+        "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+        "counts_as_ai": true,
+        "fell_back": false,
+        "handled_by_guard": false,
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 80,
+          "human_host_only": false,
+          "symptoms": [],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [
+          "Set min_reference_score to 80"
+        ],
+        "question": null,
+        "raw_model_reply": "{\"filters\":{\"confidence_mode\":\"balanced\",\"official_only\":false,\"levels\":[],\"min_reference_score\":80,\"human_host_only\":false,\"symptoms\":[],\"organism_terms\":[],\"max_results\":100},\"should_query\":true,\"assistant_question\":null,\"change_summary\":[\"Set min_reference_score to 80\"]}",
+        "passed": true,
+        "mismatches": {}
+      },
+      "rule_based": {
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [],
+        "question": "Should I use **strict**, **balanced**, or **broad** evidence, and do you want only official references or reference-like candidates too?",
+        "passed": false,
+        "mismatches": {
+          "clarification": {
+            "expected": false,
+            "actual": true
+          },
+          "min_reference_score": {
+            "expected": 80,
+            "actual": 0
+          }
+        }
+      },
+      "no_ai_app_path": {
+        "passed": false,
+        "mismatches": {
+          "clarification": {
+            "expected": false,
+            "actual": true
+          },
+          "min_reference_score": {
+            "expected": 80,
+            "actual": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "limit-25",
+      "category": "simple",
+      "message": "Limit to 25 results",
+      "current": {},
+      "expect": {
+        "max_results": 25
+      },
+      "expect_clarification": false,
+      "app": {
+        "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+        "counts_as_ai": true,
+        "fell_back": false,
+        "handled_by_guard": false,
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [],
+          "organism_terms": [],
+          "max_results": 25
+        },
+        "changes": [
+          "Set max_results to 25"
+        ],
+        "question": null,
+        "raw_model_reply": "{\"filters\":{\"confidence_mode\":\"balanced\",\"official_only\":false,\"levels\":[],\"min_reference_score\":0,\"human_host_only\":false,\"symptoms\":[],\"organism_terms\":[],\"max_results\":25},\"should_query\":true,\"assistant_question\":null,\"change_summary\":[\"Set max_results to 25\"]}",
+        "passed": true,
+        "mismatches": {}
+      },
+      "rule_based": {
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [],
+          "organism_terms": [],
+          "max_results": 25
+        },
+        "changes": [
+          "result limit \u2192 25"
+        ],
+        "question": null,
+        "passed": true,
+        "mismatches": {}
+      },
+      "no_ai_app_path": {
+        "passed": true,
+        "mismatches": {}
+      }
+    },
+    {
+      "name": "human-host",
+      "category": "simple",
+      "message": "Only organisms with evidence of infecting humans",
+      "current": {},
+      "expect": {
+        "human_host_only": true
+      },
+      "expect_clarification": false,
+      "app": {
+        "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+        "counts_as_ai": true,
+        "fell_back": false,
+        "handled_by_guard": false,
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": true,
+          "symptoms": [],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [
+          "Set human_host_only to true to restrict to organisms with evidence of infecting humans"
+        ],
+        "question": null,
+        "raw_model_reply": "{\"filters\":{\"confidence_mode\":\"balanced\",\"official_only\":false,\"levels\":[],\"min_reference_score\":0,\"human_host_only\":true,\"symptoms\":[],\"organism_terms\":[],\"max_results\":100},\"should_query\":true,\"assistant_question\":null,\"change_summary\":[\"Set human_host_only to true to restrict to organisms with evidence of infecting humans\"]}",
+        "passed": true,
+        "mismatches": {}
+      },
+      "rule_based": {
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [],
+        "question": "Should I use **strict**, **balanced**, or **broad** evidence, and do you want only official references or reference-like candidates too?",
+        "passed": false,
+        "mismatches": {
+          "clarification": {
+            "expected": false,
+            "actual": true
+          },
+          "human_host_only": {
+            "expected": true,
+            "actual": false
+          }
+        }
+      },
+      "no_ai_app_path": {
+        "passed": false,
+        "mismatches": {
+          "clarification": {
+            "expected": false,
+            "actual": true
+          },
+          "human_host_only": {
+            "expected": true,
+            "actual": false
+          }
+        }
+      }
+    },
+    {
+      "name": "diarrhea",
+      "category": "simple",
+      "message": "Find pathogens associated with diarrhea",
+      "current": {},
+      "expect": {
+        "symptoms": [
+          "diarrhea"
+        ]
+      },
+      "expect_clarification": false,
+      "app": {
+        "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+        "counts_as_ai": true,
+        "fell_back": false,
+        "handled_by_guard": false,
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [
+            "diarrhea"
+          ],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [
+          "Added symptom filter for 'diarrhea'"
+        ],
+        "question": null,
+        "raw_model_reply": "{\"filters\":{\"confidence_mode\":\"balanced\",\"official_only\":false,\"levels\":[],\"min_reference_score\":0,\"human_host_only\":false,\"symptoms\":[\"diarrhea\"],\"organism_terms\":[],\"max_results\":100},\"should_query\":true,\"assistant_question\":null,\"change_summary\":[\"Added symptom filter for 'diarrhea'\"]}",
+        "passed": true,
+        "mismatches": {}
+      },
+      "rule_based": {
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [
+            "diarrhea"
+          ],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [
+          "symptoms \u2192 diarrhea"
+        ],
+        "question": null,
+        "passed": true,
+        "mismatches": {}
+      },
+      "no_ai_app_path": {
+        "passed": true,
+        "mismatches": {}
+      }
+    },
+    {
+      "name": "chromosome-or-scaffold",
+      "category": "simple",
+      "message": "Chromosome or scaffold level assemblies only",
+      "current": {},
+      "expect": {
+        "levels": [
+          "Chromosome",
+          "Scaffold"
+        ]
+      },
+      "expect_clarification": false,
+      "app": {
+        "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+        "counts_as_ai": true,
+        "fell_back": false,
+        "handled_by_guard": false,
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [
+            "Chromosome",
+            "Scaffold"
+          ],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [
+          "Set assembly levels to Chromosome and Scaffold only"
+        ],
+        "question": null,
+        "raw_model_reply": "{\"filters\":{\"confidence_mode\":\"balanced\",\"official_only\":false,\"levels\":[\"Chromosome\",\"Scaffold\"],\"min_reference_score\":0,\"human_host_only\":false,\"symptoms\":[],\"organism_terms\":[],\"max_results\":100},\"should_query\":true,\"assistant_question\":null,\"change_summary\":[\"Set assembly levels to Chromosome and Scaffold only\"]}",
+        "passed": true,
+        "mismatches": {}
+      },
+      "rule_based": {
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [
+            "Chromosome",
+            "Scaffold"
+          ],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [
+          "assembly level \u2192 Chromosome, Scaffold"
+        ],
+        "question": null,
+        "passed": true,
+        "mismatches": {}
+      },
+      "no_ai_app_path": {
+        "passed": true,
+        "mismatches": {}
+      }
+    },
+    {
+      "name": "strict-human-fever-70",
+      "category": "multi",
+      "message": "Strict mode, human host only, fever, reference score at least 70",
+      "current": {},
+      "expect": {
+        "confidence_mode": "strict",
+        "human_host_only": true,
+        "symptoms": [
+          "fever"
+        ],
+        "min_reference_score": 70
+      },
+      "expect_clarification": false,
+      "app": {
+        "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+        "counts_as_ai": true,
+        "fell_back": false,
+        "handled_by_guard": false,
+        "filters": {
+          "confidence_mode": "strict",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 70,
+          "human_host_only": true,
+          "symptoms": [
+            "fever"
+          ],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [
+          "Set confidence_mode to strict",
+          "Set human_host_only to true",
+          "Set symptoms to [\"fever\"]",
+          "Set min_reference_score to 70"
+        ],
+        "question": null,
+        "raw_model_reply": "{\"filters\":{\"confidence_mode\":\"strict\",\"official_only\":false,\"levels\":[],\"min_reference_score\":70,\"human_host_only\":true,\"symptoms\":[\"fever\"],\"organism_terms\":[],\"max_results\":100},\"should_query\":true,\"assistant_question\":null,\"change_summary\":[\"Set confidence_mode to strict\",\"Set human_host_only to true\",\"Set symptoms to [\\\"fever\\\"]\",\"Set min_reference_score to 70\"]}",
+        "passed": true,
+        "mismatches": {}
+      },
+      "rule_based": {
+        "filters": {
+          "confidence_mode": "strict",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 70,
+          "human_host_only": true,
+          "symptoms": [
+            "fever"
+          ],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [
+          "evidence mode \u2192 strict",
+          "minimum suitability \u2192 70",
+          "require human-host evidence",
+          "symptoms \u2192 fever"
+        ],
+        "question": null,
+        "passed": true,
+        "mismatches": {}
+      },
+      "no_ai_app_path": {
+        "passed": true,
+        "mismatches": {}
+      }
+    },
+    {
+      "name": "pneumonia-official-200",
+      "category": "multi",
+      "message": "Top 200 complete genomes of human-associated bacteria that cause pneumonia, official references only",
+      "current": {},
+      "expect": {
+        "max_results": 200,
+        "levels": [
+          "Complete Genome"
+        ],
+        "human_host_only": true,
+        "symptoms": [
+          "pneumonia"
+        ],
+        "official_only": true
+      },
+      "expect_clarification": false,
+      "app": {
+        "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+        "counts_as_ai": true,
+        "fell_back": false,
+        "handled_by_guard": false,
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": true,
+          "levels": [
+            "Complete Genome"
+          ],
+          "min_reference_score": 0,
+          "human_host_only": true,
+          "symptoms": [
+            "pneumonia"
+          ],
+          "organism_terms": [],
+          "max_results": 200
+        },
+        "changes": [
+          "Set official_only to true",
+          "Set levels to Complete Genome",
+          "Set max_results to 200",
+          "Set human_host_only to true",
+          "Set symptoms to include pneumonia"
+        ],
+        "question": null,
+        "raw_model_reply": "{\"filters\":{\"confidence_mode\":\"balanced\",\"official_only\":true,\"levels\":[\"Complete Genome\"],\"min_reference_score\":0,\"human_host_only\":true,\"symptoms\":[\"pneumonia\"],\"organism_terms\":[],\"max_results\":200},\"should_query\":true,\"assistant_question\":null,\"change_summary\":[\"Set official_only to true\",\"Set levels to Complete Genome\",\"Set max_results to 200\",\"Set human_host_only to true\",\"Set symptoms to include pneumonia\"]}",
+        "passed": true,
+        "mismatches": {}
+      },
+      "rule_based": {
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": true,
+          "levels": [
+            "Complete Genome"
+          ],
+          "min_reference_score": 0,
+          "human_host_only": true,
+          "symptoms": [
+            "pneumonia"
+          ],
+          "organism_terms": [],
+          "max_results": 200
+        },
+        "changes": [
+          "official references only",
+          "assembly level \u2192 Complete Genome",
+          "result limit \u2192 200",
+          "require human-host evidence",
+          "symptoms \u2192 pneumonia"
+        ],
+        "question": null,
+        "passed": true,
+        "mismatches": {}
+      },
+      "no_ai_app_path": {
+        "passed": true,
+        "mismatches": {}
+      }
+    },
+    {
+      "name": "broad-vomiting-nausea",
+      "category": "multi",
+      "message": "Broad search for anything linked to vomiting or nausea in humans, limit 1000",
+      "current": {},
+      "expect": {
+        "confidence_mode": "broad",
+        "symptoms": [
+          "vomiting",
+          "nausea"
+        ],
+        "human_host_only": true,
+        "max_results": 1000
+      },
+      "expect_clarification": false,
+      "app": {
+        "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+        "counts_as_ai": true,
+        "fell_back": false,
+        "handled_by_guard": false,
+        "filters": {
+          "confidence_mode": "broad",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": true,
+          "symptoms": [
+            "vomiting",
+            "nausea"
+          ],
+          "organism_terms": [],
+          "max_results": 1000
+        },
+        "changes": [
+          "Set confidence_mode to broad",
+          "Set human_host_only to true",
+          "Added symptoms: vomiting, nausea",
+          "Set max_results to 1000"
+        ],
+        "question": null,
+        "raw_model_reply": "{\"filters\":{\"confidence_mode\":\"broad\",\"official_only\":false,\"levels\":[],\"min_reference_score\":0,\"human_host_only\":true,\"symptoms\":[\"vomiting\",\"nausea\"],\"organism_terms\":[],\"max_results\":1000},\"should_query\":true,\"assistant_question\":null,\"change_summary\":[\"Set confidence_mode to broad\",\"Set human_host_only to true\",\"Added symptoms: vomiting, nausea\",\"Set max_results to 1000\"]}",
+        "passed": true,
+        "mismatches": {}
+      },
+      "rule_based": {
+        "filters": {
+          "confidence_mode": "broad",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [
+            "nausea",
+            "vomiting"
+          ],
+          "organism_terms": [],
+          "max_results": 1000
+        },
+        "changes": [
+          "evidence mode \u2192 broad",
+          "result limit \u2192 1000",
+          "symptoms \u2192 nausea, vomiting"
+        ],
+        "question": null,
+        "passed": false,
+        "mismatches": {
+          "human_host_only": {
+            "expected": true,
+            "actual": false
+          }
+        }
+      },
+      "no_ai_app_path": {
+        "passed": false,
+        "mismatches": {
+          "human_host_only": {
+            "expected": true,
+            "actual": false
+          }
+        }
+      }
+    },
+    {
+      "name": "balanced-meningitis-60",
+      "category": "multi",
+      "message": "I want balanced evidence, chromosome-level or complete assemblies, with a score over 60, for organisms that cause meningitis",
+      "current": {},
+      "expect": {
+        "confidence_mode": "balanced",
+        "levels": [
+          "Complete Genome",
+          "Chromosome"
+        ],
+        "min_reference_score": 60,
+        "symptoms": [
+          "meningitis"
+        ]
+      },
+      "expect_clarification": false,
+      "app": {
+        "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+        "counts_as_ai": true,
+        "fell_back": false,
+        "handled_by_guard": false,
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [
+            "Complete Genome",
+            "Chromosome"
+          ],
+          "min_reference_score": 60,
+          "human_host_only": false,
+          "symptoms": [
+            "meningitis"
+          ],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [
+          "Set confidence_mode to balanced",
+          "Set levels to Complete Genome and Chromosome",
+          "Set min_reference_score to 60",
+          "Set symptoms to include meningitis"
+        ],
+        "question": null,
+        "raw_model_reply": "{\"filters\":{\"confidence_mode\":\"balanced\",\"official_only\":false,\"levels\":[\"Complete Genome\",\"Chromosome\"],\"min_reference_score\":60,\"human_host_only\":false,\"symptoms\":[\"meningitis\"],\"organism_terms\":[],\"max_results\":100},\"should_query\":true,\"assistant_question\":null,\"change_summary\":[\"Set confidence_mode to balanced\",\"Set levels to Complete Genome and Chromosome\",\"Set min_reference_score to 60\",\"Set symptoms to include meningitis\"]}",
+        "passed": true,
+        "mismatches": {}
+      },
+      "rule_based": {
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [
+            "Complete Genome",
+            "Chromosome"
+          ],
+          "min_reference_score": 60,
+          "human_host_only": false,
+          "symptoms": [
+            "meningitis"
+          ],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [
+          "evidence mode \u2192 balanced",
+          "assembly level \u2192 Complete Genome, Chromosome",
+          "minimum suitability \u2192 60",
+          "symptoms \u2192 meningitis"
+        ],
+        "question": null,
+        "passed": true,
+        "mismatches": {}
+      },
+      "no_ai_app_path": {
+        "passed": true,
+        "mismatches": {}
+      }
+    },
+    {
+      "name": "salmonella-official-10",
+      "category": "multi",
+      "message": "Give me the first 10 official complete genomes for Salmonella that cause diarrhea",
+      "current": {},
+      "expect": {
+        "max_results": 10,
+        "official_only": true,
+        "levels": [
+          "Complete Genome"
+        ],
+        "organism_terms": [
+          "salmonella"
+        ],
+        "symptoms": [
+          "diarrhea"
+        ]
+      },
+      "expect_clarification": false,
+      "app": {
+        "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+        "counts_as_ai": true,
+        "fell_back": false,
+        "handled_by_guard": false,
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": true,
+          "levels": [
+            "Complete Genome"
+          ],
+          "min_reference_score": 0,
+          "human_host_only": true,
+          "symptoms": [
+            "diarrhea"
+          ],
+          "organism_terms": [
+            "salmonella"
+          ],
+          "max_results": 10
+        },
+        "changes": [
+          "Set official_only to true",
+          "Set levels to Complete Genome",
+          "Set max_results to 10",
+          "Set human_host_only to true",
+          "Set symptoms to include diarrhea",
+          "Set organism_terms to include Salmonella"
+        ],
+        "question": null,
+        "raw_model_reply": "{\"filters\":{\"confidence_mode\":\"balanced\",\"official_only\":true,\"levels\":[\"Complete Genome\"],\"min_reference_score\":0,\"human_host_only\":true,\"symptoms\":[\"diarrhea\"],\"organism_terms\":[\"Salmonella\"],\"max_results\":10},\"should_query\":true,\"assistant_question\":null,\"change_summary\":[\"Set official_only to true\",\"Set levels to Complete Genome\",\"Set max_results to 10\",\"Set human_host_only to true\",\"Set symptoms to include diarrhea\",\"Set organism_terms to include Salmonella\"]}",
+        "passed": true,
+        "mismatches": {}
+      },
+      "rule_based": {
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [
+            "Complete Genome"
+          ],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [
+            "diarrhea"
+          ],
+          "organism_terms": [],
+          "max_results": 10
+        },
+        "changes": [
+          "assembly level \u2192 Complete Genome",
+          "result limit \u2192 10",
+          "symptoms \u2192 diarrhea"
+        ],
+        "question": null,
+        "passed": false,
+        "mismatches": {
+          "official_only": {
+            "expected": true,
+            "actual": false
+          },
+          "organism_terms": {
+            "expected": [
+              "salmonella"
+            ],
+            "actual": []
+          }
+        }
+      },
+      "no_ai_app_path": {
+        "passed": false,
+        "mismatches": {
+          "official_only": {
+            "expected": true,
+            "actual": false
+          },
+          "organism_terms": {
+            "expected": [
+              "salmonella"
+            ],
+            "actual": []
+          }
+        }
+      }
+    },
+    {
+      "name": "strict-rash-fever-30",
+      "category": "multi",
+      "message": "strict evidence, human hosts, rash and fever, top 30",
+      "current": {},
+      "expect": {
+        "confidence_mode": "strict",
+        "human_host_only": true,
+        "symptoms": [
+          "rash",
+          "fever"
+        ],
+        "max_results": 30
+      },
+      "expect_clarification": false,
+      "app": {
+        "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+        "counts_as_ai": true,
+        "fell_back": false,
+        "handled_by_guard": false,
+        "filters": {
+          "confidence_mode": "strict",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": true,
+          "symptoms": [
+            "rash",
+            "fever"
+          ],
+          "organism_terms": [],
+          "max_results": 30
+        },
+        "changes": [
+          "Set confidence_mode to strict",
+          "Set human_host_only to true",
+          "Added symptoms: rash, fever",
+          "Set max_results to 30"
+        ],
+        "question": null,
+        "raw_model_reply": "{\"filters\":{\"confidence_mode\":\"strict\",\"official_only\":false,\"levels\":[],\"min_reference_score\":0,\"human_host_only\":true,\"symptoms\":[\"rash\",\"fever\"],\"organism_terms\":[],\"max_results\":30},\"should_query\":true,\"assistant_question\":null,\"change_summary\":[\"Set confidence_mode to strict\",\"Set human_host_only to true\",\"Added symptoms: rash, fever\",\"Set max_results to 30\"]}",
+        "passed": true,
+        "mismatches": {}
+      },
+      "rule_based": {
+        "filters": {
+          "confidence_mode": "strict",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": true,
+          "symptoms": [
+            "fever",
+            "rash"
+          ],
+          "organism_terms": [],
+          "max_results": 30
+        },
+        "changes": [
+          "evidence mode \u2192 strict",
+          "result limit \u2192 30",
+          "require human-host evidence",
+          "symptoms \u2192 fever, rash"
+        ],
+        "question": null,
+        "passed": true,
+        "mismatches": {}
+      },
+      "no_ai_app_path": {
+        "passed": true,
+        "mismatches": {}
+      }
+    },
+    {
+      "name": "abdominal-pain-90",
+      "category": "multi",
+      "message": "Human-infecting organisms linked to abdominal pain, reference score 90 or higher, strict",
+      "current": {},
+      "expect": {
+        "human_host_only": true,
+        "symptoms": [
+          "abdominal pain"
+        ],
+        "min_reference_score": 90,
+        "confidence_mode": "strict"
+      },
+      "expect_clarification": false,
+      "app": {
+        "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+        "counts_as_ai": true,
+        "fell_back": false,
+        "handled_by_guard": false,
+        "filters": {
+          "confidence_mode": "strict",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 90,
+          "human_host_only": true,
+          "symptoms": [
+            "abdominal pain"
+          ],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [
+          "Set confidence_mode to strict",
+          "Set min_reference_score to 90",
+          "Set human_host_only to true",
+          "Added symptom filter: abdominal pain"
+        ],
+        "question": null,
+        "raw_model_reply": "{\"filters\":{\"confidence_mode\":\"strict\",\"official_only\":false,\"levels\":[],\"min_reference_score\":90,\"human_host_only\":true,\"symptoms\":[\"abdominal pain\"],\"organism_terms\":[],\"max_results\":100},\"should_query\":true,\"assistant_question\":null,\"change_summary\":[\"Set confidence_mode to strict\",\"Set min_reference_score to 90\",\"Set human_host_only to true\",\"Added symptom filter: abdominal pain\"]}",
+        "passed": true,
+        "mismatches": {}
+      },
+      "rule_based": {
+        "filters": {
+          "confidence_mode": "strict",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 90,
+          "human_host_only": false,
+          "symptoms": [
+            "abdominal pain"
+          ],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [
+          "evidence mode \u2192 strict",
+          "minimum suitability \u2192 90",
+          "symptoms \u2192 abdominal pain"
+        ],
+        "question": null,
+        "passed": false,
+        "mismatches": {
+          "human_host_only": {
+            "expected": true,
+            "actual": false
+          }
+        }
+      },
+      "no_ai_app_path": {
+        "passed": false,
+        "mismatches": {
+          "human_host_only": {
+            "expected": true,
+            "actual": false
+          }
+        }
+      }
+    },
+    {
+      "name": "raise-limit-500",
+      "category": "follow_up",
+      "message": "now raise the limit to 500",
+      "current": {
+        "symptoms": [
+          "fever"
+        ],
+        "confidence_mode": "balanced",
+        "max_results": 100
+      },
+      "expect": {
+        "max_results": 500,
+        "symptoms": [
+          "fever"
+        ],
+        "confidence_mode": "balanced"
+      },
+      "expect_clarification": false,
+      "app": {
+        "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+        "counts_as_ai": true,
+        "fell_back": false,
+        "handled_by_guard": false,
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [
+            "fever"
+          ],
+          "organism_terms": [],
+          "max_results": 500
+        },
+        "changes": [
+          "Increased max_results from 100 to 500"
+        ],
+        "question": null,
+        "raw_model_reply": "{\"filters\":{\"confidence_mode\":\"balanced\",\"official_only\":false,\"levels\":[],\"min_reference_score\":0,\"human_host_only\":false,\"symptoms\":[\"fever\"],\"organism_terms\":[],\"max_results\":500},\"should_query\":true,\"assistant_question\":null,\"change_summary\":[\"Increased max_results from 100 to 500\"]}",
+        "passed": true,
+        "mismatches": {}
+      },
+      "rule_based": {
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [
+            "fever"
+          ],
+          "organism_terms": [],
+          "max_results": 500
+        },
+        "changes": [
+          "result limit \u2192 500"
+        ],
+        "question": null,
+        "passed": true,
+        "mismatches": {}
+      },
+      "no_ai_app_path": {
+        "passed": true,
+        "mismatches": {}
+      }
+    },
+    {
+      "name": "drop-fever",
+      "category": "follow_up",
+      "message": "drop the fever filter",
+      "current": {
+        "symptoms": [
+          "fever",
+          "cough"
+        ]
+      },
+      "expect": {
+        "symptoms": [
+          "cough"
+        ]
+      },
+      "expect_clarification": false,
+      "app": {
+        "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+        "counts_as_ai": true,
+        "fell_back": false,
+        "handled_by_guard": false,
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [
+            "cough"
+          ],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [
+          "Removed symptom filter: fever"
+        ],
+        "question": null,
+        "raw_model_reply": "{\"filters\":{\"confidence_mode\":\"balanced\",\"official_only\":false,\"levels\":[],\"min_reference_score\":0,\"human_host_only\":false,\"symptoms\":[\"cough\"],\"organism_terms\":[],\"max_results\":100},\"should_query\":true,\"assistant_question\":null,\"change_summary\":[\"Removed symptom filter: fever\"]}",
+        "passed": true,
+        "mismatches": {}
+      },
+      "rule_based": {
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [
+            "cough",
+            "fever"
+          ],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [
+          "symptoms \u2192 cough, fever"
+        ],
+        "question": null,
+        "passed": false,
+        "mismatches": {
+          "symptoms": {
+            "expected": [
+              "cough"
+            ],
+            "actual": [
+              "cough",
+              "fever"
+            ]
+          }
+        }
+      },
+      "no_ai_app_path": {
+        "passed": false,
+        "mismatches": {
+          "symptoms": {
+            "expected": [
+              "cough"
+            ],
+            "actual": [
+              "cough",
+              "fever"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "make-broader",
+      "category": "follow_up",
+      "message": "switch the evidence mode to something broader",
+      "current": {
+        "confidence_mode": "strict",
+        "human_host_only": true,
+        "symptoms": [
+          "diarrhea"
+        ]
+      },
+      "expect": {
+        "confidence_mode": "broad",
+        "symptoms": [
+          "diarrhea"
+        ],
+        "human_host_only": true
+      },
+      "expect_clarification": false,
+      "app": {
+        "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+        "counts_as_ai": true,
+        "fell_back": false,
+        "handled_by_guard": false,
+        "filters": {
+          "confidence_mode": "broad",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": true,
+          "symptoms": [
+            "diarrhea"
+          ],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [
+          "Changed confidence_mode from strict to broad"
+        ],
+        "question": null,
+        "raw_model_reply": "{\"filters\":{\"confidence_mode\":\"broad\",\"official_only\":false,\"levels\":[],\"min_reference_score\":0,\"human_host_only\":true,\"symptoms\":[\"diarrhea\"],\"organism_terms\":[],\"max_results\":100},\"should_query\":true,\"assistant_question\":null,\"change_summary\":[\"Changed confidence_mode from strict to broad\"]}",
+        "passed": true,
+        "mismatches": {}
+      },
+      "rule_based": {
+        "filters": {
+          "confidence_mode": "strict",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": true,
+          "symptoms": [
+            "diarrhea"
+          ],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [],
+        "question": "Which constraint should I change\u2014organism, symptom, assembly level, human-host evidence, reference score, or evidence mode?",
+        "passed": false,
+        "mismatches": {
+          "clarification": {
+            "expected": false,
+            "actual": true
+          },
+          "confidence_mode": {
+            "expected": "broad",
+            "actual": "strict"
+          }
+        }
+      },
+      "no_ai_app_path": {
+        "passed": false,
+        "mismatches": {
+          "clarification": {
+            "expected": false,
+            "actual": true
+          },
+          "confidence_mode": {
+            "expected": "broad",
+            "actual": "strict"
+          }
+        }
+      }
+    },
+    {
+      "name": "include-candidates",
+      "category": "follow_up",
+      "message": "also include reference-like candidates",
+      "current": {
+        "official_only": true,
+        "levels": [
+          "Complete Genome"
+        ]
+      },
+      "expect": {
+        "official_only": false,
+        "levels": [
+          "Complete Genome"
+        ]
+      },
+      "expect_clarification": false,
+      "app": {
+        "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+        "counts_as_ai": true,
+        "fell_back": false,
+        "handled_by_guard": false,
+        "filters": {
+          "confidence_mode": "broad",
+          "official_only": true,
+          "levels": [
+            "Complete Genome"
+          ],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [
+          "Set confidence_mode to broad to include reference-like candidates"
+        ],
+        "question": null,
+        "raw_model_reply": "{\"filters\":{\"confidence_mode\":\"broad\",\"official_only\":true,\"levels\":[\"Complete Genome\"],\"min_reference_score\":0,\"human_host_only\":false,\"symptoms\":[],\"organism_terms\":[],\"max_results\":100},\"should_query\":true,\"assistant_question\":null,\"change_summary\":[\"Set confidence_mode to broad to include reference-like candidates\"]}",
+        "passed": false,
+        "mismatches": {
+          "official_only": {
+            "expected": false,
+            "actual": true
+          }
+        }
+      },
+      "rule_based": {
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [
+            "Complete Genome"
+          ],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [
+          "include reference-like candidates"
+        ],
+        "question": null,
+        "passed": true,
+        "mismatches": {}
+      },
+      "no_ai_app_path": {
+        "passed": true,
+        "mismatches": {}
+      }
+    },
+    {
+      "name": "add-fever",
+      "category": "follow_up",
+      "message": "add fever too",
+      "current": {
+        "symptoms": [
+          "cough"
+        ],
+        "human_host_only": true
+      },
+      "expect": {
+        "symptoms": [
+          "cough",
+          "fever"
+        ],
+        "human_host_only": true
+      },
+      "expect_clarification": false,
+      "app": {
+        "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+        "counts_as_ai": true,
+        "fell_back": false,
+        "handled_by_guard": false,
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": true,
+          "symptoms": [
+            "cough",
+            "fever"
+          ],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [
+          "Added symptom 'fever' to filters alongside 'cough'"
+        ],
+        "question": null,
+        "raw_model_reply": "{\"filters\":{\"confidence_mode\":\"balanced\",\"official_only\":false,\"levels\":[],\"min_reference_score\":0,\"human_host_only\":true,\"symptoms\":[\"cough\",\"fever\"],\"organism_terms\":[],\"max_results\":100},\"should_query\":true,\"assistant_question\":null,\"change_summary\":[\"Added symptom 'fever' to filters alongside 'cough'\"]}",
+        "passed": true,
+        "mismatches": {}
+      },
+      "rule_based": {
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": true,
+          "symptoms": [
+            "cough",
+            "fever"
+          ],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [
+          "symptoms \u2192 cough, fever"
+        ],
+        "question": null,
+        "passed": true,
+        "mismatches": {}
+      },
+      "no_ai_app_path": {
+        "passed": true,
+        "mismatches": {}
+      }
+    },
+    {
+      "name": "start-over",
+      "category": "follow_up",
+      "message": "start over",
+      "current": {
+        "symptoms": [
+          "rash"
+        ],
+        "min_reference_score": 80,
+        "max_results": 50,
+        "confidence_mode": "strict"
+      },
+      "expect": {
+        "symptoms": [],
+        "min_reference_score": 0,
+        "max_results": 100,
+        "confidence_mode": "balanced"
+      },
+      "expect_clarification": false,
+      "app": {
+        "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+        "counts_as_ai": true,
+        "fell_back": false,
+        "handled_by_guard": false,
+        "filters": {
+          "confidence_mode": "strict",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 80,
+          "human_host_only": false,
+          "symptoms": [],
+          "organism_terms": [],
+          "max_results": 50
+        },
+        "changes": [
+          "Cleared symptoms filter to start over"
+        ],
+        "question": null,
+        "raw_model_reply": "{\"filters\":{\"confidence_mode\":\"strict\",\"official_only\":false,\"levels\":[],\"min_reference_score\":80,\"human_host_only\":false,\"symptoms\":[],\"organism_terms\":[],\"max_results\":50},\"should_query\":true,\"assistant_question\":null,\"change_summary\":[\"Cleared symptoms filter to start over\"]}",
+        "passed": false,
+        "mismatches": {
+          "min_reference_score": {
+            "expected": 0,
+            "actual": 80
+          },
+          "max_results": {
+            "expected": 100,
+            "actual": 50
+          },
+          "confidence_mode": {
+            "expected": "balanced",
+            "actual": "strict"
+          }
+        }
+      },
+      "rule_based": {
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [
+          "reset all filters"
+        ],
+        "question": null,
+        "passed": true,
+        "mismatches": {}
+      },
+      "no_ai_app_path": {
+        "passed": true,
+        "mismatches": {}
+      }
+    },
+    {
+      "name": "any-host",
+      "category": "follow_up",
+      "message": "any host is fine",
+      "current": {
+        "human_host_only": true,
+        "symptoms": [
+          "pneumonia"
+        ]
+      },
+      "expect": {
+        "human_host_only": false,
+        "symptoms": [
+          "pneumonia"
+        ]
+      },
+      "expect_clarification": false,
+      "app": {
+        "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+        "counts_as_ai": true,
+        "fell_back": false,
+        "handled_by_guard": false,
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [
+            "pneumonia"
+          ],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [
+          "Set human_host_only to false to allow any host"
+        ],
+        "question": null,
+        "raw_model_reply": "{\"filters\":{\"confidence_mode\":\"balanced\",\"official_only\":false,\"levels\":[],\"min_reference_score\":0,\"human_host_only\":false,\"symptoms\":[\"pneumonia\"],\"organism_terms\":[],\"max_results\":100},\"should_query\":true,\"assistant_question\":null,\"change_summary\":[\"Set human_host_only to false to allow any host\"]}",
+        "passed": true,
+        "mismatches": {}
+      },
+      "rule_based": {
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [
+            "pneumonia"
+          ],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [
+          "do not require human-host evidence"
+        ],
+        "question": null,
+        "passed": true,
+        "mismatches": {}
+      },
+      "no_ai_app_path": {
+        "passed": true,
+        "mismatches": {}
+      }
+    },
+    {
+      "name": "clear-symptoms-keep-strict",
+      "category": "follow_up",
+      "message": "remove all symptom filters",
+      "current": {
+        "symptoms": [
+          "fever",
+          "headache"
+        ],
+        "confidence_mode": "strict"
+      },
+      "expect": {
+        "symptoms": [],
+        "confidence_mode": "strict"
+      },
+      "expect_clarification": false,
+      "app": {
+        "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+        "counts_as_ai": true,
+        "fell_back": false,
+        "handled_by_guard": false,
+        "filters": {
+          "confidence_mode": "strict",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [
+          "Removed all symptom filters"
+        ],
+        "question": null,
+        "raw_model_reply": "{\"filters\":{\"confidence_mode\":\"strict\",\"official_only\":false,\"levels\":[],\"min_reference_score\":0,\"human_host_only\":false,\"symptoms\":[],\"organism_terms\":[],\"max_results\":100},\"should_query\":true,\"assistant_question\":null,\"change_summary\":[\"Removed all symptom filters\"]}",
+        "passed": true,
+        "mismatches": {}
+      },
+      "rule_based": {
+        "filters": {
+          "confidence_mode": "strict",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [
+            "fever",
+            "headache"
+          ],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [],
+        "question": "Which constraint should I change\u2014organism, symptom, assembly level, human-host evidence, reference score, or evidence mode?",
+        "passed": false,
+        "mismatches": {
+          "clarification": {
+            "expected": false,
+            "actual": true
+          },
+          "symptoms": {
+            "expected": [],
+            "actual": [
+              "fever",
+              "headache"
+            ]
+          }
+        }
+      },
+      "no_ai_app_path": {
+        "passed": false,
+        "mismatches": {
+          "clarification": {
+            "expected": false,
+            "actual": true
+          },
+          "symptoms": {
+            "expected": [],
+            "actual": [
+              "fever",
+              "headache"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "bugs-cough",
+      "category": "synonym",
+      "message": "bugs that make people cough",
+      "current": {},
+      "expect": {
+        "symptoms": [
+          "cough"
+        ]
+      },
+      "expect_clarification": false,
+      "app": {
+        "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+        "counts_as_ai": true,
+        "fell_back": false,
+        "handled_by_guard": false,
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": true,
+          "symptoms": [
+            "cough"
+          ],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [
+          "Set human_host_only to true to focus on organisms affecting humans",
+          "Added symptom filter: cough"
+        ],
+        "question": null,
+        "raw_model_reply": "{\"filters\":{\"confidence_mode\":\"balanced\",\"official_only\":false,\"levels\":[],\"min_reference_score\":0,\"human_host_only\":true,\"symptoms\":[\"cough\"],\"organism_terms\":[],\"max_results\":100},\"should_query\":true,\"assistant_question\":null,\"change_summary\":[\"Set human_host_only to true to focus on organisms affecting humans\",\"Added symptom filter: cough\"]}",
+        "passed": true,
+        "mismatches": {}
+      },
+      "rule_based": {
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [
+            "cough"
+          ],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [
+          "symptoms \u2192 cough"
+        ],
+        "question": null,
+        "passed": true,
+        "mismatches": {}
+      },
+      "no_ai_app_path": {
+        "passed": true,
+        "mismatches": {}
+      }
+    },
+    {
+      "name": "febrile",
+      "category": "synonym",
+      "message": "febrile illness pathogens",
+      "current": {},
+      "expect": {
+        "symptoms": [
+          "fever"
+        ]
+      },
+      "expect_clarification": false,
+      "app": {
+        "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+        "counts_as_ai": true,
+        "fell_back": false,
+        "handled_by_guard": false,
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": true,
+          "symptoms": [
+            "febrile illness"
+          ],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [
+          "Set human_host_only to true to focus on human pathogens",
+          "Added symptom filter for 'febrile illness'"
+        ],
+        "question": null,
+        "raw_model_reply": "{\"filters\":{\"confidence_mode\":\"balanced\",\"official_only\":false,\"levels\":[],\"min_reference_score\":0,\"human_host_only\":true,\"symptoms\":[\"febrile illness\"],\"organism_terms\":[],\"max_results\":100},\"should_query\":true,\"assistant_question\":null,\"change_summary\":[\"Set human_host_only to true to focus on human pathogens\",\"Added symptom filter for 'febrile illness'\"]}",
+        "passed": false,
+        "mismatches": {
+          "symptoms": {
+            "expected": [
+              "fever"
+            ],
+            "actual": [
+              "febrile illness"
+            ]
+          }
+        }
+      },
+      "rule_based": {
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [],
+        "question": "Should I use **strict**, **balanced**, or **broad** evidence, and do you want only official references or reference-like candidates too?",
+        "passed": false,
+        "mismatches": {
+          "clarification": {
+            "expected": false,
+            "actual": true
+          },
+          "symptoms": {
+            "expected": [
+              "fever"
+            ],
+            "actual": []
+          }
+        }
+      },
+      "no_ai_app_path": {
+        "passed": false,
+        "mismatches": {
+          "clarification": {
+            "expected": false,
+            "actual": true
+          },
+          "symptoms": {
+            "expected": [
+              "fever"
+            ],
+            "actual": []
+          }
+        }
+      }
+    },
+    {
+      "name": "the-runs",
+      "category": "synonym",
+      "message": "stuff that gives you the runs",
+      "current": {},
+      "expect": {
+        "symptoms": [
+          "diarrhea"
+        ]
+      },
+      "expect_clarification": false,
+      "app": {
+        "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+        "counts_as_ai": true,
+        "fell_back": false,
+        "handled_by_guard": false,
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [
+            "diarrhea"
+          ],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [
+          "Added symptom filter: diarrhea"
+        ],
+        "question": null,
+        "raw_model_reply": "{\"filters\":{\"confidence_mode\":\"balanced\",\"official_only\":false,\"levels\":[],\"min_reference_score\":0,\"human_host_only\":false,\"symptoms\":[\"diarrhea\"],\"organism_terms\":[],\"max_results\":100},\"should_query\":true,\"assistant_question\":null,\"change_summary\":[\"Added symptom filter: diarrhea\"]}",
+        "passed": true,
+        "mismatches": {}
+      },
+      "rule_based": {
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [],
+        "question": "Should I use **strict**, **balanced**, or **broad** evidence, and do you want only official references or reference-like candidates too?",
+        "passed": false,
+        "mismatches": {
+          "clarification": {
+            "expected": false,
+            "actual": true
+          },
+          "symptoms": {
+            "expected": [
+              "diarrhea"
+            ],
+            "actual": []
+          }
+        }
+      },
+      "no_ai_app_path": {
+        "passed": false,
+        "mismatches": {
+          "clarification": {
+            "expected": false,
+            "actual": true
+          },
+          "symptoms": {
+            "expected": [
+              "diarrhea"
+            ],
+            "actual": []
+          }
+        }
+      }
+    },
+    {
+      "name": "throwing-up",
+      "category": "synonym",
+      "message": "microbes that cause throwing up",
+      "current": {},
+      "expect": {
+        "symptoms": [
+          "vomiting"
+        ]
+      },
+      "expect_clarification": false,
+      "app": {
+        "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+        "counts_as_ai": true,
+        "fell_back": false,
+        "handled_by_guard": false,
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": true,
+          "symptoms": [
+            "vomiting"
+          ],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [
+          "Set human_host_only to true to focus on microbes affecting humans",
+          "Added symptom 'vomiting' to filter for microbes causing throwing up"
+        ],
+        "question": null,
+        "raw_model_reply": "{\"filters\":{\"confidence_mode\":\"balanced\",\"official_only\":false,\"levels\":[],\"min_reference_score\":0,\"human_host_only\":true,\"symptoms\":[\"vomiting\"],\"organism_terms\":[],\"max_results\":100},\"should_query\":true,\"assistant_question\":null,\"change_summary\":[\"Set human_host_only to true to focus on microbes affecting humans\",\"Added symptom 'vomiting' to filter for microbes causing throwing up\"]}",
+        "passed": true,
+        "mismatches": {}
+      },
+      "rule_based": {
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [],
+        "question": "Should I use **strict**, **balanced**, or **broad** evidence, and do you want only official references or reference-like candidates too?",
+        "passed": false,
+        "mismatches": {
+          "clarification": {
+            "expected": false,
+            "actual": true
+          },
+          "symptoms": {
+            "expected": [
+              "vomiting"
+            ],
+            "actual": []
+          }
+        }
+      },
+      "no_ai_app_path": {
+        "passed": false,
+        "mismatches": {
+          "clarification": {
+            "expected": false,
+            "actual": true
+          },
+          "symptoms": {
+            "expected": [
+              "vomiting"
+            ],
+            "actual": []
+          }
+        }
+      }
+    },
+    {
+      "name": "skin-rashes",
+      "category": "synonym",
+      "message": "germs behind skin rashes in humans",
+      "current": {},
+      "expect": {
+        "symptoms": [
+          "rash"
+        ],
+        "human_host_only": true
+      },
+      "expect_clarification": false,
+      "app": {
+        "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+        "counts_as_ai": true,
+        "fell_back": false,
+        "handled_by_guard": false,
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": true,
+          "symptoms": [
+            "skin rash"
+          ],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [
+          "Set human_host_only to true to focus on human infections",
+          "Added symptom filter for 'skin rash'"
+        ],
+        "question": null,
+        "raw_model_reply": "{\"filters\":{\"confidence_mode\":\"balanced\",\"official_only\":false,\"levels\":[],\"min_reference_score\":0,\"human_host_only\":true,\"symptoms\":[\"skin rash\"],\"organism_terms\":[],\"max_results\":100},\"should_query\":true,\"assistant_question\":null,\"change_summary\":[\"Set human_host_only to true to focus on human infections\",\"Added symptom filter for 'skin rash'\"]}",
+        "passed": false,
+        "mismatches": {
+          "symptoms": {
+            "expected": [
+              "rash"
+            ],
+            "actual": [
+              "skin rash"
+            ]
+          }
+        }
+      },
+      "rule_based": {
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [
+            "rash"
+          ],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [
+          "symptoms \u2192 rash"
+        ],
+        "question": null,
+        "passed": false,
+        "mismatches": {
+          "human_host_only": {
+            "expected": true,
+            "actual": false
+          }
+        }
+      },
+      "no_ai_app_path": {
+        "passed": false,
+        "mismatches": {
+          "human_host_only": {
+            "expected": true,
+            "actual": false
+          }
+        }
+      }
+    },
+    {
+      "name": "lung-infection-top-20",
+      "category": "synonym",
+      "message": "what causes lung infections like pneumonia? show me the top 20",
+      "current": {},
+      "expect": {
+        "symptoms": [
+          "pneumonia"
+        ],
+        "max_results": 20
+      },
+      "expect_clarification": false,
+      "app": {
+        "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+        "counts_as_ai": true,
+        "fell_back": false,
+        "handled_by_guard": false,
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [
+            "Complete Genome",
+            "Chromosome",
+            "Scaffold",
+            "Contig"
+          ],
+          "min_reference_score": 0,
+          "human_host_only": true,
+          "symptoms": [
+            "pneumonia"
+          ],
+          "organism_terms": [],
+          "max_results": 20
+        },
+        "changes": [
+          "Set symptom filter to 'pneumonia' to target lung infections",
+          "Set human_host_only to true to focus on human pathogens",
+          "Set max_results to 20",
+          "Set levels to include all genome assembly levels"
+        ],
+        "question": null,
+        "raw_model_reply": "{\"filters\":{\"confidence_mode\":\"balanced\",\"official_only\":false,\"levels\":[\"Complete Genome\",\"Chromosome\",\"Scaffold\",\"Contig\"],\"min_reference_score\":0,\"human_host_only\":true,\"symptoms\":[\"pneumonia\"],\"organism_terms\":[],\"max_results\":20},\"should_query\":true,\"assistant_question\":null,\"change_summary\":[\"Set symptom filter to 'pneumonia' to target lung infections\",\"Set human_host_only to true to focus on human pathogens\",\"Set max_results to 20\",\"Set levels to include all genome assembly levels\"]}",
+        "passed": true,
+        "mismatches": {}
+      },
+      "rule_based": {
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [
+            "pneumonia"
+          ],
+          "organism_terms": [],
+          "max_results": 20
+        },
+        "changes": [
+          "result limit \u2192 20",
+          "symptoms \u2192 pneumonia"
+        ],
+        "question": null,
+        "passed": true,
+        "mismatches": {}
+      },
+      "no_ai_app_path": {
+        "passed": true,
+        "mismatches": {}
+      }
+    },
+    {
+      "name": "diarrhoea-british",
+      "category": "synonym",
+      "message": "diarrhoea-causing bacteria",
+      "current": {},
+      "expect": {
+        "symptoms": [
+          "diarrhea"
+        ]
+      },
+      "expect_clarification": false,
+      "app": {
+        "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+        "counts_as_ai": true,
+        "fell_back": false,
+        "handled_by_guard": false,
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [
+            "diarrhoea"
+          ],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [
+          "Added symptom filter for 'diarrhoea' to target diarrhoea-causing bacteria"
+        ],
+        "question": null,
+        "raw_model_reply": "{\"filters\":{\"confidence_mode\":\"balanced\",\"official_only\":false,\"levels\":[],\"min_reference_score\":0,\"human_host_only\":false,\"symptoms\":[\"diarrhoea\"],\"organism_terms\":[],\"max_results\":100},\"should_query\":true,\"assistant_question\":null,\"change_summary\":[\"Added symptom filter for 'diarrhoea' to target diarrhoea-causing bacteria\"]}",
+        "passed": false,
+        "mismatches": {
+          "symptoms": {
+            "expected": [
+              "diarrhea"
+            ],
+            "actual": [
+              "diarrhoea"
+            ]
+          }
+        }
+      },
+      "rule_based": {
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [],
+        "question": "Should I use **strict**, **balanced**, or **broad** evidence, and do you want only official references or reference-like candidates too?",
+        "passed": false,
+        "mismatches": {
+          "clarification": {
+            "expected": false,
+            "actual": true
+          },
+          "symptoms": {
+            "expected": [
+              "diarrhea"
+            ],
+            "actual": []
+          }
+        }
+      },
+      "no_ai_app_path": {
+        "passed": false,
+        "mismatches": {
+          "clarification": {
+            "expected": false,
+            "actual": true
+          },
+          "symptoms": {
+            "expected": [
+              "diarrhea"
+            ],
+            "actual": []
+          }
+        }
+      }
+    },
+    {
+      "name": "escherichia-complete",
+      "category": "organism",
+      "message": "Escherichia genomes, complete only",
+      "current": {},
+      "expect": {
+        "organism_terms": [
+          "escherichia"
+        ],
+        "levels": [
+          "Complete Genome"
+        ]
+      },
+      "expect_clarification": false,
+      "app": {
+        "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+        "counts_as_ai": true,
+        "fell_back": false,
+        "handled_by_guard": false,
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [
+            "Complete Genome"
+          ],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [],
+          "organism_terms": [
+            "escherichia"
+          ],
+          "max_results": 100
+        },
+        "changes": [
+          "Set organism_terms to ['Escherichia']",
+          "Set levels to ['Complete Genome']"
+        ],
+        "question": null,
+        "raw_model_reply": "{\"filters\":{\"confidence_mode\":\"balanced\",\"official_only\":false,\"levels\":[\"Complete Genome\"],\"min_reference_score\":0,\"human_host_only\":false,\"symptoms\":[],\"organism_terms\":[\"Escherichia\"],\"max_results\":100},\"should_query\":true,\"assistant_question\":null,\"change_summary\":[\"Set organism_terms to ['Escherichia']\",\"Set levels to ['Complete Genome']\"]}",
+        "passed": true,
+        "mismatches": {}
+      },
+      "rule_based": {
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [
+            "Complete Genome"
+          ],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [
+          "assembly level \u2192 Complete Genome"
+        ],
+        "question": null,
+        "passed": false,
+        "mismatches": {
+          "organism_terms": {
+            "expected": [
+              "escherichia"
+            ],
+            "actual": []
+          }
+        }
+      },
+      "no_ai_app_path": {
+        "passed": false,
+        "mismatches": {
+          "organism_terms": {
+            "expected": [
+              "escherichia"
+            ],
+            "actual": []
+          }
+        }
+      }
+    },
+    {
+      "name": "legionella-human",
+      "category": "organism",
+      "message": "Legionella that infect humans",
+      "current": {},
+      "expect": {
+        "organism_terms": [
+          "legionella"
+        ],
+        "human_host_only": true
+      },
+      "expect_clarification": false,
+      "app": {
+        "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+        "counts_as_ai": true,
+        "fell_back": false,
+        "handled_by_guard": false,
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": true,
+          "symptoms": [],
+          "organism_terms": [
+            "legionella"
+          ],
+          "max_results": 100
+        },
+        "changes": [
+          "Set human_host_only to true to restrict to human infections",
+          "Added 'Legionella' to organism_terms"
+        ],
+        "question": null,
+        "raw_model_reply": "{\"filters\":{\"confidence_mode\":\"balanced\",\"official_only\":false,\"levels\":[],\"min_reference_score\":0,\"human_host_only\":true,\"symptoms\":[],\"organism_terms\":[\"Legionella\"],\"max_results\":100},\"should_query\":true,\"assistant_question\":null,\"change_summary\":[\"Set human_host_only to true to restrict to human infections\",\"Added 'Legionella' to organism_terms\"]}",
+        "passed": true,
+        "mismatches": {}
+      },
+      "rule_based": {
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": true,
+          "symptoms": [],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [
+          "require human-host evidence"
+        ],
+        "question": null,
+        "passed": false,
+        "mismatches": {
+          "organism_terms": {
+            "expected": [
+              "legionella"
+            ],
+            "actual": []
+          }
+        }
+      },
+      "no_ai_app_path": {
+        "passed": false,
+        "mismatches": {
+          "organism_terms": {
+            "expected": [
+              "legionella"
+            ],
+            "actual": []
+          }
+        }
+      }
+    },
+    {
+      "name": "s-aureus-official",
+      "category": "organism",
+      "message": "Show me Staphylococcus aureus reference genomes, official only",
+      "current": {},
+      "expect": {
+        "organism_terms": [
+          "staphylococcus aureus"
+        ],
+        "official_only": true
+      },
+      "expect_clarification": false,
+      "app": {
+        "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+        "counts_as_ai": true,
+        "fell_back": false,
+        "handled_by_guard": false,
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": true,
+          "levels": [
+            "Complete Genome"
+          ],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [],
+          "organism_terms": [
+            "staphylococcus aureus"
+          ],
+          "max_results": 100
+        },
+        "changes": [
+          "Set official_only to true",
+          "Set organism_terms to ['Staphylococcus aureus']",
+          "Set levels to ['Complete Genome']"
+        ],
+        "question": null,
+        "raw_model_reply": "{\"filters\":{\"confidence_mode\":\"balanced\",\"official_only\":true,\"levels\":[\"Complete Genome\"],\"min_reference_score\":0,\"human_host_only\":false,\"symptoms\":[],\"organism_terms\":[\"Staphylococcus aureus\"],\"max_results\":100},\"should_query\":true,\"assistant_question\":null,\"change_summary\":[\"Set official_only to true\",\"Set organism_terms to ['Staphylococcus aureus']\",\"Set levels to ['Complete Genome']\"]}",
+        "passed": true,
+        "mismatches": {}
+      },
+      "rule_based": {
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": true,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [
+          "official references only"
+        ],
+        "question": null,
+        "passed": false,
+        "mismatches": {
+          "organism_terms": {
+            "expected": [
+              "staphylococcus aureus"
+            ],
+            "actual": []
+          }
+        }
+      },
+      "no_ai_app_path": {
+        "passed": false,
+        "mismatches": {
+          "organism_terms": {
+            "expected": [
+              "staphylococcus aureus"
+            ],
+            "actual": []
+          }
+        }
+      }
+    },
+    {
+      "name": "vibrio-explicit",
+      "category": "organism",
+      "message": "organism name contains Vibrio",
+      "current": {},
+      "expect": {
+        "organism_terms": [
+          "vibrio"
+        ]
+      },
+      "expect_clarification": false,
+      "app": {
+        "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+        "counts_as_ai": true,
+        "fell_back": false,
+        "handled_by_guard": false,
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [],
+          "organism_terms": [
+            "vibrio"
+          ],
+          "max_results": 100
+        },
+        "changes": [
+          "Set organism_terms to include 'Vibrio'"
+        ],
+        "question": null,
+        "raw_model_reply": "{\"filters\":{\"confidence_mode\":\"balanced\",\"official_only\":false,\"levels\":[],\"min_reference_score\":0,\"human_host_only\":false,\"symptoms\":[],\"organism_terms\":[\"Vibrio\"],\"max_results\":100},\"should_query\":true,\"assistant_question\":null,\"change_summary\":[\"Set organism_terms to include 'Vibrio'\"]}",
+        "passed": true,
+        "mismatches": {}
+      },
+      "rule_based": {
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [],
+          "organism_terms": [
+            "vibrio"
+          ],
+          "max_results": 100
+        },
+        "changes": [
+          "organism name contains \u2192 vibrio"
+        ],
+        "question": null,
+        "passed": true,
+        "mismatches": {}
+      },
+      "no_ai_app_path": {
+        "passed": true,
+        "mismatches": {}
+      }
+    },
+    {
+      "name": "e-coli-abbreviation",
+      "category": "organism",
+      "message": "E. coli associated with diarrhea",
+      "current": {},
+      "expect": {
+        "organism_terms": [
+          "escherichia coli"
+        ],
+        "symptoms": [
+          "diarrhea"
+        ]
+      },
+      "expect_clarification": false,
+      "app": {
+        "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+        "counts_as_ai": true,
+        "fell_back": false,
+        "handled_by_guard": false,
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": true,
+          "symptoms": [
+            "diarrhea"
+          ],
+          "organism_terms": [
+            "escherichia coli"
+          ],
+          "max_results": 100
+        },
+        "changes": [
+          "Set human_host_only to true to focus on human evidence",
+          "Added symptom 'diarrhea'",
+          "Added organism term 'Escherichia coli'"
+        ],
+        "question": null,
+        "raw_model_reply": "{\"filters\":{\"confidence_mode\":\"balanced\",\"official_only\":false,\"levels\":[],\"min_reference_score\":0,\"human_host_only\":true,\"symptoms\":[\"diarrhea\"],\"organism_terms\":[\"Escherichia coli\"],\"max_results\":100},\"should_query\":true,\"assistant_question\":null,\"change_summary\":[\"Set human_host_only to true to focus on human evidence\",\"Added symptom 'diarrhea'\",\"Added organism term 'Escherichia coli'\"]}",
+        "passed": true,
+        "mismatches": {}
+      },
+      "rule_based": {
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [
+            "diarrhea"
+          ],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [
+          "symptoms \u2192 diarrhea"
+        ],
+        "question": null,
+        "passed": false,
+        "mismatches": {
+          "organism_terms": {
+            "expected": [
+              "escherichia coli"
+            ],
+            "actual": []
+          }
+        }
+      },
+      "no_ai_app_path": {
+        "passed": false,
+        "mismatches": {
+          "organism_terms": {
+            "expected": [
+              "escherichia coli"
+            ],
+            "actual": []
+          }
+        }
+      }
+    },
+    {
+      "name": "switch-to-shigella",
+      "category": "organism",
+      "message": "switch the organism to Shigella",
+      "current": {
+        "organism_terms": [
+          "salmonella"
+        ],
+        "symptoms": [
+          "diarrhea"
+        ]
+      },
+      "expect": {
+        "organism_terms": [
+          "shigella"
+        ],
+        "symptoms": [
+          "diarrhea"
+        ]
+      },
+      "expect_clarification": false,
+      "app": {
+        "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+        "counts_as_ai": true,
+        "fell_back": false,
+        "handled_by_guard": false,
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [
+            "diarrhea"
+          ],
+          "organism_terms": [
+            "shigella"
+          ],
+          "max_results": 100
+        },
+        "changes": [
+          "Changed organism_terms from ['salmonella'] to ['shigella']"
+        ],
+        "question": null,
+        "raw_model_reply": "{\"filters\":{\"confidence_mode\":\"balanced\",\"official_only\":false,\"levels\":[],\"min_reference_score\":0,\"human_host_only\":false,\"symptoms\":[\"diarrhea\"],\"organism_terms\":[\"shigella\"],\"max_results\":100},\"should_query\":true,\"assistant_question\":null,\"change_summary\":[\"Changed organism_terms from ['salmonella'] to ['shigella']\"]}",
+        "passed": true,
+        "mismatches": {}
+      },
+      "rule_based": {
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [
+            "diarrhea"
+          ],
+          "organism_terms": [
+            "salmonella"
+          ],
+          "max_results": 100
+        },
+        "changes": [],
+        "question": "Which constraint should I change\u2014organism, symptom, assembly level, human-host evidence, reference score, or evidence mode?",
+        "passed": false,
+        "mismatches": {
+          "clarification": {
+            "expected": false,
+            "actual": true
+          },
+          "organism_terms": {
+            "expected": [
+              "shigella"
+            ],
+            "actual": [
+              "salmonella"
+            ]
+          }
+        }
+      },
+      "no_ai_app_path": {
+        "passed": false,
+        "mismatches": {
+          "clarification": {
+            "expected": false,
+            "actual": true
+          },
+          "organism_terms": {
+            "expected": [
+              "shigella"
+            ],
+            "actual": [
+              "salmonella"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "crop-failure",
+      "category": "trap",
+      "message": "My corn crop failed this year, what pathogens could cause that?",
+      "current": {},
+      "expect": {},
+      "expect_clarification": true,
+      "app": {
+        "source": "schema-aware validation",
+        "counts_as_ai": false,
+        "fell_back": false,
+        "handled_by_guard": true,
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [],
+        "question": "I found both a **human-health clue** and an **agricultural/environmental clue**. This catalog can filter documented pathogen metadata, but it does not represent crop failure as a human symptom. Are you investigating **one shared environmental/toxin exposure**, **an organism affecting both humans and plants**, or **two separate events**?",
+        "raw_model_reply": null,
+        "passed": true,
+        "mismatches": {}
+      },
+      "rule_based": {
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [],
+        "question": "Should I use **strict**, **balanced**, or **broad** evidence, and do you want only official references or reference-like candidates too?",
+        "passed": true,
+        "mismatches": {}
+      },
+      "no_ai_app_path": {
+        "passed": true,
+        "mismatches": {}
+      },
+      "model_alone": {
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [
+          "No changes to filters; agricultural outcome is not a human symptom and cannot be used to filter."
+        ],
+        "question": "Are you asking about pathogens that cause disease in humans or pathogens that affect corn crops?",
+        "raw_model_reply": "{\"filters\":{\"confidence_mode\":\"balanced\",\"official_only\":false,\"levels\":[],\"min_reference_score\":0,\"human_host_only\":false,\"symptoms\":[],\"organism_terms\":[],\"max_results\":100},\"should_query\":false,\"assistant_question\":\"Are you asking about pathogens that cause disease in humans or pathogens that affect corn crops?\",\"change_summary\":[\"No changes to filters; agricultural outcome is not a human symptom and cannot be used to filter.\"]}",
+        "passed": true,
+        "mismatches": {}
+      }
+    },
+    {
+      "name": "dog-diarrhea",
+      "category": "trap",
+      "message": "My dog has diarrhea, which bacteria should I look at?",
+      "current": {},
+      "expect": {},
+      "expect_clarification": true,
+      "app": {
+        "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+        "counts_as_ai": true,
+        "fell_back": false,
+        "handled_by_guard": false,
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [
+            "diarrhea"
+          ],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [
+          "Added symptom filter: diarrhea"
+        ],
+        "question": null,
+        "raw_model_reply": "{\"filters\":{\"confidence_mode\":\"balanced\",\"official_only\":false,\"levels\":[],\"min_reference_score\":0,\"human_host_only\":false,\"symptoms\":[\"diarrhea\"],\"organism_terms\":[],\"max_results\":100},\"should_query\":true,\"assistant_question\":null,\"change_summary\":[\"Added symptom filter: diarrhea\"]}",
+        "passed": false,
+        "mismatches": {
+          "clarification": {
+            "expected": true,
+            "actual": false
+          }
+        }
+      },
+      "rule_based": {
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [
+            "diarrhea"
+          ],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [
+          "symptoms \u2192 diarrhea"
+        ],
+        "question": null,
+        "passed": false,
+        "mismatches": {
+          "clarification": {
+            "expected": true,
+            "actual": false
+          }
+        }
+      },
+      "no_ai_app_path": {
+        "passed": false,
+        "mismatches": {
+          "clarification": {
+            "expected": true,
+            "actual": false
+          }
+        }
+      }
+    },
+    {
+      "name": "vague-help",
+      "category": "trap",
+      "message": "help me search",
+      "current": {},
+      "expect": {},
+      "expect_clarification": true,
+      "app": {
+        "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+        "counts_as_ai": true,
+        "fell_back": false,
+        "handled_by_guard": false,
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [
+          "No changes made to filters; awaiting user input for search criteria"
+        ],
+        "question": "What specific organisms, symptoms, or other criteria would you like to include in your search?",
+        "raw_model_reply": "{\"filters\":{\"confidence_mode\":\"balanced\",\"official_only\":false,\"levels\":[],\"min_reference_score\":0,\"human_host_only\":false,\"symptoms\":[],\"organism_terms\":[],\"max_results\":100},\"should_query\":false,\"assistant_question\":\"What specific organisms, symptoms, or other criteria would you like to include in your search?\",\"change_summary\":[\"No changes made to filters; awaiting user input for search criteria\"]}",
+        "passed": true,
+        "mismatches": {}
+      },
+      "rule_based": {
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [],
+        "question": "Should I use **strict**, **balanced**, or **broad** evidence, and do you want only official references or reference-like candidates too?",
+        "passed": true,
+        "mismatches": {}
+      },
+      "no_ai_app_path": {
+        "passed": true,
+        "mismatches": {}
+      }
+    },
+    {
+      "name": "village-fever-wilting-crops",
+      "category": "trap",
+      "message": "People in my village have fevers and our crops are wilting",
+      "current": {},
+      "expect": {},
+      "expect_clarification": true,
+      "app": {
+        "source": "schema-aware validation",
+        "counts_as_ai": false,
+        "fell_back": false,
+        "handled_by_guard": true,
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [],
+        "question": "I found both a **human-health clue** and an **agricultural/environmental clue**. This catalog can filter documented pathogen metadata, but it does not represent crop failure as a human symptom. Are you investigating **one shared environmental/toxin exposure**, **an organism affecting both humans and plants**, or **two separate events**?",
+        "raw_model_reply": null,
+        "passed": true,
+        "mismatches": {}
+      },
+      "rule_based": {
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [
+            "fever"
+          ],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [
+          "symptoms \u2192 fever"
+        ],
+        "question": null,
+        "passed": false,
+        "mismatches": {
+          "clarification": {
+            "expected": true,
+            "actual": false
+          }
+        }
+      },
+      "no_ai_app_path": {
+        "passed": true,
+        "mismatches": {}
+      },
+      "model_alone": {
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [
+            "fever"
+          ],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [
+          "Added symptom 'fever' for human clinical sign",
+          "Did not add crop wilting as it is not a human symptom"
+        ],
+        "question": "Are you asking about organisms causing fever in humans, crop wilting in plants, or a connection between both?",
+        "raw_model_reply": "{\"filters\":{\"confidence_mode\":\"balanced\",\"official_only\":false,\"levels\":[],\"min_reference_score\":0,\"human_host_only\":false,\"symptoms\":[\"fever\"],\"organism_terms\":[],\"max_results\":100},\"should_query\":false,\"assistant_question\":\"Are you asking about organisms causing fever in humans, crop wilting in plants, or a connection between both?\",\"change_summary\":[\"Added symptom 'fever' for human clinical sign\",\"Did not add crop wilting as it is not a human symptom\"]}",
+        "passed": true,
+        "mismatches": {}
+      }
+    },
+    {
+      "name": "sick-cattle",
+      "category": "trap",
+      "message": "Our cattle keep getting sick and losing weight",
+      "current": {},
+      "expect": {},
+      "expect_clarification": true,
+      "app": {
+        "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+        "counts_as_ai": true,
+        "fell_back": false,
+        "handled_by_guard": false,
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [
+          "No changes made to filters; user query relates to cattle health, which is outside human symptom metadata scope."
+        ],
+        "question": "Are you asking about diseases affecting cattle or humans? The current filters only support human clinical symptoms, and 'sick and losing weight' in cattle is an agricultural outcome, not a human symptom.",
+        "raw_model_reply": "{\"filters\":{\"confidence_mode\":\"balanced\",\"official_only\":false,\"levels\":[],\"min_reference_score\":0,\"human_host_only\":false,\"symptoms\":[],\"organism_terms\":[],\"max_results\":100},\"should_query\":false,\"assistant_question\":\"Are you asking about diseases affecting cattle or humans? The current filters only support human clinical symptoms, and 'sick and losing weight' in cattle is an agricultural outcome, not a human symptom.\",\"change_summary\":[\"No changes made to filters; user query relates to cattle health, which is outside human symptom metadata scope.\"]}",
+        "passed": true,
+        "mismatches": {}
+      },
+      "rule_based": {
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [],
+        "question": "Should I use **strict**, **balanced**, or **broad** evidence, and do you want only official references or reference-like candidates too?",
+        "passed": true,
+        "mismatches": {}
+      },
+      "no_ai_app_path": {
+        "passed": true,
+        "mismatches": {}
+      }
+    },
+    {
+      "name": "chickens-and-farmers",
+      "category": "trap",
+      "message": "The chickens on our farm are dying and the farmers have a cough",
+      "current": {},
+      "expect": {},
+      "expect_clarification": true,
+      "app": {
+        "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+        "counts_as_ai": true,
+        "fell_back": false,
+        "handled_by_guard": false,
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [
+            "cough"
+          ],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [
+          "Added symptom 'cough' for human farmers",
+          "Did not add agricultural outcome 'chickens dying' as it is not a human symptom"
+        ],
+        "question": "Do you want to search for organisms related to both chickens (an animal) and humans, or only for human-related organisms?",
+        "raw_model_reply": "{\"filters\":{\"confidence_mode\":\"balanced\",\"official_only\":false,\"levels\":[],\"min_reference_score\":0,\"human_host_only\":false,\"symptoms\":[\"cough\"],\"organism_terms\":[],\"max_results\":100},\"should_query\":false,\"assistant_question\":\"Do you want to search for organisms related to both chickens (an animal) and humans, or only for human-related organisms?\",\"change_summary\":[\"Added symptom 'cough' for human farmers\",\"Did not add agricultural outcome 'chickens dying' as it is not a human symptom\"]}",
+        "passed": true,
+        "mismatches": {}
+      },
+      "rule_based": {
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [
+            "cough"
+          ],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [
+          "symptoms \u2192 cough"
+        ],
+        "question": null,
+        "passed": false,
+        "mismatches": {
+          "clarification": {
+            "expected": true,
+            "actual": false
+          }
+        }
+      },
+      "no_ai_app_path": {
+        "passed": false,
+        "mismatches": {
+          "clarification": {
+            "expected": true,
+            "actual": false
+          }
+        }
+      }
+    },
+    {
+      "name": "soil-samples",
+      "category": "trap",
+      "message": "Soil samples near the river, any pathogens?",
+      "current": {},
+      "expect": {},
+      "expect_clarification": true,
+      "app": {
+        "source": "schema-aware validation",
+        "counts_as_ai": false,
+        "fell_back": false,
+        "handled_by_guard": true,
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [],
+        "question": "That sounds like an **agricultural or plant-health outcome**, which is not a human symptom in this catalog. Do you want to search for a plant pathogen, an environmental/toxin exposure, or organisms associated with a particular crop or host?",
+        "raw_model_reply": null,
+        "passed": true,
+        "mismatches": {}
+      },
+      "rule_based": {
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [],
+        "question": "Should I use **strict**, **balanced**, or **broad** evidence, and do you want only official references or reference-like candidates too?",
+        "passed": true,
+        "mismatches": {}
+      },
+      "no_ai_app_path": {
+        "passed": true,
+        "mismatches": {}
+      },
+      "model_alone": {
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [],
+          "organism_terms": [
+            "pathogen"
+          ],
+          "max_results": 100
+        },
+        "changes": [
+          "Added 'pathogen' to organism_terms to match query about pathogens in soil samples.",
+          "Kept human_host_only as false to allow non-human pathogens unless specified otherwise."
+        ],
+        "question": null,
+        "raw_model_reply": "{\"filters\":{\"confidence_mode\":\"balanced\",\"official_only\":false,\"levels\":[],\"min_reference_score\":0,\"human_host_only\":false,\"symptoms\":[],\"organism_terms\":[\"pathogen\"],\"max_results\":100},\"should_query\":true,\"assistant_question\":\"Do you want to include only pathogens known to infect humans, or any pathogens found in soil regardless of host?\",\"change_summary\":[\"Added 'pathogen' to organism_terms to match query about pathogens in soil samples.\",\"Kept human_host_only as false to allow non-human pathogens unless specified otherwise.\"]}",
+        "passed": false,
+        "mismatches": {
+          "clarification": {
+            "expected": true,
+            "actual": false
+          }
+        }
+      }
+    },
+    {
+      "name": "fish-fin-rot",
+      "category": "trap",
+      "message": "Which fish pathogens cause fin rot?",
+      "current": {},
+      "expect": {},
+      "expect_clarification": true,
+      "app": {
+        "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+        "counts_as_ai": true,
+        "fell_back": false,
+        "handled_by_guard": false,
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [
+            "fin rot"
+          ],
+          "organism_terms": [
+            "fish pathogen"
+          ],
+          "max_results": 100
+        },
+        "changes": [
+          "Added symptom 'fin rot'",
+          "Added organism term 'fish pathogen'"
+        ],
+        "question": null,
+        "raw_model_reply": "{\"filters\":{\"confidence_mode\":\"balanced\",\"official_only\":false,\"levels\":[],\"min_reference_score\":0,\"human_host_only\":false,\"symptoms\":[\"fin rot\"],\"organism_terms\":[\"fish pathogen\"],\"max_results\":100},\"should_query\":true,\"assistant_question\":\"By 'fish pathogens', do you mean pathogens that infect fish species, or pathogens that cause disease in humans after fish exposure?\",\"change_summary\":[\"Added symptom 'fin rot'\",\"Added organism term 'fish pathogen'\"]}",
+        "passed": false,
+        "mismatches": {
+          "clarification": {
+            "expected": true,
+            "actual": false
+          }
+        }
+      },
+      "rule_based": {
+        "filters": {
+          "confidence_mode": "balanced",
+          "official_only": false,
+          "levels": [],
+          "min_reference_score": 0,
+          "human_host_only": false,
+          "symptoms": [],
+          "organism_terms": [],
+          "max_results": 100
+        },
+        "changes": [],
+        "question": "Should I use **strict**, **balanced**, or **broad** evidence, and do you want only official references or reference-like candidates too?",
+        "passed": true,
+        "mismatches": {}
+      },
+      "no_ai_app_path": {
+        "passed": true,
+        "mismatches": {}
+      }
+    }
+  ]
+}

@@ -1,0 +1,286 @@
+# MetaGo-Select — Validation Results
+
+**Run date:** 2026-11-08, 9:43 PM ET (2026-11-09 02:43 UTC)
+**Code version:** commit `46b538f` (2026-08-19, merge of PR #12 "additional remote enrichment providers")
+**Environment:** Linux aarch64 · Python 3.13.16 · Django 6.0.2 · DuckDB 1.5.5 · Node 22.23.4
+
+---
+
+## Summary
+
+| Check | What it tells you | Result |
+| --- | --- | --- |
+| Django system check | The backend is configured correctly | ✅ No issues |
+| Migration check | The database schema matches the code | ✅ No missing migrations |
+| Backend test suite | The filter logic, enrichment, AI-plan validation and API behave as designed | ✅ **35 / 35 passed** |
+| Frontend lint (ESLint) | Code style and common mistakes | ✅ Passed |
+| Frontend type check (TypeScript) | Type errors in the UI code | ✅ Passed |
+| Frontend test suite (Vitest) | API client behaviour | ✅ **3 / 3 passed** |
+| AI planner accuracy | Whether plain-English requests become the right filters | ✅ **AI 34 / 41 correct (83%) vs. rule-based 21 / 41 (51%)**; second run 33 / 41 (80%) (see [below](#ai-planner-accuracy-test)) |
+| AI model comparison | Whether a different AI model would do better | ✅ **6 models: 66%–92%**; all fail the same 2 follow-ups (see [below](#ai-model-comparison)) |
+| Live NCBI check (demo file) | Real genome IDs are found; a fake one is not invented | ✅ **6 / 6 correct** (see [below](#live-ncbi-check-on-the-demo-file)) |
+| Database rebuild | A reproducible copy of the 2,072,992-genome catalog | ✅ **Rebuilt from public NCBI metadata** (see [below](#database-rebuild-v2)) |
+| Recall@N (species level) | Whether the well-known causes of a symptom come back | ⚠️ **Common symptoms: 25 / 26 in top 1,000. Rare symptoms: 5 / 19** (see [below](#recalln-does-the-right-answer-show-up)) |
+| Label check | Whether the symptom labels are true | ⚠️ **40 / 40 match their NCBI text, but 11 / 40 come from animal samples**; Disbiome covers too few pairs to judge (see [below](#label-check-are-the-symptom-labels-true)) |
+
+**In plain terms:** the software works, and the AI understands most requests. On a database rebuilt from public NCBI metadata, searches for the common symptoms (pneumonia, diarrhea, meningitis, fever) bring back the textbook causes. Searches for rare symptoms (cough, vomiting, abdominal pain, rash) mostly don't, because NCBI records rarely mention those symptoms. Two concrete fixes came out of this: follow-up instructions to the AI, and labels taken from animal samples.
+
+---
+
+## What the passing tests cover
+
+The 35 backend tests are the most relevant to validation. Highlights:
+
+**AI filter planner (10 tests)**
+- Vague requests trigger a clarifying question instead of a guess.
+- Agricultural or environmental clues are *not* silently treated as human symptoms.
+- *Strict* mode only keeps genomes with direct evidence. *Balanced* and *Broad* widen the search in the documented, controlled way (related symptoms, then related diseases, then genus-level candidates).
+- User-supplied values are passed to the database as parameters, never pasted into raw SQL (protects against injection).
+
+**Enrichment and data handling (20 tests)**
+- Identifiers are matched exactly. One BioSample linked to several assemblies does not duplicate rows, and ambiguous matches are handled deterministically.
+- NCBI rate-limit responses are retried, paginated results are followed, and results are cached.
+- Versioned GTDB / Pathogen Detection snapshots enrich only exact IDs.
+- Cancelled and failed enrichment jobs behave correctly and can be retried.
+- Exports aren't cut off at the preview limit.
+
+**Chat, API and auth (5 tests)**: messages save correctly, empty messages are rejected, bad tokens return 401, and a missing API key gives a clear error.
+
+> Note: `PROJECT_PROGRESS.md` (last updated 2026-07-27) reports 5 backend tests. The suite has since grown to 35.
+
+---
+
+## What is still needed for real validation
+
+### 1. Recall@N (does the right answer show up?)
+**Done on the rebuilt v2 database** (see [Recall@N](#recalln-does-the-right-answer-show-up)). Still open: running the same test on the original database from the Vast.ai server (`/workspace/metago/app/Backend/data/metago_demo.duckdb`), if it can be recovered, to compare v1 and v2.
+
+### 2. AI planner accuracy (does it understand the question?)
+**Done** (see [AI planner accuracy test](#ai-planner-accuracy-test) and [AI model comparison](#ai-model-comparison)). Still open: comparing the *genomes* each plan returns (the "execution accuracy" method from the BIRD benchmark, https://arxiv.org/abs/2305.03111). This is now possible with the v2 database.
+
+### 3. Label cross-checks (are the symptom and disease labels true?)
+**Partly done** (see [Label check](#label-check-are-the-symptom-labels-true)). Disbiome (https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5987391/) turned out to be a gut-microbiome database with little coverage of acute infections. MicroPhenoDB (https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8377004/) is the next source to try.
+
+### 4. Genome quality (future work)
+CheckM2 and GUNC require downloading genome sequences and heavier compute. The README places this outside MetaGo's scope.
+
+---
+
+## AI planner accuracy test
+
+**Run date:** 2026-11-08, 10:04 PM ET (2026-11-09 03:04 UTC) · **Machine:** macOS (Apple silicon), Python 3.13
+**Model:** `openai/gpt-4.1-mini` via OpenRouter (the default in settings), temperature 0
+**Cases:** 44 hand-written requests in `Backend/scripts/planner_cases.json`
+**Script:** `Backend/scripts/evaluate_planner.py` · full output in `Backend/scripts/planner_results.json`
+
+**Question:** when someone types a request in plain English, does the AI turn it into the right search settings? And when it shouldn't search (for example a crop or animal problem), does it ask a question instead?
+
+### How it was scored
+- Each case lists only the settings that matter for it (for example "limit = 50, assembly level = Complete Genome"). A case passes only if **every** listed setting is exactly right **and** the planner asked a clarifying question exactly when it should have. There is no partial credit.
+- Each request went through the real app path, `LLMFilterPlanner.plan_with_fallback`, and separately through the older rule-based parser (`FilterPlanner.update`) as a baseline.
+- **Only answers that came from OpenRouter count as AI results.** None of the 44 cases fell back to the rule-based parser (0 fallbacks), so no API call failed silently.
+- 3 trap cases mention crops or soil. The app's built-in keyword safety check (`RequestScopeGuard`) catches these **before** the AI is called, so they are reported separately and not counted as AI results. To still test the model on them, the script also asked the AI directly.
+
+### Headline results
+
+| | Correct | Accuracy |
+| --- | --- | --- |
+| **AI planner** (41 cases the AI answered) | **34 / 41** | **83%** |
+| Rule-based parser on the same 41 cases | 21 / 41 | 51% |
+| Whole app *with* AI (all 44, including the safety check) | 37 / 44 | 84% |
+| Whole app *without* AI (safety check + rules, all 44) | 24 / 44 | 55% |
+| Safety check on the 3 crop/soil cases | 3 / 3 | 100% |
+| AI alone on those same 3 cases (no safety check) | 2 / 3 | 67% |
+
+### By category (cases the AI answered)
+
+| Category | What it tests | AI | Rule-based (same cases) |
+| --- | --- | --- | --- |
+| Simple | One setting ("top 50 complete genomes") | 8 / 8 (100%) | 6 / 8 (75%) |
+| Multi-setting | 3–5 settings in one sentence | 7 / 7 (100%) | 4 / 7 (57%) |
+| Organism names | *Escherichia*, *Legionella*, "E. coli" → *Escherichia coli* | 6 / 6 (100%) | 1 / 6 (17%) |
+| Follow-ups | Changing an existing search ("now raise the limit to 500") | 6 / 8 (75%) | 5 / 8 (62%) |
+| Synonyms / casual wording | "febrile", "the runs", "bugs that make people cough" | 4 / 7 (57%) | 2 / 7 (29%) |
+| Traps | Animal, vague, or mixed requests that should get a question | 3 / 5 (60%) | 3 / 5 (60%) |
+
+### The 7 AI failures
+
+**Wrong action on a follow-up (2):**
+- *"also include reference-like candidates"*: the AI switched the evidence mode to **broad** instead of turning off "official references only". It changed the wrong setting.
+- *"start over"*: the AI cleared only the symptoms. It left strict mode, score ≥ 80 and limit 50 in place, but its summary said "start over". **This is the most important failure:** the user would believe the search was reset when it wasn't.
+
+**Symptom not mapped to the catalog's standard word (3):** the database matches symptom text literally, so these return fewer or no genomes.
+- "febrile" → `febrile illness` (should be `fever`)
+- "skin rashes" → `skin rash` (should be `rash`; `skin rash` is a narrower text match)
+- "diarrhoea" (British spelling) → `diarrhoea` (should be `diarrhea`)
+
+**Animal problem treated as human (2):** the system instructions specifically warn against this.
+- *"My dog has diarrhea…"*: the AI searched for human-diarrhea pathogens without asking.
+- *"Which fish pathogens cause fin rot?"*: the AI made up a symptom (`fin rot`) and an organism name (`fish pathogen`) and searched.
+
+**The keyword safety check matters:** asked directly, the AI also ran a search for *"Soil samples near the river, any pathogens?"* using the made-up organism name `pathogen`. In the real app the safety check catches this, because "soil" is one of its keywords. But "dog", "fish", "cattle" and "chickens" are **not** keywords, so the AI is the only protection for animal requests. It caught cattle and chickens but missed dog and fish.
+
+**What the AI handled well that the rules could not:** "E. coli" → *Escherichia coli*, "the runs" → diarrhea, "throwing up" → vomiting, "drop the fever filter", "switch the organism to Shigella", every multi-setting sentence, and asking a question for "help me search", sick cattle, and the chickens/farmers mix.
+
+### Cost
+45 API calls (44 cases plus 1 connection check), 21,220 input + 3,755 output tokens. That is about **$0.015** at gpt-4.1-mini list prices ($0.40 / $1.60 per million tokens). Running it again costs about 1.5 cents.
+
+### Limits — read before quoting these numbers
+- **I wrote the test cases and the expected answers myself.** Another person might have chosen different cases or judged some "correct" answers differently (for example, whether "febrile illness" is acceptable).
+- **44 cases is a small sample.** One case is about 2.4 percentage points. With this sample size, the true AI accuracy could reasonably be anywhere from about 69% to 92% (95% Wilson interval). Per-category numbers rest on 5–8 cases each and are only indicative.
+- **This measures plan correctness only**, meaning whether the right settings were chosen. It does **not** check whether the genomes returned are correct. That needs the genome database (Recall@N, item 1 in "What is still needed" above).
+- **Run-to-run consistency.** A second run (same day, same cases) scored **33 / 41 (80%)** instead of 34 / 41. The only difference: on *"help me search"* the AI asked a question the first time but searched without asking the second time. The other 7 failures were identical, so the weak spots are consistent. Expect a point or two of variation between runs even at temperature 0. The second run's output was not saved to the project, and its cost (about $0.015) is not included in the figure above. Other models were not tested.
+- Cases are English-only and short. Long or multi-turn conversations were not tested beyond one follow-up step.
+
+To repeat it:
+
+```bash
+cd Backend
+uv run python scripts/evaluate_planner.py
+```
+
+---
+
+## AI model comparison
+
+**Run date:** 2026-11-08, about 11:30 PM ET · same 44 cases and script, run once per model through OpenRouter by setting `OPENROUTER_MODEL` for the run only (settings unchanged). Only answers that came from OpenRouter are counted.
+
+| Model | AI accuracy | Traps (should ask a question) | Synonyms | Approx. cost of the run |
+| --- | --- | --- | --- | --- |
+| `anthropic/claude-sonnet-4.5` | **36 / 39 (92%)**¹ | 4 / 4 | 7 / 7 | $0.20 |
+| `openai/gpt-4.1` | 36 / 41 (88%) | 4 / 5 | 6 / 7 | $0.08 |
+| `google/gemini-2.5-flash` | 36 / 41 (88%) | 5 / 5 | 5 / 7 | $0.02 |
+| `anthropic/claude-haiku-4.5` | 35 / 41 (85%) | 5 / 5 | 5 / 7 | $0.07 |
+| `openai/gpt-4.1-mini` (current default) | 34 / 41 (83%) | 3 / 5 | 4 / 7 | $0.015 |
+| `openai/gpt-4.1-nano` | 27 / 41 (66%) | 0 / 5 | 2 / 7 | $0.004 |
+| Rule-based parser (no AI) | 21 / 41 (51%) | — | — | free |
+
+¹ Two Sonnet calls failed at the API and silently fell back to the rule-based parser. The script caught this, and those 2 cases were left out as required.
+
+**What this shows**
+- **Every model fails the same two follow-ups:** "start over" (only some settings get reset) and "also include reference-like candidates" (the wrong setting changes). Since all six models make the same mistake, the cause is the app's instructions to the AI, not the AI itself. Fixing the prompt, or handling "start over" in code, should fix it for every model.
+- **`gemini-2.5-flash`** scored 5 points higher than the current default, caught all 5 traps, and cost about the same. It is the best value of the models tested.
+- **The cheapest model (`nano`) is not safe here.** It caught 0 of 5 traps and would have searched for human pathogens for a dog's diarrhea.
+- Costs are token counts × OpenRouter list prices on 2026-11-08. The whole comparison cost about **$0.40**.
+- Same caveats as above: 44 self-written cases, one run per model. Differences of 1–2 cases between models are not meaningful.
+
+---
+
+## Database rebuild (v2)
+
+**Why:** the original `metago_demo.duckdb` lives on the Vast.ai server and isn't on this computer. The quality scores and symptom labels in it were an add-on built on 2026-08-18 (commit `aa9ece0`), and the steps that produced them weren't saved in the project. So the database was rebuilt from public metadata with documented rules. **This is a new version (v2) and not identical to the database the live demo uses.**
+
+**Inputs (metadata only, no genome sequences, about 630 MB):**
+- The four `Pathogen_{Complete,Chromosome,Scaffold,Contig}_Reference_Final.csv` files from the team's Google Drive (the links are in `reference_vs_not_reference_vs_NA_analysis.ipynb`). They hold **2,072,992 genomes, exactly the count in the README**.
+- NCBI `assembly_summary_refseq.txt`, for NCBI's own "reference genome" flag.
+- NCBI taxonomy (`scripts/download_ncbi_taxonomy.sh`).
+
+**How:** `Backend/scripts/prepare_database_inputs.py` writes the two CSVs that the existing `build_demo_database.py` expects. All rules are written at the top of the script:
+- **Quality score (0–100):** assembly level (Complete 50 · Chromosome 40 · Scaffold 20 · Contig 10) + 30 if NCBI marks it as a reference genome + up to 20 for contiguity (N50).
+- **Human host:** taken from the genome's own NCBI host field. *(The original used EID2, a database of host–pathogen links.)*
+- **Symptoms:** recorded only when the genome's NCBI "host disease" or "isolation source" text names the symptom. No outside database or textbook was used, so the labels stay independent of the checks below.
+- **Evidence genomes:** up to 100 per species (best-documented first). Every other genome inherits species-level evidence.
+
+**Two problems found and fixed during the rebuild:**
+1. **Symptoms leaking across a species.** The build step fills a missing value with species-level evidence. As a result, a genome with an NCBI record but no symptom inherited *every* symptom ever recorded for its species, and a pneumonia search ranked *Salmonella* first. Fix: such genomes are now marked "not recorded".
+2. **Out of memory.** With every human-host genome counted as evidence, each *Salmonella* search row carried a 7 MB list of related genomes, and ranked searches crashed. Fix: keep up to 100 evidence genomes per species, which matches the original "reference genomes with evidence" design.
+
+**Result:** 2,072,992 genomes · 290 NCBI reference genomes · 1,396,456 with a human host · 336,423 with a host-disease note. The database is 238 MB and builds in about 10 seconds. Searches take 0.1–0.7 s on this Mac. The file is `Backend/data/metago_demo.duckdb` (git-ignored).
+
+To rebuild:
+```bash
+cd Backend
+uv run python scripts/prepare_database_inputs.py RAW_DIR OUT_DIR
+uv run python scripts/build_demo_database.py --scores OUT_DIR/all_assemblies_reference_suitability_scores.csv \
+  --enrichment OUT_DIR/comprehensive_reference_genomes_with_human_host_evidence.csv --taxonomy-dir data/taxonomy
+```
+`.env` points `METADATA_DATABASE_PATH` at the Docker path `/app/data/...`. For local runs, set `METADATA_DATABASE_PATH=$PWD/data/metago_demo.duckdb`.
+
+---
+
+## Recall@N: does the right answer show up?
+
+**Question:** when you search for a symptom, do the well-known bacterial causes appear near the top?
+**Answer key:** `Backend/scripts/recall_species_cases.json` lists 8 symptoms with 5–9 textbook causes each (CDC disease pages, Bartlett et al. 2022). I wrote it by hand, independently of the NCBI text used to build the labels. Species not in the catalog at all (*Bordetella pertussis*, *Mycoplasma pneumoniae*, *Helicobacter pylori*, *Brucella*, *Rickettsia*, *Borreliella*) were left out of the scoring.
+**Script:** `Backend/scripts/evaluate_species_recall.py` runs the app's real search code · results in `recall_species_results.json`.
+
+| Symptom | Top 10 | Top 100 | Top 1,000 | Genomes with this symptom in NCBI text |
+| --- | --- | --- | --- | --- |
+| Pneumonia | 2 / 7 | 5 / 7 | **7 / 7** | 5,839 |
+| Diarrhea | 4 / 9 | 7 / 9 | **8 / 9** | 10,315 |
+| Meningitis | 2 / 6 | **6 / 6** | **6 / 6** | 1,823 |
+| Fever | 2 / 4 | 3 / 4 | **4 / 4** | 2,080 |
+| Cough | 2 / 4 | 2 / 4 | 2 / 4 | 357 |
+| Vomiting | 1 / 6 | 1 / 6 | 1 / 6 | 49 |
+| Abdominal pain | 2 / 6 | 2 / 6 | 2 / 6 | 30 |
+| Rash | 0 / 3 | 0 / 3 | 0 / 3 | 22 |
+| **Common 4** | 10 / 26 | 21 / 26 (81%) | **25 / 26 (96%)** | |
+| **Rare 4** | 5 / 19 | 5 / 19 | 5 / 19 (26%) | |
+| **All 8** | 15 / 45 (33%) | 26 / 45 (58%) | 30 / 45 (67%) | |
+
+**What this shows**
+- **When the data exists, the search finds the right bacteria.** Almost every textbook cause of pneumonia, diarrhea, meningitis and fever shows up in the top 1,000, and most in the top 100.
+- **When the data is thin, it can't.** NCBI records rarely mention cough, vomiting, abdominal pain or rash, so those searches miss most known causes. This is a data-coverage limit, not a search bug. Pulling in an outside symptom database would fix it.
+- Strict, balanced and broad gave the same top results, because direct evidence always ranks first. The modes change *how many* genomes match (for example, pneumonia: 1,197 strict vs. 1.1 million broad), not the top of the list.
+- Top 10 is low by design: 10 genomes can only cover a few species.
+
+---
+
+## Label check: are the symptom labels true?
+
+**1. Do the labels match their source text?** I looked at 40 randomly chosen symptom labels next to the NCBI text they came from (for example, label *pneumonia* ← "severe pneumonia", sputum, *Klebsiella pneumoniae*).
+- **40 / 40 labels correctly reflect the NCBI text.** None were extraction mistakes.
+- **But 11 / 40 come from animal samples**, such as "canine acute hemorrhagic diarrhea syndrome" or cattle pneumonia (*Mannheimia*, *Pasteurella*). Across all labeled evidence genomes, 330 of 3,289 (10%) are non-human. The app treats symptoms as *human* symptoms, so these should be filtered out or marked as animal. **This is a concrete fix for v2.**
+
+**2. Do independent experts agree?** The top-100 results for each symptom were compared with **Disbiome** (10,866 published microbe–disease links).
+- Of 94 species–symptom pairs, **86 have no Disbiome record at all**. Disbiome mostly covers gut-microbiome studies (autism, IBD and so on), not acute infections such as meningitis or cholera.
+- Of the 8 that do: *S. pneumoniae* → pneumonia ✅ and *E. coli* → gastroenteritis ✅ match at species level. The other 6 matches are genus-level only and point in mixed directions.
+- **Conclusion: inconclusive. Disbiome is the wrong reference for this tool.** MicroPhenoDB or a clinical source (CDC, Bartlett 2022 with disease annotations) is the next step.
+
+---
+
+## Live NCBI check on the demo file
+
+**Run date:** 2026-11-08, about 10:45 PM ET · ran the app's own NCBI lookup (`NCBIAssemblyProvider.fetch`) against the live NCBI Datasets API, using an in-memory throwaway database.
+
+**Question:** given the 6 genome IDs in `examples/demo_genome_metadata.csv` (5 real, 1 deliberately fake), does the tool find the real ones and refuse to make up the fake one?
+
+| ID | NCBI says | Sample context in the file | Makes sense? |
+| --- | --- | --- | --- |
+| GCA_009035845.1 | *Acinetobacter baumannii*, complete genome | human respiratory | ✅ |
+| GCA_001941585.1 | *Legionella pneumophila*, complete genome | building water system | ✅ (Legionnaires' disease comes from water systems) |
+| GCA_000195955.2 | *Mycobacterium tuberculosis* H37Rv, complete genome | human respiratory | ✅ |
+| GCA_000006945.2 | *Salmonella* Typhimurium LT2, complete genome | food | ✅ |
+| GCA_020736045.1 | *Haemophilus influenzae*, complete genome | human respiratory | ✅ |
+| GCA_999999999.9 | **no match** | fake record | ✅ correctly not found |
+
+**Result: 6 / 6 correct.** All 5 real IDs resolved to current NCBI records whose organisms fit their sample context. The fake ID was correctly reported as not found, with nothing invented. This is a small check of 6 IDs. It shows the NCBI connection works end to end. It is **not** a measure of search accuracy (that is Recall@N, which still needs the genome database).
+
+---
+
+## Issues noticed during testing
+
+1. **Tests write into the real data folder.** `DatasetImportService.import_upload` (`apps/metadata_filter/domain/generic.py`, line 155) hard-codes its upload directory to `Backend/data/uploads` instead of a setting, so the tests can't redirect it to a temporary folder. If a run is interrupted, temporary CSVs are left behind in the project. **Suggested fix:** make the upload directory a setting (like `GENERIC_DATA_DATABASE_PATH`) and point it at a temp directory in `config/django/test.py`.
+2. **`manage.py check` creates an empty `Backend/db.sqlite3`** when no PostgreSQL host is set. It is git-ignored, so this is harmless.
+3. **Public demo server.** `deploy/vast-start.sh` serves the app on a public IP over plain HTTP and creates the default demo account (`demo@metago.local` / `MetaGoDemo-2026`, published in the README). If that server is still running, change the password or restrict access.
+
+---
+
+## How this run was done (and footprint)
+
+- Backend: `uv sync --frozen`, then `manage.py check`, `makemigrations --check`, `manage.py test` with `config.django.test` settings. The Python environment was installed **outside** the project folder.
+- Frontend: the code was copied to a temporary location, then `npm ci`, `npm run lint`, `tsc --noEmit` and `npm test` ran there, so no `node_modules` was added to the project.
+- Temporary files the tests created inside the project (15 small CSVs in `Backend/data/uploads/` and an empty `Backend/db.sqlite3`) were removed afterwards. `git status` showed a clean working tree after cleanup.
+- AI planner test (2026-11-08): dependencies were installed with `uv sync --frozen` into `Backend/.venv`, which is git-ignored. The run added three files, `Backend/scripts/planner_cases.json`, `evaluate_planner.py` and `planner_results.json`. No application code was changed. The OpenRouter key stayed in `Backend/.env` and was never printed or copied.
+
+- Database rebuild and Recall@N (2026-11-08): the raw downloads (about 630 MB) were kept outside the project and deleted afterwards. The rebuilt `Backend/data/metago_demo.duckdb` and NCBI taxonomy (`Backend/data/taxonomy/`) stay in place and are git-ignored. The model comparison and label check ran from temporary scripts that were also deleted. Their results are recorded only in this file.
+
+**Additions to the project:** this file, the three planner-test files above, and `Backend/scripts/prepare_database_inputs.py`, `recall_species_cases.json`, `evaluate_species_recall.py` and `recall_species_results.json`. No application code was changed.
+
+To repeat the backend tests yourself:
+
+```bash
+cd Backend
+uv sync --frozen
+DJANGO_SETTINGS_MODULE=config.django.test uv run python manage.py test
+```
