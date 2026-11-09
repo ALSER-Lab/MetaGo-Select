@@ -140,3 +140,8 @@ class ValidationFindingFixTests(SimpleTestCase):
             {**DEFAULT_FILTERS, "confidence_mode": "balanced", "symptoms": ["vomiting"]}
         )
         self.assertIn("confidence_tiers LIKE '%curated%'", sql)
+
+    def test_generic_words_are_not_organism_filters(self):
+        from apps.metadata_filter.domain.services import clean_organism_terms
+
+        self.assertEqual(clean_organism_terms(["Bacteria", "pathogens", "Legionella", "legionella"]), ["legionella"])

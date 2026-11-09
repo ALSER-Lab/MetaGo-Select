@@ -1,0 +1,1214 @@
+{
+  "settings": {
+    "reads_per_species": 3000,
+    "read_length": 150,
+    "error_rate": 0.005,
+    "detection_min_reads": 50,
+    "full_library_species": 258,
+    "full_db_bytes": 1548932061,
+    "full_db_build_seconds": 195.50454974999593
+  },
+  "symptoms": {
+    "pneumonia": {
+      "truth_species": {
+        "1313": "Streptococcus pneumoniae",
+        "573": "Klebsiella pneumoniae subsp. pneumoniae HS11286",
+        "727": "Haemophilus influenzae",
+        "446": "Legionella pneumophila",
+        "1280": "Staphylococcus aureus",
+        "287": "Pseudomonas aeruginosa PAO1",
+        "470": "Acinetobacter baumannii AB900"
+      },
+      "skipped_no_complete_genome": [
+        "Mycoplasma pneumoniae"
+      ],
+      "library_species": 60,
+      "truth_in_library": 7,
+      "metago_db_bytes": 450155356,
+      "metago_db_build_seconds": 51.93234908299928,
+      "FULL": {
+        "true_species_detected": 7,
+        "true_species": 7,
+        "false_species_reported": 10,
+        "reads_correct": 0.8421428571428572,
+        "reads_wrong_species": 0.05738095238095238,
+        "reads_above_species": 0.04047619047619048,
+        "reads_unclassified": 0.06,
+        "per_species": {
+          "1313": {
+            "correct": 2259,
+            "above_species": 280,
+            "wrong_species": 258,
+            "unclassified": 203
+          },
+          "573": {
+            "wrong_species": 297,
+            "correct": 2270,
+            "above_species": 247,
+            "unclassified": 186
+          },
+          "727": {
+            "unclassified": 223,
+            "correct": 2749,
+            "above_species": 21,
+            "wrong_species": 7
+          },
+          "446": {
+            "correct": 2941,
+            "above_species": 59
+          },
+          "1280": {
+            "correct": 2492,
+            "unclassified": 152,
+            "wrong_species": 249,
+            "above_species": 107
+          },
+          "287": {
+            "correct": 2770,
+            "unclassified": 213,
+            "wrong_species": 14,
+            "above_species": 3
+          },
+          "470": {
+            "correct": 2204,
+            "unclassified": 283,
+            "wrong_species": 380,
+            "above_species": 133
+          }
+        },
+        "seconds": 0.83
+      },
+      "METAGO": {
+        "true_species_detected": 7,
+        "true_species": 7,
+        "false_species_reported": 7,
+        "reads_correct": 0.8563333333333333,
+        "reads_wrong_species": 0.04690476190476191,
+        "reads_above_species": 0.031190476190476192,
+        "reads_unclassified": 0.06557142857142857,
+        "per_species": {
+          "1313": {
+            "correct": 2271,
+            "above_species": 268,
+            "wrong_species": 249,
+            "unclassified": 212
+          },
+          "573": {
+            "wrong_species": 271,
+            "correct": 2287,
+            "unclassified": 214,
+            "above_species": 228
+          },
+          "727": {
+            "unclassified": 223,
+            "correct": 2750,
+            "wrong_species": 13,
+            "above_species": 14
+          },
+          "446": {
+            "correct": 3000
+          },
+          "1280": {
+            "correct": 2634,
+            "unclassified": 179,
+            "wrong_species": 123,
+            "above_species": 64
+          },
+          "287": {
+            "correct": 2772,
+            "unclassified": 224,
+            "wrong_species": 3,
+            "above_species": 1
+          },
+          "470": {
+            "correct": 2269,
+            "unclassified": 325,
+            "wrong_species": 326,
+            "above_species": 80
+          }
+        },
+        "seconds": 0.25
+      },
+      "TIERED": {
+        "true_species_detected": 7,
+        "true_species": 7,
+        "false_species_reported": 7,
+        "reads_correct": 0.8563333333333333,
+        "reads_wrong_species": 0.05228571428571428,
+        "reads_above_species": 0.031380952380952384,
+        "reads_unclassified": 0.06,
+        "per_species": {
+          "1313": {
+            "correct": 2271,
+            "above_species": 270,
+            "wrong_species": 256,
+            "unclassified": 203
+          },
+          "573": {
+            "wrong_species": 299,
+            "correct": 2287,
+            "above_species": 228,
+            "unclassified": 186
+          },
+          "727": {
+            "unclassified": 223,
+            "correct": 2750,
+            "wrong_species": 13,
+            "above_species": 14
+          },
+          "446": {
+            "correct": 3000
+          },
+          "1280": {
+            "correct": 2634,
+            "unclassified": 152,
+            "wrong_species": 150,
+            "above_species": 64
+          },
+          "287": {
+            "correct": 2772,
+            "unclassified": 213,
+            "wrong_species": 14,
+            "above_species": 1
+          },
+          "470": {
+            "correct": 2269,
+            "unclassified": 283,
+            "wrong_species": 366,
+            "above_species": 82
+          }
+        },
+        "seconds": 0.51,
+        "reads_sent_to_full": 1377
+      }
+    },
+    "diarrhea": {
+      "truth_species": {
+        "197": "Campylobacter jejuni",
+        "28901": "Salmonella enterica",
+        "624": "Shigella sonnei",
+        "623": "Shigella flexneri 2a str. 301",
+        "562": "Escherichia coli",
+        "1496": "Clostridioides difficile",
+        "666": "Vibrio cholerae TM 11079-80",
+        "670": "Vibrio parahaemolyticus RIMD 2210633",
+        "630": "Yersinia enterocolitica subsp. palearctica Y11"
+      },
+      "skipped_no_complete_genome": [],
+      "library_species": 58,
+      "truth_in_library": 9,
+      "metago_db_bytes": 395461153,
+      "metago_db_build_seconds": 48.09119400000054,
+      "FULL": {
+        "true_species_detected": 9,
+        "true_species": 9,
+        "false_species_reported": 9,
+        "reads_correct": 0.6487407407407407,
+        "reads_wrong_species": 0.08885185185185185,
+        "reads_above_species": 0.19396296296296298,
+        "reads_unclassified": 0.06844444444444445,
+        "per_species": {
+          "197": {
+            "wrong_species": 232,
+            "correct": 2343,
+            "above_species": 122,
+            "unclassified": 303
+          },
+          "28901": {
+            "correct": 2563,
+            "unclassified": 175,
+            "wrong_species": 165,
+            "above_species": 97
+          },
+          "624": {
+            "above_species": 1924,
+            "wrong_species": 110,
+            "correct": 939,
+            "unclassified": 27
+          },
+          "623": {
+            "above_species": 1583,
+            "correct": 1376,
+            "wrong_species": 38,
+            "unclassified": 3
+          },
+          "562": {
+            "wrong_species": 1309,
+            "unclassified": 346,
+            "above_species": 1192,
+            "correct": 153
+          },
+          "1496": {
+            "correct": 2695,
+            "unclassified": 221,
+            "wrong_species": 63,
+            "above_species": 21
+          },
+          "666": {
+            "above_species": 114,
+            "correct": 2439,
+            "wrong_species": 250,
+            "unclassified": 197
+          },
+          "670": {
+            "correct": 2557,
+            "wrong_species": 184,
+            "above_species": 135,
+            "unclassified": 124
+          },
+          "630": {
+            "correct": 2451,
+            "unclassified": 452,
+            "wrong_species": 48,
+            "above_species": 49
+          }
+        },
+        "seconds": 0.72
+      },
+      "METAGO": {
+        "true_species_detected": 9,
+        "true_species": 9,
+        "false_species_reported": 7,
+        "reads_correct": 0.6696666666666666,
+        "reads_wrong_species": 0.0694074074074074,
+        "reads_above_species": 0.18259259259259258,
+        "reads_unclassified": 0.07833333333333334,
+        "per_species": {
+          "197": {
+            "above_species": 109,
+            "correct": 2350,
+            "unclassified": 379,
+            "wrong_species": 162
+          },
+          "28901": {
+            "correct": 2651,
+            "unclassified": 220,
+            "wrong_species": 89,
+            "above_species": 40
+          },
+          "624": {
+            "above_species": 1918,
+            "wrong_species": 112,
+            "correct": 942,
+            "unclassified": 28
+          },
+          "623": {
+            "above_species": 1575,
+            "correct": 1390,
+            "unclassified": 9,
+            "wrong_species": 26
+          },
+          "562": {
+            "wrong_species": 1274,
+            "unclassified": 374,
+            "above_species": 1192,
+            "correct": 160
+          },
+          "1496": {
+            "correct": 2700,
+            "unclassified": 242,
+            "wrong_species": 54,
+            "above_species": 4
+          },
+          "666": {
+            "above_species": 48,
+            "correct": 2605,
+            "wrong_species": 114,
+            "unclassified": 233
+          },
+          "670": {
+            "correct": 2821,
+            "unclassified": 158,
+            "above_species": 10,
+            "wrong_species": 11
+          },
+          "630": {
+            "correct": 2462,
+            "unclassified": 472,
+            "wrong_species": 32,
+            "above_species": 34
+          }
+        },
+        "seconds": 0.29
+      },
+      "TIERED": {
+        "true_species_detected": 9,
+        "true_species": 9,
+        "false_species_reported": 7,
+        "reads_correct": 0.6697407407407407,
+        "reads_wrong_species": 0.07796296296296296,
+        "reads_above_species": 0.18385185185185185,
+        "reads_unclassified": 0.06844444444444445,
+        "per_species": {
+          "197": {
+            "above_species": 113,
+            "correct": 2350,
+            "wrong_species": 234,
+            "unclassified": 303
+          },
+          "28901": {
+            "correct": 2651,
+            "unclassified": 175,
+            "wrong_species": 127,
+            "above_species": 47
+          },
+          "624": {
+            "above_species": 1919,
+            "wrong_species": 112,
+            "correct": 942,
+            "unclassified": 27
+          },
+          "623": {
+            "above_species": 1575,
+            "correct": 1390,
+            "wrong_species": 32,
+            "unclassified": 3
+          },
+          "562": {
+            "wrong_species": 1301,
+            "unclassified": 346,
+            "above_species": 1193,
+            "correct": 160
+          },
+          "1496": {
+            "correct": 2700,
+            "unclassified": 221,
+            "wrong_species": 64,
+            "above_species": 15
+          },
+          "666": {
+            "above_species": 48,
+            "correct": 2606,
+            "wrong_species": 149,
+            "unclassified": 197
+          },
+          "670": {
+            "correct": 2821,
+            "wrong_species": 40,
+            "above_species": 15,
+            "unclassified": 124
+          },
+          "630": {
+            "correct": 2463,
+            "unclassified": 452,
+            "wrong_species": 46,
+            "above_species": 39
+          }
+        },
+        "seconds": 0.55,
+        "reads_sent_to_full": 2115
+      }
+    },
+    "meningitis": {
+      "truth_species": {
+        "487": "Neisseria meningitidis M0579",
+        "1313": "Streptococcus pneumoniae",
+        "727": "Haemophilus influenzae",
+        "1639": "Listeria monocytogenes",
+        "1311": "Streptococcus agalactiae",
+        "562": "Escherichia coli"
+      },
+      "skipped_no_complete_genome": [],
+      "library_species": 21,
+      "truth_in_library": 6,
+      "metago_db_bytes": 123743187,
+      "metago_db_build_seconds": 17.396023167006206,
+      "FULL": {
+        "true_species_detected": 6,
+        "true_species": 6,
+        "false_species_reported": 13,
+        "reads_correct": 0.6329444444444444,
+        "reads_wrong_species": 0.1716111111111111,
+        "reads_above_species": 0.11033333333333334,
+        "reads_unclassified": 0.08511111111111111,
+        "per_species": {
+          "487": {
+            "correct": 1538,
+            "above_species": 399,
+            "wrong_species": 931,
+            "unclassified": 132
+          },
+          "1313": {
+            "above_species": 260,
+            "correct": 2265,
+            "wrong_species": 279,
+            "unclassified": 196
+          },
+          "727": {
+            "correct": 2732,
+            "unclassified": 247,
+            "wrong_species": 4,
+            "above_species": 17
+          },
+          "1639": {
+            "correct": 2115,
+            "wrong_species": 428,
+            "unclassified": 368,
+            "above_species": 89
+          },
+          "1311": {
+            "correct": 2597,
+            "unclassified": 235,
+            "wrong_species": 118,
+            "above_species": 50
+          },
+          "562": {
+            "above_species": 1171,
+            "wrong_species": 1329,
+            "unclassified": 354,
+            "correct": 146
+          }
+        },
+        "seconds": 0.49
+      },
+      "METAGO": {
+        "true_species_detected": 6,
+        "true_species": 6,
+        "false_species_reported": 1,
+        "reads_correct": 0.8611666666666666,
+        "reads_wrong_species": 0.0095,
+        "reads_above_species": 0.0033333333333333335,
+        "reads_unclassified": 0.126,
+        "per_species": {
+          "487": {
+            "correct": 2714,
+            "unclassified": 282,
+            "wrong_species": 4
+          },
+          "1313": {
+            "correct": 2730,
+            "unclassified": 261,
+            "wrong_species": 4,
+            "above_species": 5
+          },
+          "727": {
+            "correct": 2731,
+            "unclassified": 254,
+            "wrong_species": 8,
+            "above_species": 7
+          },
+          "1639": {
+            "correct": 2503,
+            "unclassified": 495,
+            "wrong_species": 1,
+            "above_species": 1
+          },
+          "1311": {
+            "correct": 2604,
+            "unclassified": 283,
+            "wrong_species": 91,
+            "above_species": 22
+          },
+          "562": {
+            "correct": 2219,
+            "unclassified": 693,
+            "wrong_species": 63,
+            "above_species": 25
+          }
+        },
+        "seconds": 0.17
+      },
+      "TIERED": {
+        "true_species_detected": 6,
+        "true_species": 6,
+        "false_species_reported": 3,
+        "reads_correct": 0.8613888888888889,
+        "reads_wrong_species": 0.04655555555555556,
+        "reads_above_species": 0.006944444444444444,
+        "reads_unclassified": 0.08511111111111111,
+        "per_species": {
+          "487": {
+            "correct": 2714,
+            "wrong_species": 142,
+            "unclassified": 132,
+            "above_species": 12
+          },
+          "1313": {
+            "correct": 2730,
+            "unclassified": 196,
+            "wrong_species": 66,
+            "above_species": 8
+          },
+          "727": {
+            "correct": 2733,
+            "unclassified": 247,
+            "wrong_species": 10,
+            "above_species": 10
+          },
+          "1639": {
+            "correct": 2505,
+            "unclassified": 368,
+            "wrong_species": 126,
+            "above_species": 1
+          },
+          "1311": {
+            "correct": 2604,
+            "unclassified": 235,
+            "wrong_species": 139,
+            "above_species": 22
+          },
+          "562": {
+            "correct": 2219,
+            "wrong_species": 355,
+            "unclassified": 354,
+            "above_species": 72
+          }
+        },
+        "seconds": 0.44,
+        "reads_sent_to_full": 2268
+      }
+    },
+    "cough": {
+      "truth_species": {
+        "1773": "Mycobacterium tuberculosis H37Rv",
+        "1313": "Streptococcus pneumoniae",
+        "727": "Haemophilus influenzae",
+        "573": "Klebsiella pneumoniae subsp. pneumoniae HS11286"
+      },
+      "skipped_no_complete_genome": [
+        "Bordetella pertussis",
+        "Mycoplasma pneumoniae"
+      ],
+      "library_species": 14,
+      "truth_in_library": 3,
+      "metago_db_bytes": 106037218,
+      "metago_db_build_seconds": 14.669819832997746,
+      "FULL": {
+        "true_species_detected": 4,
+        "true_species": 4,
+        "false_species_reported": 4,
+        "reads_correct": 0.7075833333333333,
+        "reads_wrong_species": 0.04975,
+        "reads_above_species": 0.19391666666666665,
+        "reads_unclassified": 0.04875,
+        "per_species": {
+          "1773": {
+            "above_species": 1786,
+            "correct": 1157,
+            "wrong_species": 53,
+            "unclassified": 4
+          },
+          "1313": {
+            "correct": 2255,
+            "above_species": 268,
+            "unclassified": 215,
+            "wrong_species": 262
+          },
+          "727": {
+            "correct": 2777,
+            "unclassified": 209,
+            "above_species": 13,
+            "wrong_species": 1
+          },
+          "573": {
+            "wrong_species": 281,
+            "correct": 2302,
+            "above_species": 260,
+            "unclassified": 157
+          }
+        },
+        "seconds": 0.48
+      },
+      "METAGO": {
+        "true_species_detected": 3,
+        "true_species": 4,
+        "false_species_reported": 0,
+        "reads_correct": 0.7005833333333333,
+        "reads_wrong_species": 0.005166666666666667,
+        "reads_above_species": 0.00125,
+        "reads_unclassified": 0.293,
+        "per_species": {
+          "1773": {
+            "correct": 2983,
+            "unclassified": 17
+          },
+          "1313": {
+            "unclassified": 2975,
+            "wrong_species": 25
+          },
+          "727": {
+            "correct": 2785,
+            "unclassified": 212,
+            "wrong_species": 3
+          },
+          "573": {
+            "unclassified": 312,
+            "correct": 2639,
+            "wrong_species": 34,
+            "above_species": 15
+          }
+        },
+        "seconds": 0.13
+      },
+      "TIERED": {
+        "true_species_detected": 4,
+        "true_species": 4,
+        "false_species_reported": 1,
+        "reads_correct": 0.888,
+        "reads_wrong_species": 0.03933333333333333,
+        "reads_above_species": 0.023916666666666666,
+        "reads_unclassified": 0.04875,
+        "per_species": {
+          "1773": {
+            "correct": 2983,
+            "wrong_species": 13,
+            "unclassified": 4
+          },
+          "1313": {
+            "correct": 2249,
+            "above_species": 250,
+            "unclassified": 215,
+            "wrong_species": 286
+          },
+          "727": {
+            "correct": 2785,
+            "unclassified": 209,
+            "above_species": 3,
+            "wrong_species": 3
+          },
+          "573": {
+            "wrong_species": 170,
+            "correct": 2639,
+            "unclassified": 157,
+            "above_species": 34
+          }
+        },
+        "seconds": 0.4,
+        "reads_sent_to_full": 3516
+      }
+    },
+    "fever": {
+      "truth_species": {
+        "28901": "Salmonella enterica",
+        "1314": "Streptococcus pyogenes",
+        "487": "Neisseria meningitidis M0579",
+        "1280": "Staphylococcus aureus"
+      },
+      "skipped_no_complete_genome": [
+        "Brucella melitensis",
+        "Rickettsia rickettsii"
+      ],
+      "library_species": 45,
+      "truth_in_library": 4,
+      "metago_db_bytes": 289142206,
+      "metago_db_build_seconds": 35.5762922089998,
+      "FULL": {
+        "true_species_detected": 4,
+        "true_species": 4,
+        "false_species_reported": 6,
+        "reads_correct": 0.77125,
+        "reads_wrong_species": 0.11525,
+        "reads_above_species": 0.050416666666666665,
+        "reads_unclassified": 0.06308333333333334,
+        "per_species": {
+          "28901": {
+            "correct": 2561,
+            "above_species": 91,
+            "unclassified": 186,
+            "wrong_species": 162
+          },
+          "1314": {
+            "correct": 2641,
+            "wrong_species": 43,
+            "unclassified": 290,
+            "above_species": 26
+          },
+          "487": {
+            "correct": 1548,
+            "wrong_species": 935,
+            "unclassified": 137,
+            "above_species": 380
+          },
+          "1280": {
+            "correct": 2505,
+            "unclassified": 144,
+            "wrong_species": 243,
+            "above_species": 108
+          }
+        },
+        "seconds": 0.45
+      },
+      "METAGO": {
+        "true_species_detected": 4,
+        "true_species": 4,
+        "false_species_reported": 0,
+        "reads_correct": 0.9001666666666667,
+        "reads_wrong_species": 0.008416666666666666,
+        "reads_above_species": 0.0045,
+        "reads_unclassified": 0.08691666666666667,
+        "per_species": {
+          "28901": {
+            "correct": 2678,
+            "unclassified": 227,
+            "above_species": 31,
+            "wrong_species": 64
+          },
+          "1314": {
+            "correct": 2650,
+            "unclassified": 301,
+            "wrong_species": 29,
+            "above_species": 20
+          },
+          "487": {
+            "correct": 2699,
+            "unclassified": 292,
+            "wrong_species": 8,
+            "above_species": 1
+          },
+          "1280": {
+            "correct": 2775,
+            "unclassified": 223,
+            "above_species": 2
+          }
+        },
+        "seconds": 0.16
+      },
+      "TIERED": {
+        "true_species_detected": 4,
+        "true_species": 4,
+        "false_species_reported": 0,
+        "reads_correct": 0.90025,
+        "reads_wrong_species": 0.03133333333333333,
+        "reads_above_species": 0.005333333333333333,
+        "reads_unclassified": 0.06308333333333334,
+        "per_species": {
+          "28901": {
+            "correct": 2678,
+            "unclassified": 186,
+            "wrong_species": 102,
+            "above_species": 34
+          },
+          "1314": {
+            "correct": 2650,
+            "wrong_species": 40,
+            "unclassified": 290,
+            "above_species": 20
+          },
+          "487": {
+            "correct": 2700,
+            "unclassified": 137,
+            "wrong_species": 155,
+            "above_species": 8
+          },
+          "1280": {
+            "correct": 2775,
+            "unclassified": 144,
+            "wrong_species": 79,
+            "above_species": 2
+          }
+        },
+        "seconds": 0.41,
+        "reads_sent_to_full": 1043
+      }
+    },
+    "vomiting": {
+      "truth_species": {
+        "1396": "Bacillus cereus",
+        "1280": "Staphylococcus aureus",
+        "28901": "Salmonella enterica",
+        "670": "Vibrio parahaemolyticus RIMD 2210633",
+        "1502": "Clostridium perfringens C str. JGS1495",
+        "562": "Escherichia coli"
+      },
+      "skipped_no_complete_genome": [],
+      "library_species": 13,
+      "truth_in_library": 3,
+      "metago_db_bytes": 79472473,
+      "metago_db_build_seconds": 12.14681741700042,
+      "FULL": {
+        "true_species_detected": 6,
+        "true_species": 6,
+        "false_species_reported": 10,
+        "reads_correct": 0.6645555555555556,
+        "reads_wrong_species": 0.11222222222222222,
+        "reads_above_species": 0.1668888888888889,
+        "reads_unclassified": 0.05633333333333333,
+        "per_species": {
+          "1396": {
+            "correct": 1451,
+            "above_species": 1511,
+            "wrong_species": 38
+          },
+          "1280": {
+            "wrong_species": 261,
+            "correct": 2463,
+            "unclassified": 162,
+            "above_species": 114
+          },
+          "28901": {
+            "above_species": 88,
+            "correct": 2562,
+            "wrong_species": 170,
+            "unclassified": 180
+          },
+          "670": {
+            "correct": 2538,
+            "wrong_species": 194,
+            "above_species": 145,
+            "unclassified": 123
+          },
+          "1502": {
+            "correct": 2799,
+            "unclassified": 198,
+            "wrong_species": 2,
+            "above_species": 1
+          },
+          "562": {
+            "wrong_species": 1355,
+            "above_species": 1145,
+            "unclassified": 351,
+            "correct": 149
+          }
+        },
+        "seconds": 0.55
+      },
+      "METAGO": {
+        "true_species_detected": 3,
+        "true_species": 6,
+        "false_species_reported": 2,
+        "reads_correct": 0.4388888888888889,
+        "reads_wrong_species": 0.030833333333333334,
+        "reads_above_species": 0.007611111111111111,
+        "reads_unclassified": 0.5226666666666666,
+        "per_species": {
+          "1396": {
+            "correct": 2918,
+            "above_species": 82
+          },
+          "1280": {
+            "correct": 2745,
+            "unclassified": 254,
+            "above_species": 1
+          },
+          "28901": {
+            "wrong_species": 426,
+            "unclassified": 2547,
+            "above_species": 27
+          },
+          "670": {
+            "unclassified": 2891,
+            "wrong_species": 109
+          },
+          "1502": {
+            "unclassified": 2965,
+            "above_species": 18,
+            "wrong_species": 17
+          },
+          "562": {
+            "correct": 2237,
+            "unclassified": 751,
+            "above_species": 9,
+            "wrong_species": 3
+          }
+        },
+        "seconds": 0.16
+      },
+      "TIERED": {
+        "true_species_detected": 6,
+        "true_species": 6,
+        "false_species_reported": 5,
+        "reads_correct": 0.8526666666666667,
+        "reads_wrong_species": 0.07277777777777777,
+        "reads_above_species": 0.018222222222222223,
+        "reads_unclassified": 0.05633333333333333,
+        "per_species": {
+          "1396": {
+            "correct": 2918,
+            "above_species": 82
+          },
+          "1280": {
+            "correct": 2746,
+            "unclassified": 162,
+            "wrong_species": 90,
+            "above_species": 2
+          },
+          "28901": {
+            "wrong_species": 564,
+            "correct": 2200,
+            "unclassified": 180,
+            "above_species": 56
+          },
+          "670": {
+            "correct": 2481,
+            "wrong_species": 299,
+            "above_species": 97,
+            "unclassified": 123
+          },
+          "1502": {
+            "correct": 2766,
+            "unclassified": 198,
+            "above_species": 18,
+            "wrong_species": 18
+          },
+          "562": {
+            "correct": 2237,
+            "unclassified": 351,
+            "wrong_species": 339,
+            "above_species": 73
+          }
+        },
+        "seconds": 0.53,
+        "reads_sent_to_full": 9408
+      }
+    },
+    "abdominal pain": {
+      "truth_species": {
+        "197": "Campylobacter jejuni",
+        "28901": "Salmonella enterica",
+        "630": "Yersinia enterocolitica subsp. palearctica Y11",
+        "624": "Shigella sonnei",
+        "562": "Escherichia coli",
+        "1496": "Clostridioides difficile"
+      },
+      "skipped_no_complete_genome": [
+        "Helicobacter pylori"
+      ],
+      "library_species": 11,
+      "truth_in_library": 5,
+      "metago_db_bytes": 54623867,
+      "metago_db_build_seconds": 11.382301041005121,
+      "FULL": {
+        "true_species_detected": 6,
+        "true_species": 6,
+        "false_species_reported": 6,
+        "reads_correct": 0.6202222222222222,
+        "reads_wrong_species": 0.10938888888888888,
+        "reads_above_species": 0.18838888888888888,
+        "reads_unclassified": 0.082,
+        "per_species": {
+          "197": {
+            "correct": 2356,
+            "above_species": 114,
+            "unclassified": 284,
+            "wrong_species": 246
+          },
+          "28901": {
+            "wrong_species": 151,
+            "correct": 2568,
+            "unclassified": 188,
+            "above_species": 93
+          },
+          "630": {
+            "correct": 2469,
+            "unclassified": 441,
+            "wrong_species": 49,
+            "above_species": 41
+          },
+          "624": {
+            "above_species": 1951,
+            "unclassified": 17,
+            "correct": 921,
+            "wrong_species": 111
+          },
+          "562": {
+            "above_species": 1179,
+            "unclassified": 327,
+            "wrong_species": 1335,
+            "correct": 159
+          },
+          "1496": {
+            "correct": 2691,
+            "unclassified": 219,
+            "above_species": 13,
+            "wrong_species": 77
+          }
+        },
+        "seconds": 0.49
+      },
+      "METAGO": {
+        "true_species_detected": 5,
+        "true_species": 6,
+        "false_species_reported": 3,
+        "reads_correct": 0.4963888888888889,
+        "reads_wrong_species": 0.06133333333333333,
+        "reads_above_species": 0.1832777777777778,
+        "reads_unclassified": 0.259,
+        "per_species": {
+          "197": {
+            "correct": 2571,
+            "unclassified": 429
+          },
+          "28901": {
+            "wrong_species": 23,
+            "correct": 2702,
+            "unclassified": 260,
+            "above_species": 15
+          },
+          "630": {
+            "correct": 2501,
+            "unclassified": 485,
+            "wrong_species": 7,
+            "above_species": 7
+          },
+          "624": {
+            "above_species": 1913,
+            "unclassified": 24,
+            "correct": 963,
+            "wrong_species": 100
+          },
+          "562": {
+            "above_species": 1354,
+            "unclassified": 488,
+            "wrong_species": 960,
+            "correct": 198
+          },
+          "1496": {
+            "unclassified": 2976,
+            "wrong_species": 14,
+            "above_species": 10
+          }
+        },
+        "seconds": 0.16
+      },
+      "TIERED": {
+        "true_species_detected": 6,
+        "true_species": 6,
+        "false_species_reported": 3,
+        "reads_correct": 0.6448333333333334,
+        "reads_wrong_species": 0.08616666666666667,
+        "reads_above_species": 0.187,
+        "reads_unclassified": 0.082,
+        "per_species": {
+          "197": {
+            "correct": 2571,
+            "unclassified": 284,
+            "wrong_species": 135,
+            "above_species": 10
+          },
+          "28901": {
+            "wrong_species": 90,
+            "correct": 2702,
+            "unclassified": 188,
+            "above_species": 20
+          },
+          "630": {
+            "correct": 2502,
+            "unclassified": 441,
+            "wrong_species": 35,
+            "above_species": 22
+          },
+          "624": {
+            "above_species": 1916,
+            "unclassified": 17,
+            "correct": 963,
+            "wrong_species": 104
+          },
+          "562": {
+            "above_species": 1377,
+            "unclassified": 327,
+            "wrong_species": 1097,
+            "correct": 199
+          },
+          "1496": {
+            "correct": 2670,
+            "unclassified": 219,
+            "above_species": 21,
+            "wrong_species": 90
+          }
+        },
+        "seconds": 0.49,
+        "reads_sent_to_full": 4662
+      }
+    },
+    "rash": {
+      "truth_species": {
+        "1314": "Streptococcus pyogenes",
+        "487": "Neisseria meningitidis M0579",
+        "160": "Treponema pallidum subsp. pallidum str. Nichols"
+      },
+      "skipped_no_complete_genome": [
+        "Rickettsia rickettsii",
+        "Borreliella burgdorferi"
+      ],
+      "library_species": 7,
+      "truth_in_library": 2,
+      "metago_db_bytes": 61370654,
+      "metago_db_build_seconds": 9.985394374998577,
+      "FULL": {
+        "true_species_detected": 3,
+        "true_species": 3,
+        "false_species_reported": 4,
+        "reads_correct": 0.7983333333333333,
+        "reads_wrong_species": 0.10777777777777778,
+        "reads_above_species": 0.04922222222222222,
+        "reads_unclassified": 0.04466666666666667,
+        "per_species": {
+          "1314": {
+            "correct": 2649,
+            "unclassified": 273,
+            "wrong_species": 39,
+            "above_species": 39
+          },
+          "487": {
+            "correct": 1540,
+            "above_species": 404,
+            "wrong_species": 931,
+            "unclassified": 125
+          },
+          "160": {
+            "correct": 2996,
+            "unclassified": 4
+          }
+        },
+        "seconds": 0.38
+      },
+      "METAGO": {
+        "true_species_detected": 2,
+        "true_species": 3,
+        "false_species_reported": 0,
+        "reads_correct": 0.6022222222222222,
+        "reads_wrong_species": 0.0005555555555555556,
+        "reads_above_species": 0.0003333333333333333,
+        "reads_unclassified": 0.3968888888888889,
+        "per_species": {
+          "1314": {
+            "correct": 2716,
+            "unclassified": 284
+          },
+          "487": {
+            "correct": 2704,
+            "unclassified": 295,
+            "wrong_species": 1
+          },
+          "160": {
+            "unclassified": 2993,
+            "wrong_species": 4,
+            "above_species": 3
+          }
+        },
+        "seconds": 0.09
+      },
+      "TIERED": {
+        "true_species_detected": 3,
+        "true_species": 3,
+        "false_species_reported": 0,
+        "reads_correct": 0.9343333333333333,
+        "reads_wrong_species": 0.01911111111111111,
+        "reads_above_species": 0.001888888888888889,
+        "reads_unclassified": 0.04466666666666667,
+        "per_species": {
+          "1314": {
+            "correct": 2716,
+            "unclassified": 273,
+            "above_species": 1,
+            "wrong_species": 10
+          },
+          "487": {
+            "correct": 2704,
+            "wrong_species": 158,
+            "unclassified": 125,
+            "above_species": 13
+          },
+          "160": {
+            "correct": 2989,
+            "wrong_species": 4,
+            "unclassified": 4,
+            "above_species": 3
+          }
+        },
+        "seconds": 0.37,
+        "reads_sent_to_full": 3572
+      }
+    }
+  }
+}

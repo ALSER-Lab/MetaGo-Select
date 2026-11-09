@@ -1,0 +1,13 @@
+{
+  "about": "End-to-end (execution) test: a plain-English request goes through the real AI planner, the resulting search builds a reference library, and the library is scored on size and on how many of the answer-key species (recall_species_cases.json) it keeps. Two phrasings per symptom: explicit and casual.",
+  "cases": [
+    {"symptom": "pneumonia", "explicit": "Complete genomes of bacteria linked to pneumonia", "casual": "My patients have pneumonia. Which reference genomes should I search?"},
+    {"symptom": "diarrhea", "explicit": "Complete genomes of bacteria linked to diarrhea", "casual": "My patients have diarrhea. Which reference genomes should I search?"},
+    {"symptom": "meningitis", "explicit": "Complete genomes of bacteria linked to meningitis", "casual": "My patients have meningitis. Which reference genomes should I search?"},
+    {"symptom": "fever", "explicit": "Complete genomes of bacteria linked to fever", "casual": "My patients have a fever. Which reference genomes should I search?"},
+    {"symptom": "cough", "explicit": "Complete genomes of bacteria linked to cough", "casual": "My patients have a bad cough. Which reference genomes should I search?"},
+    {"symptom": "vomiting", "explicit": "Complete genomes of bacteria linked to vomiting", "casual": "My patients keep vomiting. Which reference genomes should I search?"},
+    {"symptom": "abdominal pain", "explicit": "Complete genomes of bacteria linked to abdominal pain", "casual": "My patients have stomach pain. Which reference genomes should I search?"},
+    {"symptom": "rash", "explicit": "Complete genomes of bacteria linked to rash", "casual": "My patients have a rash. Which reference genomes should I search?"}
+  ]
+}

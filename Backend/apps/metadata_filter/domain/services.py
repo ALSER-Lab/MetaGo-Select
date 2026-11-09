@@ -92,6 +92,24 @@ def normalize_symptoms(symptoms) -> list[str]:
     return list(dict.fromkeys(normalized))
 
 
+# Generic words are not organism names; as a name filter they match nothing (end-to-end test found
+# "Complete genomes of bacteria linked to pneumonia" produced organism_terms ["bacteria"] -> empty library).
+GENERIC_ORGANISM_TERMS = {
+    "bacteria", "bacterium", "bacterial", "microbe", "microbes", "microbial", "microorganism", "microorganisms",
+    "pathogen", "pathogens", "germ", "germs", "bug", "bugs", "organism", "organisms", "species", "genome", "genomes",
+    "prokaryote", "prokaryotes", "infection", "infections",
+}
+
+
+def clean_organism_terms(terms) -> list[str]:
+    cleaned = []
+    for item in terms:
+        term = str(item).casefold().strip()
+        if term and term not in GENERIC_ORGANISM_TERMS:
+            cleaned.append(term)
+    return list(dict.fromkeys(cleaned))
+
+
 RESET_PATTERN = re.compile(
     r"\b(start(ing)? over|start again|start from scratch|from scratch|reset( all| everything)?( (the )?filters)?"
     r"|clear (all|everything)( (the )?filters)?|clear all filters)\b"
@@ -271,7 +289,7 @@ class LLMFilterPlanner:
     SYSTEM = """You are MetaGo Select's metadata-filter planner. Convert the conversational request into the complete supplied filter object. Preserve current values unless changed or reset. Ask one concise follow-up when a scientifically important choice is ambiguous. Never invent columns, SQL, organisms, symptoms, or evidence. Only put actual human clinical signs or symptoms in symptoms. Agricultural outcomes (for example crop failure, poor harvest, plant wilting), environmental observations, animal outcomes, and suspected toxin exposures are not human symptoms. If a clue has no compatible supplied filter field, do not force it into another field: preserve the current filters, set should_query false, and explain the missing metadata or ask which interpretation the user means. Mixed human and agricultural/environmental clues require clarification about a shared exposure, a cross-host organism, or separate events. strict excludes low-confidence inference; balanced allows direct evidence and records without symptom evidence; broad permits explicitly labeled group inference. reference_suitability_score is a ranking heuristic, not a probability. human_host_only means EID2 evidence of occurrence in humans, not proof of disease causation. Symptom matching is literal against documented metadata.
 Field meanings: official_only true keeps only NCBI official reference genomes; a request to also include reference-like or candidate genomes sets official_only false and does not change confidence_mode. confidence_mode only controls how far symptom evidence is expanded.
 Write symptoms with these catalog words when they fit: fever, cough, diarrhea, pneumonia, headache, vomiting, nausea, fatigue, rash, meningitis, abdominal pain (for example febrile -> fever, diarrhoea -> diarrhea, skin rash -> rash, throwing up -> vomiting).
-organism_terms are matched against full scientific names, so write the full name for abbreviations (for example E. coli -> escherichia coli, S. aureus -> staphylococcus aureus).
+organism_terms are only for named taxa; leave it empty for generic words such as bacteria, pathogens, germs or microbes. They are matched against full scientific names, so write the full name for abbreviations (for example E. coli -> escherichia coli, S. aureus -> staphylococcus aureus).
 Illness in pets, livestock, fish, birds or other animals is not a human symptom: set should_query false and ask whether the user wants organisms that also infect people.
 "Start over", "reset" or "clear everything" means every field returns to its default: confidence_mode balanced, official_only false, levels [], min_reference_score 0, human_host_only false, symptoms [], organism_terms [], max_results 100; then apply anything else in the same message."""
 
@@ -295,7 +313,7 @@ Illness in pets, livestock, fish, birds or other animals is not a human symptom:
         plan = json.loads(response.choices[0].message.content)
         filters = {**DEFAULT_FILTERS, **plan["filters"]}
         filters["symptoms"] = normalize_symptoms(filters["symptoms"])
-        filters["organism_terms"] = [str(item).casefold().strip() for item in filters["organism_terms"] if str(item).strip()]
+        filters["organism_terms"] = clean_organism_terms(filters["organism_terms"])
         question = plan["assistant_question"] if not plan["should_query"] else None
         return filters, plan["change_summary"], question
 

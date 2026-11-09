@@ -29,6 +29,60 @@
 
 ---
 
+## Kraken 2 benchmark: does a MetaGo library still find the right bacteria?
+
+**Why:** the library tests check a *list*. This test runs a real genome matcher on DNA where the answer is known, which is the simulated-community method used by CAMI (Sczyrba et al. 2017; Meyer et al. 2022) and Ye et al. 2019. It shows directly whether cutting the reference library down cuts out the right answer.
+
+**Method** (`scripts/benchmark_kraken2.py`, results in `kraken2_benchmark_results.json`, run 2026-11-09 on an M1 MacBook, 16 GB RAM, Kraken 2.17 via Homebrew):
+- **Known samples:** for each of the 8 symptoms, 3,000 simulated 150-letter reads (0.5% errors, both strands) per answer-key species. Each species' reads come from a **different assembly than its reference genome**, so the answer is not simply copied. Species without a complete genome in the catalog were skipped: *Mycoplasma pneumoniae*, *Bordetella pertussis*, *Brucella*, *Rickettsia*, *Helicobacter pylori*, *Borreliella*. That leaves 45 true species in all.
+- **Libraries** (one reference genome per species):
+  - **FULL**: all 258 catalog species with a complete genome. This stands in for "search everything"; it is not all 2 million genomes.
+  - **METAGO**: the species in the MetaGo-Select library for "<symptom>, complete genomes" (balanced).
+  - **TIERED**: METAGO first, then the reads it leaves unclassified are searched against FULL. This was suggested during review as "start strict, then search only what's left".
+- A species counts as reported at 50 or more reads.
+
+| Library | Database size | Build time | True species found | False species reported | Reads on the right species | Reads on a wrong species |
+| --- | --- | --- | --- | --- | --- | --- |
+| FULL | 1.55 GB | 196 s | 45 / 45 | 62 | 71.1% | 10.2% |
+| METAGO only | 55–450 MB (4–29% of FULL, median 7.5%) | 10–52 s | 39 / 45 | 20 | 69.1% | 2.9% |
+| **TIERED** | small database first, then FULL for leftovers | | **45 / 45** | **26** | **82.6%** | 5.3% |
+
+Averages are across the 8 symptoms. Classification took 0.1–0.3 s per sample with METAGO vs 0.4–0.8 s with FULL.
+
+**What this shows**
+- **When the right species are in the MetaGo library** (pneumonia, diarrhea, meningitis, fever), Kraken 2 finds all of them with a database **4–30× smaller**, and with **fewer false alarms and fewer misassigned reads**. For meningitis, false species fell from 13 to 1 and correct reads rose from 63% to 86%. This matches Nasko et al. 2018: fewer near-relatives in the database means less confusion.
+- **When the library cuts a true species** (cough, vomiting, abdominal pain, rash: 6 species cut in all), Kraken 2 mostly leaves those reads **unclassified rather than mislabelling them**: wrong-species reads stayed at 0.1–6%. That is what makes tiered search work.
+- **Tiered search found 45/45**, like FULL, with 58% fewer false species (26 vs 62) and more reads on the right species (83% vs 71%).
+- **Recommendation:** export MetaGo libraries as tier 1 and the remaining catalog as tier 2, and run the genome matcher on tier 2 only for reads tier 1 leaves unclassified.
+
+**Limits:** simulated reads (no host DNA, uniform abundance, simple error model); one genome per species; FULL is 258 species, not the full catalog or a standard Kraken database; 45 true species from a self-written answer key; one run. The memory saving is approximated by database size, since Kraken 2 loads the whole database. Peak memory was not measured separately. Homebrew's macOS Kraken 2 build is single-threaded, so absolute times are slower than on Linux.
+
+**Footprint:** about 8.7 GB of genomes and databases were written to a temporary folder outside the project and deleted afterwards. Kraken 2 and its two new Homebrew dependencies (gperftools, libomp) were uninstalled after the run.
+
+---
+
+## End-to-end per model: request → library ("execution accuracy")
+
+**Why:** the AI test scores the *settings* each model writes. What matters for Sam is the *library* those settings build. Scoring outcomes instead of plans is the "execution accuracy" idea from BIRD (Li et al. 2023). `scripts/evaluate_end_to_end.py` sends 16 requests (8 symptoms × an explicit and a casual phrasing, `end_to_end_cases.json`) through the real planner of each model. It then builds each library and scores its size and how many answer-key species it keeps. Only OpenRouter answers count. Results are in `end_to_end_results.json`.
+
+**It caught a bug the settings test missed.** For "Complete genomes of bacteria linked to pneumonia", **Gemini 2.5 Flash** (the new default) put `bacteria` into the organism-name filter. No species is named "bacteria", so **every explicit request returned an empty library: 0 species kept.** Gemini's overall score was 41/90 (46%). Fix: generic words (bacteria, pathogens, germs, microbes…) are now dropped from organism filters (`clean_organism_terms` in `services.py`, plus a prompt line and a regression test; 43/43 tests pass). The AI tests were rerun with no regressions: 44/44 and 17/18.
+
+| Model (after fix) | Explicit requests: kept · median library | Casual requests: kept · median library |
+| --- | --- | --- |
+| Gemini 2.5 Flash | 39/45 (87%) · 1.1% | 39/45 (87%) · 61% |
+| GPT-4.1-mini | 39/45 (87%) · 1.1% | 39/45 (87%) · 61% |
+| GPT-4.1 | 39/45 (87%) · 1.1% | 39/45 (87%) · 61% |
+| Claude Haiku 4.5 | 39/45 (87%) · 1.1% | 39/45 (87%) · 61% |
+| Claude Sonnet 4.5 | 20/21 · 1.1% (5 API fallbacks excluded) | 39/45 (87%) · 61% |
+| GPT-4.1-nano | 39/45 (87%) · 1.2% | 39/45 (87%) · 61% |
+| *Hand-picked settings (balanced + complete)* | *39/45 (87%) · 1.1%* | |
+
+**What this shows**
+- After the fix, **every model builds libraries as good as hand-picked settings** for explicit requests: about 99% smaller, keeping 87% of the right species. Model choice matters much less for the outcome than for the wording of the settings.
+- **Casual requests ("My patients have pneumonia…") give libraries about 60× larger**, because no model adds "complete genomes" unless asked. Recommendation: suggest complete genomes automatically when a library would exceed a size threshold.
+
+---
+
 ## Library size vs. right bacteria kept (search-mode trade-off)
 
 **Why this test:** MetaGo-Select's output is not an answer. It is a **smaller reference library** that a downstream genome matcher (for example Kraken 2) searches. What matters is how much smaller the library gets, and whether the right bacteria are still in it. A bacterium cut from the library can never be found downstream. Published work shows smaller, focused libraries matter for accuracy, not just speed: as RefSeq grew, fewer reads could be classified at species level (Nasko et al. 2018).
@@ -376,6 +430,11 @@ Verified online on 2026-11-09 (authors, year, venue and DOI).
 - Bartlett, A., Padfield, D., Lear, L., Bendall, R., & Vos, M. (2022). A comprehensive list of bacterial pathogens infecting humans. *Microbiology*, 168(12), 001269. https://pubmed.ncbi.nlm.nih.gov/36748702/ (answer key)
 - Janssens, Y. et al. (2018). Disbiome database: linking the microbiome to disease. *BMC Microbiology*, 18, 50. https://doi.org/10.1186/s12866-018-1197-5 (label check)
 - Yao, G. et al. (2020). MicroPhenoDB associates metagenomic data with pathogenic microbes, microbial core genes, and human disease phenotypes. *Genomics, Proteomics & Bioinformatics*, 18(6), 760–772. https://doi.org/10.1016/j.gpb.2020.11.001 (planned label check)
+
+**Simulated-community benchmarking (Kraken 2 test)**
+- Sczyrba, A. et al. (2017). Critical Assessment of Metagenome Interpretation: a benchmark of metagenomics software. *Nature Methods*, 14(11), 1063–1071. https://doi.org/10.1038/nmeth.4458
+- Meyer, F. et al. (2022). Critical Assessment of Metagenome Interpretation: the second round of challenges. *Nature Methods*, 19(4), 429–440. https://doi.org/10.1038/s41592-022-01431-4
+- Ye, S. H., Siddle, K. J., Park, D. J., & Sabeti, P. C. (2019). Benchmarking metagenomics tools for taxonomic classification. *Cell*, 178(4), 779–794. https://doi.org/10.1016/j.cell.2019.07.010
 
 **Why the reference library matters**
 - Nasko, D. J., Koren, S., Phillippy, A. M., & Treangen, T. J. (2018). RefSeq database growth influences the accuracy of k-mer-based lowest common ancestor species identification. *Genome Biology*, 19, 165. https://doi.org/10.1186/s13059-018-1554-6

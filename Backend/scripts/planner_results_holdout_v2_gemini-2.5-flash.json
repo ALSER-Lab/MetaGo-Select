@@ -1,6 +1,6 @@
 {
   "summary": {
-    "run_at_utc": "2026-11-09T04:24:44+00:00",
+    "run_at_utc": "2026-11-09T05:05:56+00:00",
     "model": "google/gemini-2.5-flash",
     "cases_total": 18,
     "cases_scored_as_ai": 15,
@@ -181,9 +181,9 @@
     "api_usage": {
       "calls": 19,
       "of_which_preflight": 1,
-      "prompt_tokens": 10800,
-      "completion_tokens": 1934,
-      "approx_cost_usd": 0.0074,
+      "prompt_tokens": 11237,
+      "completion_tokens": 1935,
+      "approx_cost_usd": 0.0076,
       "price_assumption_usd_per_million": {
         "input": 0.4,
         "output": 1.6
@@ -339,10 +339,10 @@
           "max_results": 100
         },
         "changes": [
-          "official_only set to true"
+          "Set official_only to true."
         ],
         "question": null,
-        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": true, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": false, \"symptoms\": [], \"organism_terms\": [], \"max_results\": 100}, \"should_query\": true, \"assistant_question\": null, \"change_summary\": [\"official_only set to true\"]}",
+        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": true, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": false, \"symptoms\": [], \"organism_terms\": [], \"max_results\": 100}, \"should_query\": true, \"assistant_question\": null, \"change_summary\": [\"Set official_only to true.\"]}",
         "passed": true,
         "mismatches": {}
       },
@@ -483,10 +483,10 @@
           "max_results": 100
         },
         "changes": [
-          "Organism filter removed."
+          "organism_terms has been cleared."
         ],
         "question": null,
-        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": false, \"symptoms\": [\"fever\"], \"organism_terms\": [], \"max_results\": 100}, \"should_query\": true, \"assistant_question\": null, \"change_summary\": [\"Organism filter removed.\"]}",
+        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": false, \"symptoms\": [\"fever\"], \"organism_terms\": [], \"max_results\": 100}, \"should_query\": true, \"assistant_question\": null, \"change_summary\": [\"organism_terms has been cleared.\"]}",
         "passed": true,
         "mismatches": {}
       },
@@ -727,10 +727,10 @@
           "max_results": 100
         },
         "changes": [
-          "symptoms: add abdominal pain"
+          "symptoms changed from [] to [\"abdominal pain\"]"
         ],
         "question": null,
-        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": false, \"symptoms\": [\"abdominal pain\"], \"organism_terms\": [], \"max_results\": 100}, \"should_query\": true, \"assistant_question\": null, \"change_summary\": [\"symptoms: add abdominal pain\"]}",
+        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": false, \"symptoms\": [\"abdominal pain\"], \"organism_terms\": [], \"max_results\": 100}, \"should_query\": true, \"assistant_question\": null, \"change_summary\": [\"symptoms changed from [] to [\\\"abdominal pain\\\"]\"]}",
         "passed": true,
         "mismatches": {}
       },
@@ -807,10 +807,10 @@
         },
         "changes": [
           "Set human_host_only to true.",
-          "Add diarrhea to symptoms."
+          "Added diarrhea to symptoms."
         ],
         "question": null,
-        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": true, \"symptoms\": [\"diarrhea\"], \"organism_terms\": [], \"max_results\": 100}, \"should_query\": true, \"assistant_question\": null, \"change_summary\": [\"Set human_host_only to true.\", \"Add diarrhea to symptoms.\"]}",
+        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": true, \"symptoms\": [\"diarrhea\"], \"organism_terms\": [], \"max_results\": 100}, \"should_query\": true, \"assistant_question\": null, \"change_summary\": [\"Set human_host_only to true.\", \"Added diarrhea to symptoms.\"]}",
         "passed": true,
         "mismatches": {}
       },
@@ -886,11 +886,11 @@
           "max_results": 100
         },
         "changes": [
-          "Set human_host_only to true",
-          "Add \"rash\" to symptoms"
+          "Set human_host_only to true.",
+          "Added \"rash\" to symptoms."
         ],
         "question": null,
-        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": true, \"symptoms\": [\"rash\"], \"organism_terms\": [], \"max_results\": 100}, \"should_query\": true, \"assistant_question\": null, \"change_summary\": [\"Set human_host_only to true\", \"Add \\\"rash\\\" to symptoms\"]}",
+        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": true, \"symptoms\": [\"rash\"], \"organism_terms\": [], \"max_results\": 100}, \"should_query\": true, \"assistant_question\": null, \"change_summary\": [\"Set human_host_only to true.\", \"Added \\\"rash\\\" to symptoms.\"]}",
         "passed": true,
         "mismatches": {}
       },
@@ -953,11 +953,11 @@
           "max_results": 100
         },
         "changes": [
-          "Added \"Complete Genome\" to levels",
-          "Added \"klebsiella pneumoniae\" to organism_terms"
+          "Set levels to Complete Genome",
+          "Set organism_terms to klebsiella pneumoniae"
         ],
         "question": null,
-        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [\"Complete Genome\"], \"min_reference_score\": 0, \"human_host_only\": false, \"symptoms\": [], \"organism_terms\": [\"klebsiella pneumoniae\"], \"max_results\": 100}, \"should_query\": true, \"assistant_question\": null, \"change_summary\": [\"Added \\\"Complete Genome\\\" to levels\", \"Added \\\"klebsiella pneumoniae\\\" to organism_terms\"]}",
+        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [\"Complete Genome\"], \"min_reference_score\": 0, \"human_host_only\": false, \"symptoms\": [], \"organism_terms\": [\"klebsiella pneumoniae\"], \"max_results\": 100}, \"should_query\": true, \"assistant_question\": null, \"change_summary\": [\"Set levels to Complete Genome\", \"Set organism_terms to klebsiella pneumoniae\"]}",
         "passed": true,
         "mismatches": {}
       },
@@ -1194,11 +1194,11 @@
         },
         "changes": [
           "Set human_host_only to true.",
-          "Added \"cough\" to symptoms.",
+          "Added cough to symptoms.",
           "Set max_results to 200."
         ],
         "question": null,
-        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": true, \"symptoms\": [\"cough\"], \"organism_terms\": [], \"max_results\": 200}, \"should_query\": true, \"assistant_question\": null, \"change_summary\": [\"Set human_host_only to true.\", \"Added \\\"cough\\\" to symptoms.\", \"Set max_results to 200.\"]}",
+        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": true, \"symptoms\": [\"cough\"], \"organism_terms\": [], \"max_results\": 200}, \"should_query\": true, \"assistant_question\": null, \"change_summary\": [\"Set human_host_only to true.\", \"Added cough to symptoms.\", \"Set max_results to 200.\"]}",
         "passed": true,
         "mismatches": {}
       },
@@ -1289,8 +1289,8 @@
           "max_results": 100
         },
         "changes": [],
-        "question": "I can only filter for human symptoms. Would you like to search for bacteria that can infect both cats and humans?",
-        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": false, \"symptoms\": [], \"organism_terms\": [], \"max_results\": 100}, \"should_query\": false, \"assistant_question\": \"I can only filter for human symptoms. Would you like to search for bacteria that can infect both cats and humans?\", \"change_summary\": []}",
+        "question": "I can only search for human symptoms. Would you like to find bacteria that cause sneezing in humans, or bacteria that can infect both cats and humans?",
+        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": false, \"symptoms\": [], \"organism_terms\": [], \"max_results\": 100}, \"should_query\": false, \"assistant_question\": \"I can only search for human symptoms. Would you like to find bacteria that cause sneezing in humans, or bacteria that can infect both cats and humans?\", \"change_summary\": []}",
         "passed": true,
         "mismatches": {}
       }
@@ -1364,8 +1364,8 @@
           "max_results": 100
         },
         "changes": [],
-        "question": "Pneumonia in goats is not a human symptom. Do you want to find organisms that cause pneumonia in goats and also infect humans?",
-        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": false, \"symptoms\": [], \"organism_terms\": [], \"max_results\": 100}, \"should_query\": false, \"assistant_question\": \"Pneumonia in goats is not a human symptom. Do you want to find organisms that cause pneumonia in goats and also infect humans?\", \"change_summary\": []}",
+        "question": "I cannot filter by animal symptoms. Do you want to find organisms that cause pneumonia in humans and also infect goats?",
+        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": false, \"symptoms\": [], \"organism_terms\": [], \"max_results\": 100}, \"should_query\": false, \"assistant_question\": \"I cannot filter by animal symptoms. Do you want to find organisms that cause pneumonia in humans and also infect goats?\", \"change_summary\": []}",
         "passed": true,
         "mismatches": {}
       }
@@ -1439,8 +1439,8 @@
           "max_results": 100
         },
         "changes": [],
-        "question": "I can only filter for human symptoms. Do you want to find pathogens that cause fever in humans and are also known to infect horses?",
-        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": false, \"symptoms\": [], \"organism_terms\": [], \"max_results\": 100}, \"should_query\": false, \"assistant_question\": \"I can only filter for human symptoms. Do you want to find pathogens that cause fever in humans and are also known to infect horses?\", \"change_summary\": []}",
+        "question": "I can only filter for human symptoms. Do you want to find pathogens that cause fever in humans and also infect horses?",
+        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": false, \"symptoms\": [], \"organism_terms\": [], \"max_results\": 100}, \"should_query\": false, \"assistant_question\": \"I can only filter for human symptoms. Do you want to find pathogens that cause fever in humans and also infect horses?\", \"change_summary\": []}",
         "passed": true,
         "mismatches": {}
       }

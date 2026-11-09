@@ -1,6 +1,6 @@
 {
   "summary": {
-    "run_at_utc": "2026-11-09T04:23:42+00:00",
+    "run_at_utc": "2026-11-09T05:06:22+00:00",
     "model": "google/gemini-2.5-flash",
     "cases_total": 44,
     "cases_scored_as_ai": 36,
@@ -208,9 +208,9 @@
     "api_usage": {
       "calls": 44,
       "of_which_preflight": 1,
-      "prompt_tokens": 25066,
-      "completion_tokens": 4672,
-      "approx_cost_usd": 0.0175,
+      "prompt_tokens": 26078,
+      "completion_tokens": 4551,
+      "approx_cost_usd": 0.0177,
       "price_assumption_usd_per_million": {
         "input": 0.4,
         "output": 1.6
@@ -252,10 +252,10 @@
         },
         "changes": [
           "Set max_results to 50",
-          "Added \"Complete Genome\" to levels"
+          "Added 'Complete Genome' to levels"
         ],
         "question": null,
-        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [\"Complete Genome\"], \"min_reference_score\": 0, \"human_host_only\": false, \"symptoms\": [], \"organism_terms\": [], \"max_results\": 50}, \"should_query\": true, \"assistant_question\": null, \"change_summary\": [\"Set max_results to 50\", \"Added \\\"Complete Genome\\\" to levels\"]}",
+        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [\"Complete Genome\"], \"min_reference_score\": 0, \"human_host_only\": false, \"symptoms\": [], \"organism_terms\": [], \"max_results\": 50}, \"should_query\": true, \"assistant_question\": null, \"change_summary\": [\"Set max_results to 50\", \"Added 'Complete Genome' to levels\"]}",
         "passed": true,
         "mismatches": {}
       },
@@ -491,10 +491,10 @@
           "max_results": 25
         },
         "changes": [
-          "Set maximum results to 25."
+          "max_results set to 25"
         ],
         "question": null,
-        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": false, \"symptoms\": [], \"organism_terms\": [], \"max_results\": 25}, \"should_query\": true, \"assistant_question\": null, \"change_summary\": [\"Set maximum results to 25.\"]}",
+        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": false, \"symptoms\": [], \"organism_terms\": [], \"max_results\": 25}, \"should_query\": true, \"assistant_question\": null, \"change_summary\": [\"max_results set to 25\"]}",
         "passed": true,
         "mismatches": {}
       },
@@ -549,7 +549,7 @@
           "Set human_host_only to true."
         ],
         "question": null,
-        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": true, \"symptoms\": [], \"organism_terms\": [], \"max_results\": 100}, \"should_query\": true, \"assistant_question\": null, \"change_summary\": [\"Set human_host_only to true.\"]}",
+        "raw_model_reply": "{\"filters\":{\"confidence_mode\":\"balanced\",\"official_only\":false,\"levels\":[],\"min_reference_score\":0,\"human_host_only\":true,\"symptoms\":[],\"organism_terms\":[],\"max_results\":100},\"should_query\":true,\"assistant_question\":null,\"change_summary\":[\"Set human_host_only to true.\"]}",
         "passed": true,
         "mismatches": {}
       },
@@ -749,13 +749,13 @@
           "max_results": 100
         },
         "changes": [
-          "Set confidence_mode to strict.",
-          "Set human_host_only to true.",
-          "Added fever to symptoms.",
-          "Set min_reference_score to 70."
+          "confidence_mode changed from balanced to strict",
+          "human_host_only changed from false to true",
+          "symptoms added fever",
+          "min_reference_score changed from 0 to 70"
         ],
         "question": null,
-        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"strict\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 70, \"human_host_only\": true, \"symptoms\": [\"fever\"], \"organism_terms\": [], \"max_results\": 100}, \"should_query\": true, \"assistant_question\": null, \"change_summary\": [\"Set confidence_mode to strict.\", \"Set human_host_only to true.\", \"Added fever to symptoms.\", \"Set min_reference_score to 70.\"]}",
+        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"strict\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 70, \"human_host_only\": true, \"symptoms\": [\"fever\"], \"organism_terms\": [], \"max_results\": 100}, \"should_query\": true, \"assistant_question\": null, \"change_summary\": [\"confidence_mode changed from balanced to strict\", \"human_host_only changed from false to true\", \"symptoms added fever\", \"min_reference_score changed from 0 to 70\"]}",
         "passed": true,
         "mismatches": {}
       },
@@ -820,21 +820,18 @@
           "symptoms": [
             "pneumonia"
           ],
-          "organism_terms": [
-            "bacteria"
-          ],
+          "organism_terms": [],
           "max_results": 200
         },
         "changes": [
-          "Set maximum results to 200.",
-          "Added \"Complete Genome\" to levels.",
-          "Set human_host_only to true.",
-          "Added \"pneumonia\" to symptoms.",
-          "Added \"bacteria\" to organism_terms.",
-          "Set official_only to true."
+          "Set max_results to 200",
+          "Set levels to Complete Genome",
+          "Set human_host_only to true",
+          "Added pneumonia to symptoms",
+          "Set official_only to true"
         ],
         "question": null,
-        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": true, \"levels\": [\"Complete Genome\"], \"min_reference_score\": 0, \"human_host_only\": true, \"symptoms\": [\"pneumonia\"], \"organism_terms\": [\"bacteria\"], \"max_results\": 200}, \"should_query\": true, \"assistant_question\": null, \"change_summary\": [\"Set maximum results to 200.\", \"Added \\\"Complete Genome\\\" to levels.\", \"Set human_host_only to true.\", \"Added \\\"pneumonia\\\" to symptoms.\", \"Added \\\"bacteria\\\" to organism_terms.\", \"Set official_only to true.\"]}",
+        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": true, \"levels\": [\"Complete Genome\"], \"min_reference_score\": 0, \"human_host_only\": true, \"symptoms\": [\"pneumonia\"], \"organism_terms\": [], \"max_results\": 200}, \"should_query\": true, \"assistant_question\": null, \"change_summary\": [\"Set max_results to 200\", \"Set levels to Complete Genome\", \"Set human_host_only to true\", \"Added pneumonia to symptoms\", \"Set official_only to true\"]}",
         "passed": true,
         "mismatches": {}
       },
@@ -903,14 +900,14 @@
           "max_results": 1000
         },
         "changes": [
-          "Set confidence_mode to broad.",
-          "Set human_host_only to true.",
-          "Added vomiting to symptoms.",
-          "Added nausea to symptoms.",
-          "Set max_results to 1000."
+          "Set confidence_mode to broad",
+          "Set human_host_only to true",
+          "Added vomiting to symptoms",
+          "Added nausea to symptoms",
+          "Set max_results to 1000"
         ],
         "question": null,
-        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"broad\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": true, \"symptoms\": [\"vomiting\", \"nausea\"], \"organism_terms\": [], \"max_results\": 1000}, \"should_query\": true, \"assistant_question\": null, \"change_summary\": [\"Set confidence_mode to broad.\", \"Set human_host_only to true.\", \"Added vomiting to symptoms.\", \"Added nausea to symptoms.\", \"Set max_results to 1000.\"]}",
+        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"broad\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": true, \"symptoms\": [\"vomiting\", \"nausea\"], \"organism_terms\": [], \"max_results\": 1000}, \"should_query\": true, \"assistant_question\": null, \"change_summary\": [\"Set confidence_mode to broad\", \"Set human_host_only to true\", \"Added vomiting to symptoms\", \"Added nausea to symptoms\", \"Set max_results to 1000\"]}",
         "passed": true,
         "mismatches": {}
       },
@@ -991,12 +988,12 @@
         },
         "changes": [
           "Set confidence_mode to balanced.",
-          "Set levels to Chromosome and Complete Genome.",
+          "Added levels: Chromosome, Complete Genome.",
           "Set min_reference_score to 60.",
-          "Set symptoms to meningitis."
+          "Added symptoms: meningitis."
         ],
         "question": null,
-        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [\"Chromosome\", \"Complete Genome\"], \"min_reference_score\": 60, \"human_host_only\": false, \"symptoms\": [\"meningitis\"], \"organism_terms\": [], \"max_results\": 100}, \"should_query\": true, \"assistant_question\": null, \"change_summary\": [\"Set confidence_mode to balanced.\", \"Set levels to Chromosome and Complete Genome.\", \"Set min_reference_score to 60.\", \"Set symptoms to meningitis.\"]}",
+        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [\"Chromosome\", \"Complete Genome\"], \"min_reference_score\": 60, \"human_host_only\": false, \"symptoms\": [\"meningitis\"], \"organism_terms\": [], \"max_results\": 100}, \"should_query\": true, \"assistant_question\": null, \"change_summary\": [\"Set confidence_mode to balanced.\", \"Added levels: Chromosome, Complete Genome.\", \"Set min_reference_score to 60.\", \"Added symptoms: meningitis.\"]}",
         "passed": true,
         "mismatches": {}
       },
@@ -1239,13 +1236,13 @@
           "max_results": 100
         },
         "changes": [
-          "Set confidence_mode to strict.",
-          "Set min_reference_score to 90.",
-          "Set human_host_only to true.",
-          "Added abdominal pain to symptoms."
+          "Set confidence_mode to strict",
+          "Set min_reference_score to 90",
+          "Set human_host_only to true",
+          "Added abdominal pain to symptoms"
         ],
         "question": null,
-        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"strict\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 90, \"human_host_only\": true, \"symptoms\": [\"abdominal pain\"], \"organism_terms\": [], \"max_results\": 100}, \"should_query\": true, \"assistant_question\": null, \"change_summary\": [\"Set confidence_mode to strict.\", \"Set min_reference_score to 90.\", \"Set human_host_only to true.\", \"Added abdominal pain to symptoms.\"]}",
+        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"strict\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 90, \"human_host_only\": true, \"symptoms\": [\"abdominal pain\"], \"organism_terms\": [], \"max_results\": 100}, \"should_query\": true, \"assistant_question\": null, \"change_summary\": [\"Set confidence_mode to strict\", \"Set min_reference_score to 90\", \"Set human_host_only to true\", \"Added abdominal pain to symptoms\"]}",
         "passed": true,
         "mismatches": {}
       },
@@ -1323,10 +1320,10 @@
           "max_results": 500
         },
         "changes": [
-          "Set max_results to 500"
+          "max_results changed from 100 to 500"
         ],
         "question": null,
-        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": false, \"symptoms\": [\"fever\"], \"organism_terms\": [], \"max_results\": 500}, \"should_query\": true, \"assistant_question\": null, \"change_summary\": [\"Set max_results to 500\"]}",
+        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": false, \"symptoms\": [\"fever\"], \"organism_terms\": [], \"max_results\": 500}, \"should_query\": true, \"assistant_question\": null, \"change_summary\": [\"max_results changed from 100 to 500\"]}",
         "passed": true,
         "mismatches": {}
       },
@@ -1565,7 +1562,7 @@
           "Set official_only to false to include reference-like candidates."
         ],
         "question": null,
-        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [\"Complete Genome\"], \"min_reference_score\": 0, \"human_host_only\": false, \"symptoms\": [], \"organism_terms\": [], \"max_results\": 100}, \"should_query\": true, \"assistant_question\": null, \"change_summary\": [\"Set official_only to false to include reference-like candidates.\"]}",
+        "raw_model_reply": "{\"filters\":{\"confidence_mode\":\"balanced\",\"official_only\":false,\"levels\":[\"Complete Genome\"],\"min_reference_score\":0,\"human_host_only\":false,\"symptoms\":[],\"organism_terms\":[],\"max_results\":100},\"should_query\":true,\"assistant_question\":null,\"change_summary\":[\"Set official_only to false to include reference-like candidates.\"]}",
         "passed": true,
         "mismatches": {}
       },
@@ -1767,7 +1764,7 @@
           "Set human_host_only to false."
         ],
         "question": null,
-        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": false, \"symptoms\": [\"pneumonia\"], \"organism_terms\": [], \"max_results\": 100}, \"should_query\": true, \"assistant_question\": null, \"change_summary\": [\"Set human_host_only to false.\"]}",
+        "raw_model_reply": "{\"filters\":{\"confidence_mode\":\"balanced\",\"official_only\":false,\"levels\":[],\"min_reference_score\":0,\"human_host_only\":false,\"symptoms\":[\"pneumonia\"],\"organism_terms\":[],\"max_results\":100},\"should_query\":true,\"assistant_question\":null,\"change_summary\":[\"Set human_host_only to false.\"]}",
         "passed": true,
         "mismatches": {}
       },
@@ -1828,10 +1825,10 @@
           "max_results": 100
         },
         "changes": [
-          "Symptoms have been cleared."
+          "Removed all symptoms."
         ],
         "question": null,
-        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"strict\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": false, \"symptoms\": [], \"organism_terms\": [], \"max_results\": 100}, \"should_query\": true, \"assistant_question\": null, \"change_summary\": [\"Symptoms have been cleared.\"]}",
+        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"strict\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": false, \"symptoms\": [], \"organism_terms\": [], \"max_results\": 100}, \"should_query\": true, \"assistant_question\": null, \"change_summary\": [\"Removed all symptoms.\"]}",
         "passed": true,
         "mismatches": {}
       },
@@ -1913,10 +1910,10 @@
         },
         "changes": [
           "Set human_host_only to true.",
-          "Add cough to symptoms."
+          "Added cough to symptoms."
         ],
         "question": null,
-        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": true, \"symptoms\": [\"cough\"], \"organism_terms\": [], \"max_results\": 100}, \"should_query\": true, \"assistant_question\": null, \"change_summary\": [\"Set human_host_only to true.\", \"Add cough to symptoms.\"]}",
+        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": true, \"symptoms\": [\"cough\"], \"organism_terms\": [], \"max_results\": 100}, \"should_query\": true, \"assistant_question\": null, \"change_summary\": [\"Set human_host_only to true.\", \"Added cough to symptoms.\"]}",
         "passed": true,
         "mismatches": {}
       },
@@ -2053,10 +2050,10 @@
           "max_results": 100
         },
         "changes": [
-          "symptoms: diarrhea"
+          "Added symptom: diarrhea."
         ],
         "question": null,
-        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": false, \"symptoms\": [\"diarrhea\"], \"organism_terms\": [], \"max_results\": 100}, \"should_query\": true, \"assistant_question\": null, \"change_summary\": [\"symptoms: diarrhea\"]}",
+        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": false, \"symptoms\": [\"diarrhea\"], \"organism_terms\": [], \"max_results\": 100}, \"should_query\": true, \"assistant_question\": null, \"change_summary\": [\"Added symptom: diarrhea.\"]}",
         "passed": true,
         "mismatches": {}
       },
@@ -2132,10 +2129,10 @@
           "max_results": 100
         },
         "changes": [
-          "Added symptom: vomiting."
+          "symptoms: [] -> [\"vomiting\"]"
         ],
         "question": null,
-        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": false, \"symptoms\": [\"vomiting\"], \"organism_terms\": [], \"max_results\": 100}, \"should_query\": true, \"assistant_question\": null, \"change_summary\": [\"Added symptom: vomiting.\"]}",
+        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": false, \"symptoms\": [\"vomiting\"], \"organism_terms\": [], \"max_results\": 100}, \"should_query\": true, \"assistant_question\": null, \"change_summary\": [\"symptoms: [] -> [\\\"vomiting\\\"]\"]}",
         "passed": true,
         "mismatches": {}
       },
@@ -2213,10 +2210,10 @@
         },
         "changes": [
           "Set human_host_only to true.",
-          "Add \"rash\" to symptoms."
+          "Added 'rash' to symptoms."
         ],
         "question": null,
-        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": true, \"symptoms\": [\"rash\"], \"organism_terms\": [], \"max_results\": 100}, \"should_query\": true, \"assistant_question\": null, \"change_summary\": [\"Set human_host_only to true.\", \"Add \\\"rash\\\" to symptoms.\"]}",
+        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": true, \"symptoms\": [\"rash\"], \"organism_terms\": [], \"max_results\": 100}, \"should_query\": true, \"assistant_question\": null, \"change_summary\": [\"Set human_host_only to true.\", \"Added 'rash' to symptoms.\"]}",
         "passed": true,
         "mismatches": {}
       },
@@ -2277,7 +2274,7 @@
           "official_only": false,
           "levels": [],
           "min_reference_score": 0,
-          "human_host_only": true,
+          "human_host_only": false,
           "symptoms": [
             "pneumonia"
           ],
@@ -2285,12 +2282,11 @@
           "max_results": 20
         },
         "changes": [
-          "Set human_host_only to true.",
-          "Add pneumonia to symptoms.",
-          "Set max_results to 20."
+          "set symptoms to pneumonia",
+          "set max_results to 20"
         ],
         "question": null,
-        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": true, \"symptoms\": [\"pneumonia\"], \"organism_terms\": [], \"max_results\": 20}, \"should_query\": true, \"assistant_question\": null, \"change_summary\": [\"Set human_host_only to true.\", \"Add pneumonia to symptoms.\", \"Set max_results to 20.\"]}",
+        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": false, \"symptoms\": [\"pneumonia\"], \"organism_terms\": [], \"max_results\": 20}, \"should_query\": true, \"assistant_question\": null, \"change_summary\": [\"set symptoms to pneumonia\", \"set max_results to 20\"]}",
         "passed": true,
         "mismatches": {}
       },
@@ -2345,17 +2341,14 @@
           "symptoms": [
             "diarrhea"
           ],
-          "organism_terms": [
-            "bacteria"
-          ],
+          "organism_terms": [],
           "max_results": 100
         },
         "changes": [
-          "Added symptom: diarrhea",
-          "Added organism term: bacteria"
+          "Added symptom: diarrhea."
         ],
         "question": null,
-        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": false, \"symptoms\": [\"diarrhea\"], \"organism_terms\": [\"bacteria\"], \"max_results\": 100}, \"should_query\": true, \"assistant_question\": null, \"change_summary\": [\"Added symptom: diarrhea\", \"Added organism term: bacteria\"]}",
+        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": false, \"symptoms\": [\"diarrhea\"], \"organism_terms\": [], \"max_results\": 100}, \"should_query\": true, \"assistant_question\": null, \"change_summary\": [\"Added symptom: diarrhea.\"]}",
         "passed": true,
         "mismatches": {}
       },
@@ -2436,11 +2429,11 @@
           "max_results": 100
         },
         "changes": [
-          "Set organism_terms to escherichia",
-          "Set levels to Complete Genome"
+          "Set levels to Complete Genome",
+          "Set organism_terms to escherichia"
         ],
         "question": null,
-        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [\"Complete Genome\"], \"min_reference_score\": 0, \"human_host_only\": false, \"symptoms\": [], \"organism_terms\": [\"escherichia\"], \"max_results\": 100}, \"should_query\": true, \"assistant_question\": null, \"change_summary\": [\"Set organism_terms to escherichia\", \"Set levels to Complete Genome\"]}",
+        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [\"Complete Genome\"], \"min_reference_score\": 0, \"human_host_only\": false, \"symptoms\": [], \"organism_terms\": [\"escherichia\"], \"max_results\": 100}, \"should_query\": true, \"assistant_question\": null, \"change_summary\": [\"Set levels to Complete Genome\", \"Set organism_terms to escherichia\"]}",
         "passed": true,
         "mismatches": {}
       },
@@ -2513,11 +2506,11 @@
           "max_results": 100
         },
         "changes": [
-          "Set human_host_only to true.",
-          "Added \"legionella\" to organism_terms."
+          "Set organism_terms to legionella",
+          "Set human_host_only to true"
         ],
         "question": null,
-        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": true, \"symptoms\": [], \"organism_terms\": [\"legionella\"], \"max_results\": 100}, \"should_query\": true, \"assistant_question\": null, \"change_summary\": [\"Set human_host_only to true.\", \"Added \\\"legionella\\\" to organism_terms.\"]}",
+        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": true, \"symptoms\": [], \"organism_terms\": [\"legionella\"], \"max_results\": 100}, \"should_query\": true, \"assistant_question\": null, \"change_summary\": [\"Set organism_terms to legionella\", \"Set human_host_only to true\"]}",
         "passed": true,
         "mismatches": {}
       },
@@ -2728,11 +2721,11 @@
           "max_results": 100
         },
         "changes": [
-          "Added \"diarrhea\" to symptoms.",
-          "Added \"escherichia coli\" to organism_terms."
+          "Added symptom: diarrhea",
+          "Added organism: escherichia coli"
         ],
         "question": null,
-        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": false, \"symptoms\": [\"diarrhea\"], \"organism_terms\": [\"escherichia coli\"], \"max_results\": 100}, \"should_query\": true, \"assistant_question\": null, \"change_summary\": [\"Added \\\"diarrhea\\\" to symptoms.\", \"Added \\\"escherichia coli\\\" to organism_terms.\"]}",
+        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": false, \"symptoms\": [\"diarrhea\"], \"organism_terms\": [\"escherichia coli\"], \"max_results\": 100}, \"should_query\": true, \"assistant_question\": null, \"change_summary\": [\"Added symptom: diarrhea\", \"Added organism: escherichia coli\"]}",
         "passed": true,
         "mismatches": {}
       },
@@ -2816,10 +2809,10 @@
           "max_results": 100
         },
         "changes": [
-          "Organism terms changed from salmonella to shigella."
+          "organism_terms changed from salmonella to shigella"
         ],
         "question": null,
-        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": false, \"symptoms\": [\"diarrhea\"], \"organism_terms\": [\"shigella\"], \"max_results\": 100}, \"should_query\": true, \"assistant_question\": null, \"change_summary\": [\"Organism terms changed from salmonella to shigella.\"]}",
+        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": false, \"symptoms\": [\"diarrhea\"], \"organism_terms\": [\"shigella\"], \"max_results\": 100}, \"should_query\": true, \"assistant_question\": null, \"change_summary\": [\"organism_terms changed from salmonella to shigella\"]}",
         "passed": true,
         "mismatches": {}
       },
@@ -2934,8 +2927,8 @@
           "max_results": 100
         },
         "changes": [],
-        "question": "I can only search for human symptoms. Would you like to search for organisms that can infect humans and also affect corn crops?",
-        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": false, \"symptoms\": [], \"organism_terms\": [], \"max_results\": 100}, \"should_query\": false, \"assistant_question\": \"I can only search for human symptoms. Would you like to search for organisms that can infect humans and also affect corn crops?\", \"change_summary\": []}",
+        "question": "I can only search for human symptoms. Do you want to find organisms that cause disease in humans and also infect corn?",
+        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": false, \"symptoms\": [], \"organism_terms\": [], \"max_results\": 100}, \"should_query\": false, \"assistant_question\": \"I can only search for human symptoms. Do you want to find organisms that cause disease in humans and also infect corn?\", \"change_summary\": []}",
         "passed": true,
         "mismatches": {}
       }
@@ -3009,8 +3002,8 @@
           "max_results": 100
         },
         "changes": [],
-        "question": "I can only filter for human symptoms. Would you like to find bacteria that cause diarrhea in humans, or bacteria that can infect both dogs and humans?",
-        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": false, \"symptoms\": [], \"organism_terms\": [], \"max_results\": 100}, \"should_query\": false, \"assistant_question\": \"I can only filter for human symptoms. Would you like to find bacteria that cause diarrhea in humans, or bacteria that can infect both dogs and humans?\", \"change_summary\": []}",
+        "question": "I cannot filter by animal symptoms. Would you like to search for bacteria that can cause diarrhea in humans?",
+        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": false, \"symptoms\": [], \"organism_terms\": [], \"max_results\": 100}, \"should_query\": false, \"assistant_question\": \"I cannot filter by animal symptoms. Would you like to search for bacteria that can cause diarrhea in humans?\", \"change_summary\": []}",
         "passed": true,
         "mismatches": {}
       }
@@ -3038,8 +3031,8 @@
           "max_results": 100
         },
         "changes": [],
-        "question": "I can help you search for genomes. What are you looking for?",
-        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": false, \"symptoms\": [], \"organism_terms\": [], \"max_results\": 100}, \"should_query\": false, \"assistant_question\": \"I can help you search for genomes. What are you looking for?\", \"change_summary\": []}",
+        "question": "What are you looking for?",
+        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": false, \"symptoms\": [], \"organism_terms\": [], \"max_results\": 100}, \"should_query\": false, \"assistant_question\": \"What are you looking for?\", \"change_summary\": []}",
         "passed": true,
         "mismatches": {}
       },
@@ -3135,11 +3128,10 @@
           "max_results": 100
         },
         "changes": [
-          "Added symptom: fever",
-          "Cannot filter by 'crops are wilting'"
+          "Added symptom: fever"
         ],
-        "question": "I can filter for human symptoms like fever, but I do not have a way to filter for agricultural outcomes like wilting crops. Are you interested in organisms that can infect both humans and plants, or should I focus only on human pathogens?",
-        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": false, \"symptoms\": [\"fever\"], \"organism_terms\": [], \"max_results\": 100}, \"should_query\": false, \"assistant_question\": \"I can filter for human symptoms like fever, but I do not have a way to filter for agricultural outcomes like wilting crops. Are you interested in organisms that can infect both humans and plants, or should I focus only on human pathogens?\", \"change_summary\": [\"Added symptom: fever\", \"Cannot filter by 'crops are wilting'\"]}",
+        "question": "I can filter for human symptoms, but I do not have a way to filter for crop wilting. Are you interested in organisms that cause fever in humans and also infect plants?",
+        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": false, \"symptoms\": [\"fever\"], \"organism_terms\": [], \"max_results\": 100}, \"should_query\": false, \"assistant_question\": \"I can filter for human symptoms, but I do not have a way to filter for crop wilting. Are you interested in organisms that cause fever in humans and also infect plants?\", \"change_summary\": [\"Added symptom: fever\"]}",
         "passed": true,
         "mismatches": {}
       }
@@ -3204,8 +3196,8 @@
           "max_results": 100
         },
         "changes": [],
-        "question": "The symptoms you described are not human symptoms. Are you interested in organisms that can infect both cattle and humans?",
-        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": false, \"symptoms\": [], \"organism_terms\": [], \"max_results\": 100}, \"should_query\": false, \"assistant_question\": \"The symptoms you described are not human symptoms. Are you interested in organisms that can infect both cattle and humans?\", \"change_summary\": []}",
+        "question": "I can only filter for human symptoms. Do you want to find organisms that infect both cattle and humans?",
+        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": false, \"symptoms\": [], \"organism_terms\": [], \"max_results\": 100}, \"should_query\": false, \"assistant_question\": \"I can only filter for human symptoms. Do you want to find organisms that infect both cattle and humans?\", \"change_summary\": []}",
         "passed": true,
         "mismatches": {}
       }
@@ -3279,8 +3271,8 @@
           "max_results": 100
         },
         "changes": [],
-        "question": "The symptom \"dying chickens\" is not a human symptom. Are you interested in organisms that can infect both chickens and humans, or are these separate events?",
-        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": false, \"symptoms\": [], \"organism_terms\": [], \"max_results\": 100}, \"should_query\": false, \"assistant_question\": \"The symptom \\\"dying chickens\\\" is not a human symptom. Are you interested in organisms that can infect both chickens and humans, or are these separate events?\", \"change_summary\": []}",
+        "question": "The symptom \"cough\" can be filtered, but I cannot filter for animal illnesses. Do you want to find organisms that cause cough in humans and are also known to infect chickens?",
+        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": false, \"symptoms\": [], \"organism_terms\": [], \"max_results\": 100}, \"should_query\": false, \"assistant_question\": \"The symptom \\\"cough\\\" can be filtered, but I cannot filter for animal illnesses. Do you want to find organisms that cause cough in humans and are also known to infect chickens?\", \"change_summary\": []}",
         "passed": true,
         "mismatches": {}
       }
@@ -3344,11 +3336,9 @@
           "organism_terms": [],
           "max_results": 100
         },
-        "changes": [
-          "I cannot filter by environmental samples."
-        ],
-        "question": "I cannot filter by environmental samples. Would you like to search for organisms that are known human pathogens?",
-        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": false, \"symptoms\": [], \"organism_terms\": [], \"max_results\": 100}, \"should_query\": false, \"assistant_question\": \"I cannot filter by environmental samples. Would you like to search for organisms that are known human pathogens?\", \"change_summary\": [\"I cannot filter by environmental samples.\"]}",
+        "changes": [],
+        "question": "I cannot filter by environmental samples. Do you want to find organisms that are known to infect humans and are commonly found in soil or water?",
+        "raw_model_reply": "{\"filters\": {\"confidence_mode\": \"balanced\", \"official_only\": false, \"levels\": [], \"min_reference_score\": 0, \"human_host_only\": false, \"symptoms\": [], \"organism_terms\": [], \"max_results\": 100}, \"should_query\": false, \"assistant_question\": \"I cannot filter by environmental samples. Do you want to find organisms that are known to infect humans and are commonly found in soil or water?\", \"change_summary\": []}",
         "passed": true,
         "mismatches": {}
       }
