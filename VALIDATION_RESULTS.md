@@ -339,3 +339,26 @@ cd Backend
 uv sync --frozen
 DJANGO_SETTINGS_MODULE=config.django.test uv run python manage.py test
 ```
+
+---
+
+## References
+
+Verified online on 2026-11-09 (authors, year, venue and DOI).
+
+**Validation methods**
+- Yu, T. et al. (2018). Spider: A Large-Scale Human-Labeled Dataset for Complex and Cross-Domain Semantic Parsing and Text-to-SQL Task. *EMNLP 2018*, 3911–3921. https://doi.org/10.18653/v1/D18-1425 (scoring plans against hand-written right answers)
+- Li, J. et al. (2023). Can LLM Already Serve as A Database Interface? A BIg Bench for Large-Scale Database Grounded Text-to-SQLs (BIRD). *NeurIPS 2023*. https://arxiv.org/abs/2305.03111 (execution accuracy: the planned next step)
+- Manning, C. D., Raghavan, P., & Schütze, H. (2008). *Introduction to Information Retrieval*. Cambridge University Press. https://nlp.stanford.edu/IR-book/ (Recall@N)
+- Wilson, E. B. (1927). Probable inference, the law of succession, and statistical inference. *JASA*, 22(158), 209–212. https://doi.org/10.1080/01621459.1927.10502953 (confidence interval)
+- Bartlett, A., Padfield, D., Lear, L., Bendall, R., & Vos, M. (2022). A comprehensive list of bacterial pathogens infecting humans. *Microbiology*, 168(12), 001269. https://pubmed.ncbi.nlm.nih.gov/36748702/ (answer key)
+- Janssens, Y. et al. (2018). Disbiome database: linking the microbiome to disease. *BMC Microbiology*, 18, 50. https://doi.org/10.1186/s12866-018-1197-5 (label check)
+- Yao, G. et al. (2020). MicroPhenoDB associates metagenomic data with pathogenic microbes, microbial core genes, and human disease phenotypes. *Genomics, Proteomics & Bioinformatics*, 18(6), 760–772. https://doi.org/10.1016/j.gpb.2020.11.001 (planned label check)
+
+**Data and knowledge sources**
+- NCBI Pathogen Detection isolates browser: https://www.ncbi.nlm.nih.gov/pathogens/isolates (genome metadata)
+- NCBI RefSeq assembly reports: https://ftp.ncbi.nlm.nih.gov/genomes/ASSEMBLY_REPORTS/ (reference-genome flag)
+- O'Leary, N. A. et al. (2024). Exploring and retrieving sequence and metadata for species across the tree of life with NCBI Datasets. *Scientific Data*, 11, 732. https://doi.org/10.1038/s41597-024-03571-y
+- Schoch, C. L. et al. (2020). NCBI Taxonomy: a comprehensive update on curation, resources and tools. *Database*, baaa062. https://doi.org/10.1093/database/baaa062
+- Vrandečić, D., & Krötzsch, M. (2014). Wikidata: a free collaborative knowledgebase. *Communications of the ACM*, 57(10), 78–85. https://doi.org/10.1145/2629489
+- Schriml, L. M. et al. (2022). The Human Disease Ontology 2022 update. *Nucleic Acids Research*, 50(D1), D1255–D1261. https://doi.org/10.1093/nar/gkab1063
