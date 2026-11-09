@@ -145,3 +145,21 @@ class ValidationFindingFixTests(SimpleTestCase):
         from apps.metadata_filter.domain.services import clean_organism_terms
 
         self.assertEqual(clean_organism_terms(["Bacteria", "pathogens", "Legionella", "legionella"]), ["legionella"])
+
+    def test_reply_does_not_mention_dropped_generic_organism_terms(self):
+        import json as _json
+        from types import SimpleNamespace
+
+        plan = {
+            "filters": {**DEFAULT_FILTERS, "levels": ["Complete Genome"], "symptoms": ["pneumonia"], "organism_terms": ["bacteria"]},
+            "should_query": True,
+            "assistant_question": None,
+            "change_summary": ["Added 'Complete Genome' to levels.", "Added 'pneumonia' to symptoms.", "Added 'bacteria' to organism_terms."],
+        }
+        response = SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=_json.dumps(plan)))])
+        with patch("apps.metadata_filter.domain.services.OpenAI") as client:
+            client.return_value.chat.completions.create.return_value = response
+            filters, changes, question = LLMFilterPlanner.plan({}, "Complete genomes of bacteria linked to pneumonia")
+        self.assertEqual(filters["organism_terms"], [])
+        self.assertEqual(changes, ["Added 'Complete Genome' to levels.", "Added 'pneumonia' to symptoms."])
+        self.assertIsNone(question)

@@ -313,9 +313,15 @@ Illness in pets, livestock, fish, birds or other animals is not a human symptom:
         plan = json.loads(response.choices[0].message.content)
         filters = {**DEFAULT_FILTERS, **plan["filters"]}
         filters["symptoms"] = normalize_symptoms(filters["symptoms"])
+        dropped = {str(t).casefold().strip() for t in filters["organism_terms"]} - set(clean_organism_terms(filters["organism_terms"]))
         filters["organism_terms"] = clean_organism_terms(filters["organism_terms"])
         question = plan["assistant_question"] if not plan["should_query"] else None
-        return filters, plan["change_summary"], question
+        # Keep the reply honest: drop the model's notes about organism terms we removed above.
+        changes = [
+            change for change in plan["change_summary"]
+            if not any(re.search(rf"\b{re.escape(term)}\b", change.casefold()) for term in dropped)
+        ]
+        return filters, changes, question
 
     @classmethod
     def plan_with_fallback(cls, current: dict, message: str) -> tuple[dict, list[str], str | None, str]:
@@ -530,7 +536,7 @@ class MetadataChatService:
                 "broad": "exact, related symptom, related disease, and lower-priority genus evidence for maximum recall",
             }[filters["confidence_mode"]]
             reply = (
-                f"Applied: **{'; '.join(changes) or 'updated conversational filters'}**.\n\n"
+                f"Applied: **{'; '.join(change.strip().rstrip('.') for change in changes) or 'updated conversational filters'}**.\n\n"
                 f"Found **{count:,}** matching assemblies in **{elapsed:.1f} ms**; showing up to {filters['max_results']:,}.\n\n"
                 f"Evidence behavior: **{filters['confidence_mode']}** — {expansion_note}.\n\n"
                 f"{preview}\n\nUse **Download CSV** for the ranked accession list, or tell me what to narrow next."
