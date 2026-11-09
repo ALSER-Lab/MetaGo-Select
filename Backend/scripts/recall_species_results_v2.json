@@ -52,12 +52,32 @@
       }
     }
   },
+  "summary_full_library": {
+    "strict": {
+      "kept": 30,
+      "expected": 45,
+      "kept_recall": 0.667,
+      "median_share_of_catalog": 0.0001
+    },
+    "balanced": {
+      "kept": 39,
+      "expected": 45,
+      "kept_recall": 0.867,
+      "median_share_of_catalog": 0.6083
+    },
+    "broad": {
+      "kept": 40,
+      "expected": 45,
+      "kept_recall": 0.889,
+      "median_share_of_catalog": 0.7726
+    }
+  },
   "results": [
     {
       "symptom": "pneumonia",
       "mode": "strict",
       "matches": 994,
-      "query_ms": 88,
+      "query_ms": 116,
       "expected_in_catalog": [
         "Streptococcus pneumoniae",
         "Klebsiella pneumoniae",
@@ -100,6 +120,20 @@
           ],
           "recall": 1.0
         }
+      },
+      "full_library": {
+        "genomes": 994,
+        "share_of_catalog": 0.0005,
+        "kept": [
+          "Streptococcus pneumoniae",
+          "Klebsiella pneumoniae",
+          "Haemophilus influenzae",
+          "Legionella pneumophila",
+          "Staphylococcus aureus",
+          "Pseudomonas aeruginosa",
+          "Acinetobacter baumannii"
+        ],
+        "kept_recall": 1.0
       },
       "top10_species": [
         [
@@ -148,7 +182,7 @@
       "symptom": "pneumonia",
       "mode": "balanced",
       "matches": 1100462,
-      "query_ms": 151,
+      "query_ms": 143,
       "expected_in_catalog": [
         "Streptococcus pneumoniae",
         "Klebsiella pneumoniae",
@@ -191,6 +225,20 @@
           ],
           "recall": 1.0
         }
+      },
+      "full_library": {
+        "genomes": 1100462,
+        "share_of_catalog": 0.5309,
+        "kept": [
+          "Streptococcus pneumoniae",
+          "Klebsiella pneumoniae",
+          "Haemophilus influenzae",
+          "Legionella pneumophila",
+          "Staphylococcus aureus",
+          "Pseudomonas aeruginosa",
+          "Acinetobacter baumannii"
+        ],
+        "kept_recall": 1.0
       },
       "top10_species": [
         [
@@ -239,7 +287,7 @@
       "symptom": "pneumonia",
       "mode": "broad",
       "matches": 1101855,
-      "query_ms": 144,
+      "query_ms": 119,
       "expected_in_catalog": [
         "Streptococcus pneumoniae",
         "Klebsiella pneumoniae",
@@ -282,6 +330,20 @@
           ],
           "recall": 1.0
         }
+      },
+      "full_library": {
+        "genomes": 1101855,
+        "share_of_catalog": 0.5315,
+        "kept": [
+          "Streptococcus pneumoniae",
+          "Klebsiella pneumoniae",
+          "Haemophilus influenzae",
+          "Legionella pneumophila",
+          "Staphylococcus aureus",
+          "Pseudomonas aeruginosa",
+          "Acinetobacter baumannii"
+        ],
+        "kept_recall": 1.0
       },
       "top10_species": [
         [
@@ -330,7 +392,7 @@
       "symptom": "diarrhea",
       "mode": "strict",
       "matches": 1289,
-      "query_ms": 74,
+      "query_ms": 135,
       "expected_in_catalog": [
         "Campylobacter jejuni",
         "Salmonella enterica",
@@ -378,6 +440,21 @@
           ],
           "recall": 0.889
         }
+      },
+      "full_library": {
+        "genomes": 1289,
+        "share_of_catalog": 0.0006,
+        "kept": [
+          "Campylobacter jejuni",
+          "Salmonella enterica",
+          "Shigella sonnei",
+          "Shigella flexneri",
+          "Escherichia coli",
+          "Clostridioides difficile",
+          "Vibrio cholerae",
+          "Vibrio parahaemolyticus"
+        ],
+        "kept_recall": 0.889
       },
       "top10_species": [
         [
@@ -426,7 +503,7 @@
       "symptom": "diarrhea",
       "mode": "balanced",
       "matches": 1718834,
-      "query_ms": 187,
+      "query_ms": 185,
       "expected_in_catalog": [
         "Campylobacter jejuni",
         "Salmonella enterica",
@@ -474,6 +551,22 @@
           ],
           "recall": 0.889
         }
+      },
+      "full_library": {
+        "genomes": 1718834,
+        "share_of_catalog": 0.8292,
+        "kept": [
+          "Campylobacter jejuni",
+          "Salmonella enterica",
+          "Shigella sonnei",
+          "Shigella flexneri",
+          "Escherichia coli",
+          "Clostridioides difficile",
+          "Vibrio cholerae",
+          "Vibrio parahaemolyticus",
+          "Yersinia enterocolitica"
+        ],
+        "kept_recall": 1.0
       },
       "top10_species": [
         [
@@ -522,7 +615,7 @@
       "symptom": "diarrhea",
       "mode": "broad",
       "matches": 1723355,
-      "query_ms": 508,
+      "query_ms": 512,
       "expected_in_catalog": [
         "Campylobacter jejuni",
         "Salmonella enterica",
@@ -571,6 +664,22 @@
           "recall": 0.889
         }
       },
+      "full_library": {
+        "genomes": 1723355,
+        "share_of_catalog": 0.8313,
+        "kept": [
+          "Campylobacter jejuni",
+          "Salmonella enterica",
+          "Shigella sonnei",
+          "Shigella flexneri",
+          "Escherichia coli",
+          "Clostridioides difficile",
+          "Vibrio cholerae",
+          "Vibrio parahaemolyticus",
+          "Yersinia enterocolitica"
+        ],
+        "kept_recall": 1.0
+      },
       "top10_species": [
         [
           "Escherichia coli",
@@ -618,7 +727,7 @@
       "symptom": "meningitis",
       "mode": "strict",
       "matches": 386,
-      "query_ms": 68,
+      "query_ms": 66,
       "expected_in_catalog": [
         "Neisseria meningitidis",
         "Streptococcus pneumoniae",
@@ -658,6 +767,19 @@
           ],
           "recall": 1.0
         }
+      },
+      "full_library": {
+        "genomes": 386,
+        "share_of_catalog": 0.0002,
+        "kept": [
+          "Neisseria meningitidis",
+          "Streptococcus pneumoniae",
+          "Haemophilus influenzae",
+          "Listeria monocytogenes",
+          "Streptococcus agalactiae",
+          "Escherichia coli"
+        ],
+        "kept_recall": 1.0
       },
       "top10_species": [
         [
@@ -706,7 +828,7 @@
       "symptom": "meningitis",
       "mode": "balanced",
       "matches": 1601245,
-      "query_ms": 144,
+      "query_ms": 140,
       "expected_in_catalog": [
         "Neisseria meningitidis",
         "Streptococcus pneumoniae",
@@ -746,6 +868,19 @@
           ],
           "recall": 1.0
         }
+      },
+      "full_library": {
+        "genomes": 1601245,
+        "share_of_catalog": 0.7724,
+        "kept": [
+          "Neisseria meningitidis",
+          "Streptococcus pneumoniae",
+          "Haemophilus influenzae",
+          "Listeria monocytogenes",
+          "Streptococcus agalactiae",
+          "Escherichia coli"
+        ],
+        "kept_recall": 1.0
       },
       "top10_species": [
         [
@@ -794,7 +929,7 @@
       "symptom": "meningitis",
       "mode": "broad",
       "matches": 1601531,
-      "query_ms": 124,
+      "query_ms": 130,
       "expected_in_catalog": [
         "Neisseria meningitidis",
         "Streptococcus pneumoniae",
@@ -834,6 +969,19 @@
           ],
           "recall": 1.0
         }
+      },
+      "full_library": {
+        "genomes": 1601531,
+        "share_of_catalog": 0.7726,
+        "kept": [
+          "Neisseria meningitidis",
+          "Streptococcus pneumoniae",
+          "Haemophilus influenzae",
+          "Listeria monocytogenes",
+          "Streptococcus agalactiae",
+          "Escherichia coli"
+        ],
+        "kept_recall": 1.0
       },
       "top10_species": [
         [
@@ -882,7 +1030,7 @@
       "symptom": "cough",
       "mode": "strict",
       "matches": 24,
-      "query_ms": 70,
+      "query_ms": 66,
       "expected_in_catalog": [
         "Mycobacterium tuberculosis",
         "Streptococcus pneumoniae",
@@ -915,6 +1063,15 @@
           ],
           "recall": 0.5
         }
+      },
+      "full_library": {
+        "genomes": 24,
+        "share_of_catalog": 0.0,
+        "kept": [
+          "Haemophilus influenzae",
+          "Klebsiella pneumoniae"
+        ],
+        "kept_recall": 0.5
       },
       "top10_species": [
         [
@@ -963,7 +1120,7 @@
       "symptom": "cough",
       "mode": "balanced",
       "matches": 850323,
-      "query_ms": 238,
+      "query_ms": 223,
       "expected_in_catalog": [
         "Mycobacterium tuberculosis",
         "Streptococcus pneumoniae",
@@ -998,6 +1155,16 @@
           ],
           "recall": 0.75
         }
+      },
+      "full_library": {
+        "genomes": 850323,
+        "share_of_catalog": 0.4102,
+        "kept": [
+          "Mycobacterium tuberculosis",
+          "Haemophilus influenzae",
+          "Klebsiella pneumoniae"
+        ],
+        "kept_recall": 0.75
       },
       "top10_species": [
         [
@@ -1046,7 +1213,7 @@
       "symptom": "cough",
       "mode": "broad",
       "matches": 1701629,
-      "query_ms": 794,
+      "query_ms": 797,
       "expected_in_catalog": [
         "Mycobacterium tuberculosis",
         "Streptococcus pneumoniae",
@@ -1081,6 +1248,17 @@
           ],
           "recall": 0.75
         }
+      },
+      "full_library": {
+        "genomes": 1701629,
+        "share_of_catalog": 0.8209,
+        "kept": [
+          "Mycobacterium tuberculosis",
+          "Streptococcus pneumoniae",
+          "Haemophilus influenzae",
+          "Klebsiella pneumoniae"
+        ],
+        "kept_recall": 1.0
       },
       "top10_species": [
         [
@@ -1129,7 +1307,7 @@
       "symptom": "fever",
       "mode": "strict",
       "matches": 255,
-      "query_ms": 71,
+      "query_ms": 66,
       "expected_in_catalog": [
         "Salmonella enterica",
         "Streptococcus pyogenes",
@@ -1165,6 +1343,17 @@
           ],
           "recall": 1.0
         }
+      },
+      "full_library": {
+        "genomes": 255,
+        "share_of_catalog": 0.0001,
+        "kept": [
+          "Salmonella enterica",
+          "Streptococcus pyogenes",
+          "Neisseria meningitidis",
+          "Staphylococcus aureus"
+        ],
+        "kept_recall": 1.0
       },
       "top10_species": [
         [
@@ -1213,7 +1402,7 @@
       "symptom": "fever",
       "mode": "balanced",
       "matches": 1872088,
-      "query_ms": 199,
+      "query_ms": 189,
       "expected_in_catalog": [
         "Salmonella enterica",
         "Streptococcus pyogenes",
@@ -1249,6 +1438,17 @@
           ],
           "recall": 1.0
         }
+      },
+      "full_library": {
+        "genomes": 1872088,
+        "share_of_catalog": 0.9031,
+        "kept": [
+          "Salmonella enterica",
+          "Streptococcus pyogenes",
+          "Neisseria meningitidis",
+          "Staphylococcus aureus"
+        ],
+        "kept_recall": 1.0
       },
       "top10_species": [
         [
@@ -1297,7 +1497,7 @@
       "symptom": "fever",
       "mode": "broad",
       "matches": 1899780,
-      "query_ms": 395,
+      "query_ms": 385,
       "expected_in_catalog": [
         "Salmonella enterica",
         "Streptococcus pyogenes",
@@ -1333,6 +1533,17 @@
           ],
           "recall": 1.0
         }
+      },
+      "full_library": {
+        "genomes": 1899780,
+        "share_of_catalog": 0.9164,
+        "kept": [
+          "Salmonella enterica",
+          "Streptococcus pyogenes",
+          "Neisseria meningitidis",
+          "Staphylococcus aureus"
+        ],
+        "kept_recall": 1.0
       },
       "top10_species": [
         [
@@ -1381,7 +1592,7 @@
       "symptom": "vomiting",
       "mode": "strict",
       "matches": 11,
-      "query_ms": 69,
+      "query_ms": 68,
       "expected_in_catalog": [
         "Bacillus cereus",
         "Staphylococcus aureus",
@@ -1410,6 +1621,14 @@
           ],
           "recall": 0.167
         }
+      },
+      "full_library": {
+        "genomes": 11,
+        "share_of_catalog": 0.0,
+        "kept": [
+          "Bacillus cereus"
+        ],
+        "kept_recall": 0.167
       },
       "top10_species": [
         [
@@ -1442,7 +1661,7 @@
       "symptom": "vomiting",
       "mode": "balanced",
       "matches": 796106,
-      "query_ms": 211,
+      "query_ms": 206,
       "expected_in_catalog": [
         "Bacillus cereus",
         "Staphylococcus aureus",
@@ -1475,6 +1694,16 @@
           ],
           "recall": 0.5
         }
+      },
+      "full_library": {
+        "genomes": 796106,
+        "share_of_catalog": 0.384,
+        "kept": [
+          "Bacillus cereus",
+          "Staphylococcus aureus",
+          "Escherichia coli"
+        ],
+        "kept_recall": 0.5
       },
       "top10_species": [
         [
@@ -1523,7 +1752,7 @@
       "symptom": "vomiting",
       "mode": "broad",
       "matches": 965820,
-      "query_ms": 423,
+      "query_ms": 445,
       "expected_in_catalog": [
         "Bacillus cereus",
         "Staphylococcus aureus",
@@ -1556,6 +1785,16 @@
           ],
           "recall": 0.5
         }
+      },
+      "full_library": {
+        "genomes": 965820,
+        "share_of_catalog": 0.4659,
+        "kept": [
+          "Bacillus cereus",
+          "Staphylococcus aureus",
+          "Escherichia coli"
+        ],
+        "kept_recall": 0.5
       },
       "top10_species": [
         [
@@ -1639,6 +1878,15 @@
           "recall": 0.333
         }
       },
+      "full_library": {
+        "genomes": 7,
+        "share_of_catalog": 0.0,
+        "kept": [
+          "Yersinia enterocolitica",
+          "Escherichia coli"
+        ],
+        "kept_recall": 0.333
+      },
       "top10_species": [
         [
           "Neisseria gonorrhoeae",
@@ -1700,6 +1948,18 @@
           "recall": 0.833
         }
       },
+      "full_library": {
+        "genomes": 1260924,
+        "share_of_catalog": 0.6083,
+        "kept": [
+          "Campylobacter jejuni",
+          "Salmonella enterica",
+          "Yersinia enterocolitica",
+          "Shigella sonnei",
+          "Escherichia coli"
+        ],
+        "kept_recall": 0.833
+      },
       "top10_species": [
         [
           "Escherichia coli",
@@ -1747,7 +2007,7 @@
       "symptom": "abdominal pain",
       "mode": "broad",
       "matches": 1261768,
-      "query_ms": 130,
+      "query_ms": 131,
       "expected_in_catalog": [
         "Campylobacter jejuni",
         "Salmonella enterica",
@@ -1788,6 +2048,18 @@
           ],
           "recall": 0.833
         }
+      },
+      "full_library": {
+        "genomes": 1261768,
+        "share_of_catalog": 0.6087,
+        "kept": [
+          "Campylobacter jejuni",
+          "Salmonella enterica",
+          "Yersinia enterocolitica",
+          "Shigella sonnei",
+          "Escherichia coli"
+        ],
+        "kept_recall": 0.833
       },
       "top10_species": [
         [
@@ -1836,7 +2108,7 @@
       "symptom": "rash",
       "mode": "strict",
       "matches": 4,
-      "query_ms": 64,
+      "query_ms": 67,
       "expected_in_catalog": [
         "Streptococcus pyogenes",
         "Neisseria meningitidis",
@@ -1860,6 +2132,12 @@
           "recall": 0.0
         }
       },
+      "full_library": {
+        "genomes": 4,
+        "share_of_catalog": 0.0,
+        "kept": [],
+        "kept_recall": 0.0
+      },
       "top10_species": [
         [
           "Candidozyma auris",
@@ -1879,7 +2157,7 @@
       "symptom": "rash",
       "mode": "balanced",
       "matches": 796487,
-      "query_ms": 246,
+      "query_ms": 249,
       "expected_in_catalog": [
         "Streptococcus pyogenes",
         "Neisseria meningitidis",
@@ -1910,6 +2188,15 @@
           ],
           "recall": 0.667
         }
+      },
+      "full_library": {
+        "genomes": 796487,
+        "share_of_catalog": 0.3842,
+        "kept": [
+          "Streptococcus pyogenes",
+          "Neisseria meningitidis"
+        ],
+        "kept_recall": 0.667
       },
       "top10_species": [
         [
@@ -1946,7 +2233,7 @@
       "symptom": "rash",
       "mode": "broad",
       "matches": 802365,
-      "query_ms": 762,
+      "query_ms": 737,
       "expected_in_catalog": [
         "Streptococcus pyogenes",
         "Neisseria meningitidis",
@@ -1977,6 +2264,15 @@
           ],
           "recall": 0.667
         }
+      },
+      "full_library": {
+        "genomes": 802365,
+        "share_of_catalog": 0.3871,
+        "kept": [
+          "Streptococcus pyogenes",
+          "Neisseria meningitidis"
+        ],
+        "kept_recall": 0.667
       },
       "top10_species": [
         [

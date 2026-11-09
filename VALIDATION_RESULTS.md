@@ -29,6 +29,28 @@
 
 ---
 
+## Library size vs. right bacteria kept (search-mode trade-off)
+
+**Why this test:** MetaGo-Select's output is not an answer. It is a **smaller reference library** that a downstream genome matcher (for example Kraken 2) searches. What matters is how much smaller the library gets, and whether the right bacteria are still in it. A bacterium cut from the library can never be found downstream. Published work shows smaller, focused libraries matter for accuracy, not just speed: as RefSeq grew, fewer reads could be classified at species level (Nasko et al. 2018).
+
+**Method:** same 8 symptoms and 45 textbook-cause species as Recall@N, but scored on the **full exported library** (every matching genome, not the top N). `evaluate_species_recall.py` now reports this as `full_library` per symptom and mode (`recall_species_results_v2.json`). Run on the v2.1 database (after fixes).
+
+| Search setting | Median library size (share of 2,072,992) | Right species kept |
+| --- | --- | --- |
+| Strict | 0.01% | 30 / 45 (67%): too many cut |
+| Balanced | 61% | 39 / 45 (87%) |
+| Broad | 77% | 40 / 45 (89%) |
+| **Balanced + complete genomes** | **1.1%** | **39 / 45 (87%)** |
+| **Broad + complete genomes** | **1.2%** | **40 / 45 (89%)** |
+
+**What this shows**
+- **No mode alone gives a small *and* safe library.** Strict is tiny but cuts a third of the right species. Balanced and broad keep most of them but barely shrink the library, because species-level evidence pulls in every genome of a large species (for example about 600,000 *Salmonella*) when any of them mentions the symptom.
+- **Mode + "complete genomes only" is the sweet spot:** about 99% smaller, still keeping 87–89% of the right species.
+- **Product implication:** consider defaulting to complete genomes, or suggesting it when a library would exceed a size threshold. For a genome matcher, one or a few good genomes per species may also be enough. Choosing representatives per species is a natural next feature.
+- Only the AI-planner tests depend on the OpenRouter model. This test, Recall@N, the label checks and the NCBI check start from fixed search settings, so changing the model does not affect them.
+
+---
+
 ## After the fixes (before → after)
 
 Each fix targets a problem that a validation test found. Every check was then rerun.
@@ -354,6 +376,11 @@ Verified online on 2026-11-09 (authors, year, venue and DOI).
 - Bartlett, A., Padfield, D., Lear, L., Bendall, R., & Vos, M. (2022). A comprehensive list of bacterial pathogens infecting humans. *Microbiology*, 168(12), 001269. https://pubmed.ncbi.nlm.nih.gov/36748702/ (answer key)
 - Janssens, Y. et al. (2018). Disbiome database: linking the microbiome to disease. *BMC Microbiology*, 18, 50. https://doi.org/10.1186/s12866-018-1197-5 (label check)
 - Yao, G. et al. (2020). MicroPhenoDB associates metagenomic data with pathogenic microbes, microbial core genes, and human disease phenotypes. *Genomics, Proteomics & Bioinformatics*, 18(6), 760–772. https://doi.org/10.1016/j.gpb.2020.11.001 (planned label check)
+
+**Why the reference library matters**
+- Nasko, D. J., Koren, S., Phillippy, A. M., & Treangen, T. J. (2018). RefSeq database growth influences the accuracy of k-mer-based lowest common ancestor species identification. *Genome Biology*, 19, 165. https://doi.org/10.1186/s13059-018-1554-6
+- Breitwieser, F. P., Lu, J., & Salzberg, S. L. (2019). A review of methods and databases for metagenomic classification and assembly. *Briefings in Bioinformatics*, 20(4), 1125–1136. https://doi.org/10.1093/bib/bbx120
+- Wood, D. E., Lu, J., & Langmead, B. (2019). Improved metagenomic analysis with Kraken 2. *Genome Biology*, 20, 257. https://doi.org/10.1186/s13059-019-1891-0
 
 **Data and knowledge sources**
 - NCBI Pathogen Detection isolates browser: https://www.ncbi.nlm.nih.gov/pathogens/isolates (genome metadata)
