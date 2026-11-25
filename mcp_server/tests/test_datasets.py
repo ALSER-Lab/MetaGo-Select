@@ -148,3 +148,22 @@ def test_redirects_to_private_addresses_pages_and_big_files_are_refused(store, h
     for path in ("/go", "/page", "/big.csv"):
         with pytest.raises(UserError):
             datasets.add_dataset(store, https_site + path)
+
+
+def test_overview_describes_columns_once_and_counts_every_species(loaded):
+    result = datasets.overview(loaded)
+    level = result["columns"]["level"]
+    assert dict(level["common_values"])["Contig"] == 5  # 4 + 1 across both datasets
+    assert result["columns"]["xq"]["only_in"] == ["genomes"] and result["columns"]["xq"]["unclear_because"]
+    assert [d["ask_user_about"] != [] for d in result["datasets"]] == [True, False]
+    groups = {r[0]: r[1:] for r in result["groups"]["rows"]}
+    assert groups["Escherichia coli"] == [3, 1] and groups["Clostridium difficile"] == [1, 0]
+    assert result["groups"]["genomes_without_a_name"] == 1
+    assert set(datasets.overview(loaded, ["more"])["columns"]) == {"assembly", "organism", "level", "official", "score", "taxid"}
+    for bad in ((["nope"], ""), (None, "nope")):
+        with pytest.raises(UserError):
+            datasets.overview(loaded, *bad)
+
+
+def test_overview_with_no_data(store):
+    assert datasets.overview(store)["datasets"] == []

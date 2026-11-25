@@ -8,7 +8,7 @@ from pydantic import ValidationError
 
 from metago_mcp import datasets
 from metago_mcp.export import export_tiers
-from metago_mcp.ranking import Recipe, explain, rank
+from metago_mcp.ranking import Changes, Recipe, adjust, explain, load, rank
 from metago_mcp.store import UserError
 
 
@@ -155,3 +155,41 @@ def test_export_and_kraken_script(loaded, recipe, tmp_path):
         assert "tier1.unidentified" in searches[1].split("--unclassified-out")[1]  # round 2 reads only the leftovers
         assert ">s1|kraken:taxid|562" in text
         assert ("--paired" in searches[0]) == (index == 1)
+
+
+def test_saved_recipe_and_written_out_defaults_give_the_same_id(loaded, recipe):
+    first = run(loaded, recipe)["ranking_id"]
+    assert rank(loaded, load(loaded, first)[1])["ranking_id"] == first  # rerun from the saved file
+    spelled_out = [{**rule, "weight": 1} for rule in recipe["within_group"]]
+    assert run(loaded, recipe, within_group=spelled_out, rest_per_group=1, mode="priority")["ranking_id"] == first
+    assert run(loaded, recipe, within_group=[{**rule, "weight": 1.0} for rule in recipe["within_group"]])["ranking_id"] == first
+    assert run(loaded, recipe, within_group=[{**rule, "weight": 2} for rule in recipe["within_group"]])["ranking_id"] != first
+    assert len(list(loaded.config.rankings_dir.iterdir())) == 2
+
+
+def test_adjust_matches_rewriting_the_recipe_and_keeps_the_original(loaded, recipe):
+    first = run(loaded, recipe)
+    before = order(loaded, first)
+    moved = adjust(loaded, first["ranking_id"], Changes.model_validate({
+        "moves": [{"groups": ["klebsiella pneumoniae"], "to_tier": 1, "place": "start", "reason": "hospital patient", "basis": "user"}],
+        "per_group": {1: 1}, "rest_per_group": 2}))
+    rewritten = run(loaded, recipe, rest_per_group=2, tiers=[{**recipe["tiers"][0], "groups": ["Klebsiella pneumoniae", "Escherichia coli"], "per_group": 1}])
+    assert order(loaded, moved) == order(loaded, rewritten) and moved["changed_from"] == first["ranking_id"]
+    assert order(loaded, first) == before
+    why = explain(loaded, moved["ranking_id"], "GCA_000000005.1")
+    assert why["tier_reason"] == "hospital patient" and why["reason_comes_from"] == "user"
+    assert explain(loaded, moved["ranking_id"], "GCA_000000003.1")["reason_comes_from"] == "claude_knowledge"
+
+
+def test_adjust_to_everything_else_and_bad_changes(loaded, recipe):
+    tiers = [{**recipe["tiers"][0], "groups": ["Escherichia coli", "Salmonella enterica"]}]
+    first = run(loaded, recipe, tiers=tiers)["ranking_id"]
+    move = {"groups": ["Salmonella enterica"], "to_tier": 2, "reason": "unlikely here", "basis": "user"}
+    down = adjust(loaded, first, Changes.model_validate({"moves": [move]}))
+    assert {g: t for _, t, g in order(loaded, down)}["Salmonella enterica"] == 2 and down["genomes_ranked"] == 9
+    for bad in ({"moves": [{**move, "to_tier": 5}]}, {"moves": [{**move, "groups": tiers[0]["groups"]}]}, {"per_group": {2: 1}},
+                {"per_group": {1: 0}}, {"within_group": []}):
+        with pytest.raises(UserError):
+            adjust(loaded, first, Changes.model_validate(bad))
+    with pytest.raises(UserError):
+        adjust(loaded, "nope", Changes())

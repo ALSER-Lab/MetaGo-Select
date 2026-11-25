@@ -1,0 +1,1129 @@
+{
+ "totals": {
+  "original 8": {
+   "current": {
+    "10": [
+     21,
+     45
+    ],
+    "20": [
+     27,
+     45
+    ],
+    "50": [
+     32,
+     45
+    ],
+    "100": [
+     34,
+     45
+    ]
+   },
+   "formula": {
+    "10": [
+     31,
+     45
+    ],
+    "20": [
+     37,
+     45
+    ],
+    "50": [
+     38,
+     45
+    ],
+    "100": [
+     40,
+     45
+    ]
+   },
+   "claude": {
+    "10": [
+     41,
+     45
+    ],
+    "20": [
+     45,
+     45
+    ],
+    "50": [
+     45,
+     45
+    ],
+    "100": [
+     45,
+     45
+    ]
+   },
+   "claude_species_order": {
+    "10": [
+     41,
+     45
+    ],
+    "20": [
+     45,
+     45
+    ],
+    "50": [
+     45,
+     45
+    ],
+    "100": [
+     45,
+     45
+    ]
+   },
+   "formula_species_order": {
+    "10": [
+     31,
+     45
+    ],
+    "20": [
+     37,
+     45
+    ],
+    "50": [
+     38,
+     45
+    ],
+    "100": [
+     40,
+     45
+    ]
+   },
+   "current_species_order": {
+    "10": [
+     30,
+     45
+    ],
+    "20": [
+     36,
+     45
+    ],
+    "50": [
+     39,
+     45
+    ],
+    "100": [
+     39,
+     45
+    ]
+   }
+  },
+  "all 12": {
+   "current": {
+    "10": [
+     24,
+     68
+    ],
+    "20": [
+     31,
+     68
+    ],
+    "50": [
+     38,
+     68
+    ],
+    "100": [
+     40,
+     68
+    ]
+   },
+   "formula": {
+    "10": [
+     41,
+     68
+    ],
+    "20": [
+     48,
+     68
+    ],
+    "50": [
+     52,
+     68
+    ],
+    "100": [
+     55,
+     68
+    ]
+   },
+   "claude": {
+    "10": [
+     62,
+     68
+    ],
+    "20": [
+     66,
+     68
+    ],
+    "50": [
+     66,
+     68
+    ],
+    "100": [
+     68,
+     68
+    ]
+   },
+   "claude_species_order": {
+    "10": [
+     62,
+     68
+    ],
+    "20": [
+     67,
+     68
+    ],
+    "50": [
+     68,
+     68
+    ],
+    "100": [
+     68,
+     68
+    ]
+   },
+   "formula_species_order": {
+    "10": [
+     41,
+     68
+    ],
+    "20": [
+     48,
+     68
+    ],
+    "50": [
+     52,
+     68
+    ],
+    "100": [
+     55,
+     68
+    ]
+   },
+   "current_species_order": {
+    "10": [
+     35,
+     68
+    ],
+    "20": [
+     43,
+     68
+    ],
+    "50": [
+     46,
+     68
+    ],
+    "100": [
+     47,
+     68
+    ]
+   }
+  },
+  "new 4": {
+   "current": {
+    "10": [
+     3,
+     23
+    ],
+    "20": [
+     4,
+     23
+    ],
+    "50": [
+     6,
+     23
+    ],
+    "100": [
+     6,
+     23
+    ]
+   },
+   "formula": {
+    "10": [
+     10,
+     23
+    ],
+    "20": [
+     11,
+     23
+    ],
+    "50": [
+     14,
+     23
+    ],
+    "100": [
+     15,
+     23
+    ]
+   },
+   "claude": {
+    "10": [
+     21,
+     23
+    ],
+    "20": [
+     21,
+     23
+    ],
+    "50": [
+     21,
+     23
+    ],
+    "100": [
+     23,
+     23
+    ]
+   },
+   "claude_species_order": {
+    "10": [
+     21,
+     23
+    ],
+    "20": [
+     22,
+     23
+    ],
+    "50": [
+     23,
+     23
+    ],
+    "100": [
+     23,
+     23
+    ]
+   },
+   "formula_species_order": {
+    "10": [
+     10,
+     23
+    ],
+    "20": [
+     11,
+     23
+    ],
+    "50": [
+     14,
+     23
+    ],
+    "100": [
+     15,
+     23
+    ]
+   },
+   "current_species_order": {
+    "10": [
+     5,
+     23
+    ],
+    "20": [
+     7,
+     23
+    ],
+    "50": [
+     7,
+     23
+    ],
+    "100": [
+     8,
+     23
+    ]
+   }
+  }
+ },
+ "cases": [
+  {
+   "id": "pneumonia",
+   "set": "original 8",
+   "expected": [
+    "Streptococcus pneumoniae",
+    "Klebsiella pneumoniae",
+    "Haemophilus influenzae",
+    "Legionella pneumophila",
+    "Staphylococcus aureus",
+    "Pseudomonas aeruginosa",
+    "Acinetobacter baumannii"
+   ],
+   "not_in_catalog": [
+    "Mycoplasma pneumoniae"
+   ],
+   "turns": 7,
+   "claude_tier1": {
+    "species": 30,
+    "genomes": 146,
+    "found": [
+     "Streptococcus pneumoniae",
+     "Klebsiella pneumoniae",
+     "Haemophilus influenzae",
+     "Legionella pneumophila",
+     "Staphylococcus aureus",
+     "Pseudomonas aeruginosa",
+     "Acinetobacter baumannii"
+    ],
+    "missed": []
+   },
+   "found": {
+    "current": {
+     "10": 2,
+     "20": 3,
+     "50": 5,
+     "100": 5
+    },
+    "formula": {
+     "10": 5,
+     "20": 6,
+     "50": 7,
+     "100": 7
+    },
+    "claude": {
+     "10": 7,
+     "20": 7,
+     "50": 7,
+     "100": 7
+    },
+    "claude_species_order": {
+     "10": 7,
+     "20": 7,
+     "50": 7,
+     "100": 7
+    },
+    "formula_species_order": {
+     "10": 5,
+     "20": 6,
+     "50": 7,
+     "100": 7
+    },
+    "current_species_order": {
+     "10": 5,
+     "20": 6,
+     "50": 7,
+     "100": 7
+    }
+   }
+  },
+  {
+   "id": "diarrhea",
+   "set": "original 8",
+   "expected": [
+    "Campylobacter jejuni",
+    "Salmonella enterica",
+    "Shigella sonnei",
+    "Shigella flexneri",
+    "Escherichia coli",
+    "Clostridioides difficile",
+    "Vibrio cholerae",
+    "Vibrio parahaemolyticus",
+    "Yersinia enterocolitica"
+   ],
+   "not_in_catalog": [],
+   "turns": 19,
+   "claude_tier1": {
+    "species": 18,
+    "genomes": 252,
+    "found": [
+     "Campylobacter jejuni",
+     "Salmonella enterica",
+     "Shigella sonnei",
+     "Shigella flexneri",
+     "Escherichia coli",
+     "Clostridioides difficile",
+     "Vibrio cholerae",
+     "Vibrio parahaemolyticus",
+     "Yersinia enterocolitica"
+    ],
+    "missed": []
+   },
+   "found": {
+    "current": {
+     "10": 4,
+     "20": 5,
+     "50": 6,
+     "100": 7
+    },
+    "formula": {
+     "10": 7,
+     "20": 8,
+     "50": 8,
+     "100": 9
+    },
+    "claude": {
+     "10": 7,
+     "20": 9,
+     "50": 9,
+     "100": 9
+    },
+    "claude_species_order": {
+     "10": 7,
+     "20": 9,
+     "50": 9,
+     "100": 9
+    },
+    "formula_species_order": {
+     "10": 7,
+     "20": 8,
+     "50": 8,
+     "100": 9
+    },
+    "current_species_order": {
+     "10": 6,
+     "20": 8,
+     "50": 9,
+     "100": 9
+    }
+   }
+  },
+  {
+   "id": "meningitis",
+   "set": "original 8",
+   "expected": [
+    "Neisseria meningitidis",
+    "Streptococcus pneumoniae",
+    "Haemophilus influenzae",
+    "Listeria monocytogenes",
+    "Streptococcus agalactiae",
+    "Escherichia coli"
+   ],
+   "not_in_catalog": [],
+   "turns": 14,
+   "claude_tier1": {
+    "species": 21,
+    "genomes": 210,
+    "found": [
+     "Neisseria meningitidis",
+     "Streptococcus pneumoniae",
+     "Haemophilus influenzae",
+     "Listeria monocytogenes",
+     "Streptococcus agalactiae",
+     "Escherichia coli"
+    ],
+    "missed": []
+   },
+   "found": {
+    "current": {
+     "10": 2,
+     "20": 4,
+     "50": 6,
+     "100": 6
+    },
+    "formula": {
+     "10": 6,
+     "20": 6,
+     "50": 6,
+     "100": 6
+    },
+    "claude": {
+     "10": 6,
+     "20": 6,
+     "50": 6,
+     "100": 6
+    },
+    "claude_species_order": {
+     "10": 6,
+     "20": 6,
+     "50": 6,
+     "100": 6
+    },
+    "formula_species_order": {
+     "10": 6,
+     "20": 6,
+     "50": 6,
+     "100": 6
+    },
+    "current_species_order": {
+     "10": 4,
+     "20": 6,
+     "50": 6,
+     "100": 6
+    }
+   }
+  },
+  {
+   "id": "cough",
+   "set": "original 8",
+   "expected": [
+    "Mycobacterium tuberculosis",
+    "Streptococcus pneumoniae",
+    "Haemophilus influenzae",
+    "Klebsiella pneumoniae"
+   ],
+   "not_in_catalog": [
+    "Bordetella pertussis",
+    "Mycoplasma pneumoniae"
+   ],
+   "turns": 15,
+   "claude_tier1": {
+    "species": 18,
+    "genomes": 86,
+    "found": [
+     "Mycobacterium tuberculosis",
+     "Streptococcus pneumoniae",
+     "Haemophilus influenzae",
+     "Klebsiella pneumoniae"
+    ],
+    "missed": []
+   },
+   "found": {
+    "current": {
+     "10": 2,
+     "20": 3,
+     "50": 3,
+     "100": 3
+    },
+    "formula": {
+     "10": 2,
+     "20": 3,
+     "50": 3,
+     "100": 3
+    },
+    "claude": {
+     "10": 4,
+     "20": 4,
+     "50": 4,
+     "100": 4
+    },
+    "claude_species_order": {
+     "10": 4,
+     "20": 4,
+     "50": 4,
+     "100": 4
+    },
+    "formula_species_order": {
+     "10": 2,
+     "20": 3,
+     "50": 3,
+     "100": 3
+    },
+    "current_species_order": {
+     "10": 3,
+     "20": 3,
+     "50": 3,
+     "100": 3
+    }
+   }
+  },
+  {
+   "id": "fever",
+   "set": "original 8",
+   "expected": [
+    "Salmonella enterica",
+    "Streptococcus pyogenes",
+    "Neisseria meningitidis",
+    "Staphylococcus aureus"
+   ],
+   "not_in_catalog": [
+    "Brucella melitensis",
+    "Rickettsia rickettsii"
+   ],
+   "turns": 12,
+   "claude_tier1": {
+    "species": 36,
+    "genomes": 216,
+    "found": [
+     "Salmonella enterica",
+     "Streptococcus pyogenes",
+     "Neisseria meningitidis",
+     "Staphylococcus aureus"
+    ],
+    "missed": []
+   },
+   "found": {
+    "current": {
+     "10": 2,
+     "20": 2,
+     "50": 2,
+     "100": 3
+    },
+    "formula": {
+     "10": 2,
+     "20": 4,
+     "50": 4,
+     "100": 4
+    },
+    "claude": {
+     "10": 4,
+     "20": 4,
+     "50": 4,
+     "100": 4
+    },
+    "claude_species_order": {
+     "10": 4,
+     "20": 4,
+     "50": 4,
+     "100": 4
+    },
+    "formula_species_order": {
+     "10": 2,
+     "20": 4,
+     "50": 4,
+     "100": 4
+    },
+    "current_species_order": {
+     "10": 2,
+     "20": 3,
+     "50": 4,
+     "100": 4
+    }
+   }
+  },
+  {
+   "id": "vomiting",
+   "set": "original 8",
+   "expected": [
+    "Bacillus cereus",
+    "Staphylococcus aureus",
+    "Salmonella enterica",
+    "Vibrio parahaemolyticus",
+    "Clostridium perfringens",
+    "Escherichia coli"
+   ],
+   "not_in_catalog": [],
+   "turns": 15,
+   "claude_tier1": {
+    "species": 20,
+    "genomes": 100,
+    "found": [
+     "Bacillus cereus",
+     "Staphylococcus aureus",
+     "Salmonella enterica",
+     "Vibrio parahaemolyticus",
+     "Clostridium perfringens",
+     "Escherichia coli"
+    ],
+    "missed": []
+   },
+   "found": {
+    "current": {
+     "10": 3,
+     "20": 3,
+     "50": 3,
+     "100": 3
+    },
+    "formula": {
+     "10": 2,
+     "20": 3,
+     "50": 3,
+     "100": 3
+    },
+    "claude": {
+     "10": 4,
+     "20": 6,
+     "50": 6,
+     "100": 6
+    },
+    "claude_species_order": {
+     "10": 4,
+     "20": 6,
+     "50": 6,
+     "100": 6
+    },
+    "formula_species_order": {
+     "10": 2,
+     "20": 3,
+     "50": 3,
+     "100": 3
+    },
+    "current_species_order": {
+     "10": 3,
+     "20": 3,
+     "50": 3,
+     "100": 3
+    }
+   }
+  },
+  {
+   "id": "abdominal-pain",
+   "set": "original 8",
+   "expected": [
+    "Campylobacter jejuni",
+    "Salmonella enterica",
+    "Yersinia enterocolitica",
+    "Shigella sonnei",
+    "Escherichia coli",
+    "Clostridioides difficile"
+   ],
+   "not_in_catalog": [
+    "Helicobacter pylori"
+   ],
+   "turns": 17,
+   "claude_tier1": {
+    "species": 12,
+    "genomes": 144,
+    "found": [
+     "Campylobacter jejuni",
+     "Salmonella enterica",
+     "Yersinia enterocolitica",
+     "Shigella sonnei",
+     "Escherichia coli",
+     "Clostridioides difficile"
+    ],
+    "missed": []
+   },
+   "found": {
+    "current": {
+     "10": 5,
+     "20": 5,
+     "50": 5,
+     "100": 5
+    },
+    "formula": {
+     "10": 5,
+     "20": 5,
+     "50": 5,
+     "100": 6
+    },
+    "claude": {
+     "10": 6,
+     "20": 6,
+     "50": 6,
+     "100": 6
+    },
+    "claude_species_order": {
+     "10": 6,
+     "20": 6,
+     "50": 6,
+     "100": 6
+    },
+    "formula_species_order": {
+     "10": 5,
+     "20": 5,
+     "50": 5,
+     "100": 6
+    },
+    "current_species_order": {
+     "10": 5,
+     "20": 5,
+     "50": 5,
+     "100": 5
+    }
+   }
+  },
+  {
+   "id": "rash",
+   "set": "original 8",
+   "expected": [
+    "Streptococcus pyogenes",
+    "Neisseria meningitidis",
+    "Treponema pallidum"
+   ],
+   "not_in_catalog": [
+    "Rickettsia rickettsii",
+    "Borreliella burgdorferi"
+   ],
+   "turns": 15,
+   "claude_tier1": {
+    "species": 14,
+    "genomes": 107,
+    "found": [
+     "Streptococcus pyogenes",
+     "Neisseria meningitidis",
+     "Treponema pallidum"
+    ],
+    "missed": []
+   },
+   "found": {
+    "current": {
+     "10": 1,
+     "20": 2,
+     "50": 2,
+     "100": 2
+    },
+    "formula": {
+     "10": 2,
+     "20": 2,
+     "50": 2,
+     "100": 2
+    },
+    "claude": {
+     "10": 3,
+     "20": 3,
+     "50": 3,
+     "100": 3
+    },
+    "claude_species_order": {
+     "10": 3,
+     "20": 3,
+     "50": 3,
+     "100": 3
+    },
+    "formula_species_order": {
+     "10": 2,
+     "20": 2,
+     "50": 2,
+     "100": 2
+    },
+    "current_species_order": {
+     "10": 2,
+     "20": 2,
+     "50": 2,
+     "100": 2
+    }
+   }
+  },
+  {
+   "id": "new-uti",
+   "set": "new 4",
+   "expected": [
+    "Escherichia coli",
+    "Klebsiella pneumoniae",
+    "Proteus mirabilis",
+    "Enterococcus faecalis",
+    "Pseudomonas aeruginosa",
+    "Enterobacter cloacae"
+   ],
+   "not_in_catalog": [
+    "Staphylococcus saprophyticus"
+   ],
+   "turns": 16,
+   "claude_tier1": {
+    "species": 13,
+    "genomes": 78,
+    "found": [
+     "Escherichia coli",
+     "Klebsiella pneumoniae",
+     "Proteus mirabilis",
+     "Enterococcus faecalis"
+    ],
+    "missed": [
+     "Pseudomonas aeruginosa",
+     "Enterobacter cloacae"
+    ]
+   },
+   "found": {
+    "current": {
+     "10": 0,
+     "20": 0,
+     "50": 0,
+     "100": 0
+    },
+    "formula": {
+     "10": 3,
+     "20": 3,
+     "50": 3,
+     "100": 3
+    },
+    "claude": {
+     "10": 4,
+     "20": 4,
+     "50": 4,
+     "100": 6
+    },
+    "claude_species_order": {
+     "10": 4,
+     "20": 5,
+     "50": 6,
+     "100": 6
+    },
+    "formula_species_order": {
+     "10": 3,
+     "20": 3,
+     "50": 3,
+     "100": 3
+    },
+    "current_species_order": {
+     "10": 0,
+     "20": 0,
+     "50": 0,
+     "100": 0
+    }
+   }
+  },
+  {
+   "id": "new-endocarditis",
+   "set": "new 4",
+   "expected": [
+    "Staphylococcus aureus",
+    "Enterococcus faecalis",
+    "Enterococcus faecium"
+   ],
+   "not_in_catalog": [
+    "Staphylococcus epidermidis",
+    "Streptococcus gallolyticus",
+    "Coxiella burnetii",
+    "Bartonella henselae"
+   ],
+   "turns": 10,
+   "claude_tier1": {
+    "species": 15,
+    "genomes": 135,
+    "found": [
+     "Staphylococcus aureus",
+     "Enterococcus faecalis",
+     "Enterococcus faecium"
+    ],
+    "missed": []
+   },
+   "found": {
+    "current": {
+     "10": 0,
+     "20": 0,
+     "50": 0,
+     "100": 0
+    },
+    "formula": {
+     "10": 1,
+     "20": 1,
+     "50": 1,
+     "100": 1
+    },
+    "claude": {
+     "10": 3,
+     "20": 3,
+     "50": 3,
+     "100": 3
+    },
+    "claude_species_order": {
+     "10": 3,
+     "20": 3,
+     "50": 3,
+     "100": 3
+    },
+    "formula_species_order": {
+     "10": 1,
+     "20": 1,
+     "50": 1,
+     "100": 1
+    },
+    "current_species_order": {
+     "10": 0,
+     "20": 0,
+     "50": 0,
+     "100": 0
+    }
+   }
+  },
+  {
+   "id": "new-vent",
+   "set": "new 4",
+   "expected": [
+    "Pseudomonas aeruginosa",
+    "Acinetobacter baumannii",
+    "Klebsiella pneumoniae",
+    "Staphylococcus aureus",
+    "Escherichia coli",
+    "Enterobacter cloacae",
+    "Serratia marcescens",
+    "Stenotrophomonas maltophilia"
+   ],
+   "not_in_catalog": [],
+   "turns": 12,
+   "claude_tier1": {
+    "species": 26,
+    "genomes": 208,
+    "found": [
+     "Pseudomonas aeruginosa",
+     "Acinetobacter baumannii",
+     "Klebsiella pneumoniae",
+     "Staphylococcus aureus",
+     "Escherichia coli",
+     "Enterobacter cloacae",
+     "Serratia marcescens",
+     "Stenotrophomonas maltophilia"
+    ],
+    "missed": []
+   },
+   "found": {
+    "current": {
+     "10": 3,
+     "20": 4,
+     "50": 6,
+     "100": 6
+    },
+    "formula": {
+     "10": 6,
+     "20": 6,
+     "50": 8,
+     "100": 8
+    },
+    "claude": {
+     "10": 8,
+     "20": 8,
+     "50": 8,
+     "100": 8
+    },
+    "claude_species_order": {
+     "10": 8,
+     "20": 8,
+     "50": 8,
+     "100": 8
+    },
+    "formula_species_order": {
+     "10": 6,
+     "20": 6,
+     "50": 8,
+     "100": 8
+    },
+    "current_species_order": {
+     "10": 5,
+     "20": 7,
+     "50": 7,
+     "100": 8
+    }
+   }
+  },
+  {
+   "id": "new-seafood",
+   "set": "new 4",
+   "expected": [
+    "Vibrio vulnificus",
+    "Vibrio alginolyticus",
+    "Vibrio parahaemolyticus",
+    "Aeromonas hydrophila",
+    "Streptococcus pyogenes",
+    "Staphylococcus aureus"
+   ],
+   "not_in_catalog": [],
+   "turns": 9,
+   "claude_tier1": {
+    "species": 13,
+    "genomes": 65,
+    "found": [
+     "Vibrio vulnificus",
+     "Vibrio alginolyticus",
+     "Vibrio parahaemolyticus",
+     "Aeromonas hydrophila",
+     "Streptococcus pyogenes",
+     "Staphylococcus aureus"
+    ],
+    "missed": []
+   },
+   "found": {
+    "current": {
+     "10": 0,
+     "20": 0,
+     "50": 0,
+     "100": 0
+    },
+    "formula": {
+     "10": 0,
+     "20": 1,
+     "50": 2,
+     "100": 3
+    },
+    "claude": {
+     "10": 6,
+     "20": 6,
+     "50": 6,
+     "100": 6
+    },
+    "claude_species_order": {
+     "10": 6,
+     "20": 6,
+     "50": 6,
+     "100": 6
+    },
+    "formula_species_order": {
+     "10": 0,
+     "20": 1,
+     "50": 2,
+     "100": 3
+    },
+    "current_species_order": {
+     "10": 0,
+     "20": 0,
+     "50": 0,
+     "100": 0
+    }
+   }
+  }
+ ]
+}

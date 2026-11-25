@@ -20,10 +20,12 @@ Then talk normally: "Add this dataset: /path/to/file.csv" or paste a public http
 | Tool | What it does |
 | --- | --- |
 | `add_dataset` | Copies in a CSV, TSV or Parquet file from a path or https link |
-| `list_datasets`, `profile_dataset` | Shows what is there, what each column holds, and which columns are unclear |
+| `overview` | Datasets, columns, unclear columns, and every species with its counts, in one call |
+| `profile_dataset` | More detail on one dataset's columns and possible joins |
 | `define_column` | Saves what a column means |
 | `run_query` | One read-only SELECT, limited in time and size |
 | `rank` | Orders every genome: tiers of species, then the best genomes in each |
+| `adjust_rank` | Changes part of a saved ranking without rewriting it |
 | `explain_rank` | Shows why a genome is where it is |
 | `export_tiers` | Writes the tier files, the ranking, the recipe and a Kraken script |
 
@@ -34,7 +36,7 @@ Then talk normally: "Add this dataset: /path/to/file.csv" or paste a public http
   own guess as the user's answer; the server cannot verify that.)
 - Links must be https and public. Private network addresses are refused, including after redirects.
 - Local files must be CSV, TSV or Parquet in an allowed, non-hidden folder.
-- The same recipe on the same data gives the same list.
+- The same recipe on the same data gives the same list and the same ranking ID.
 
 ## Settings
 
@@ -73,3 +75,19 @@ Read these with care:
 - Textbook causes are the easy case. Nothing here tests unusual pathogens, and no DNA was searched.
 - 13 expected species entries are missing from the catalog entirely and were not scored. No ranking can find those.
 - One run per question, so run-to-run variation is unknown.
+
+### After adding `overview`, compact results and `adjust_rank`
+
+Same 12 questions and model, one new run each (`eval/compare_results_after_overview.json`):
+
+| | Before | After |
+| --- | --- | --- |
+| Median time | 95 s | 103 s |
+| Median turns | 17 | 14.5 |
+| Median cost (list price) | $0.87 | $0.63 |
+| Total cost, 12 questions | $10.68 | $7.63 |
+| Median output tokens | 9,899 | 11,691 |
+| Expected species in top 10 / top 100 | 64/68 / 68/68 | 62/68 / 68/68 |
+
+It got cheaper but not faster: time follows how much Claude writes and thinks, which did not fall. The top-10 difference
+is two species and may be chance. These runs never used follow-ups, so they say little about `adjust_rank`.

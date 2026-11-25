@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import functools
+import json
 import os
 from typing import Annotated, Literal
 
@@ -20,17 +21,18 @@ It never reads DNA and never runs Kraken. Datasets stay on this server; you see 
 How to help a scientist:
 1. Add their dataset(s) with add_dataset (a file path or https link). Never add data you found yourself without confirming
    the source, file name and size with them first.
-2. Profile each dataset. If a column listed in ask_user_about matters, ask the user what it means and save their answer with
+2. Call overview once: it has the datasets, columns and every species name. If a column listed in ask_user_about matters, ask the user what it means and save their answer with
    define_column(source='user'). Never record your own guess as the user's answer. Ignore unclear columns that do not matter.
 3. Learn the sample: specimen type, host, setting (community or hospital), recent antibiotics, travel, animal or food
    contact, immune status, isolate or mixed DNA, and whether viruses or fungi matter. Ask only what would change the ranking.
-4. Explore with run_query: list every group name, then check counts, quality, gaps and unevenness. Count missing values as
+4. Explore with run_query what overview does not answer: evidence, quality, gaps, unevenness. Run independent queries
+   together. Count missing values as
    unknown, not as "no". Records often omit symptoms, so absence of a symptom is not evidence against a species.
 5. Rank. Consider every group name that exists in the data, not only the ones with matching symptom text, and use your
    biology knowledge. Put likely causes first, then plausible causes and normal flora or contaminants of that specimen.
    Nothing is removed: the server adds a last tier with everything else. Put easily confused relatives in keep_together
    (for example E. coli with Shigella and Salmonella). Names must match the data; fix any name in the warnings.
-6. Review the result, adjust the recipe if one tier looks wrong, then show the user the tiers with reasons. Say which
+6. Review the result. For small fixes use adjust_rank instead of sending the whole recipe again. Then show the user the tiers with reasons. Say which
    reasons come from the data and which from your knowledge. Say what is missing from the data.
 7. export_tiers when the user is happy.
 
@@ -49,11 +51,14 @@ def build(config: Config | None = None) -> MCPServer:
     def tool(annotations):
         def wrap(function):
             @functools.wraps(function)
-            def safe(*args, **kwargs):
+            def safe(*args, **kwargs) -> str:
                 try:
-                    return function(*args, **kwargs)
+                    result = function(*args, **kwargs)
                 except UserError as exc:
-                    return {"error": str(exc)}
+                    result = {"error": str(exc)}
+                # Compact text: indentation would nearly double what Claude has to read.
+                return json.dumps(result, separators=(",", ":"), ensure_ascii=False, default=str)
+            safe.__annotations__ = {**function.__annotations__, "return": str}
             return server.tool(annotations=annotations, structured_output=False)(safe)
         return wrap
 
@@ -67,13 +72,16 @@ def build(config: Config | None = None) -> MCPServer:
         return datasets.add_dataset(store, source, name, exclude_columns)
 
     @tool(READ)
-    def list_datasets() -> dict:
-        """List the datasets already on the server."""
-        return datasets.list_datasets(store)
+    def overview(
+        dataset_names: Annotated[list[str] | None, Field(description="Leave out to see every dataset.")] = None,
+        group_column: Annotated[str, Field(description="Species column, if it is not found automatically.")] = "",
+    ) -> dict:
+        """Start here. Lists the datasets, describes their columns once, and gives every species name with genome counts per dataset."""
+        return datasets.overview(store, dataset_names, group_column)
 
     @tool(READ)
     def profile_dataset(dataset: str, columns: list[str] | None = None) -> dict:
-        """Show each column's type, missing values, common values, range, saved meaning, and possible joins to other datasets."""
+        """More detail on one dataset's columns, and possible joins to other datasets. Usually overview is enough."""
         return datasets.profile_dataset(store, dataset, columns)
 
     @tool(SAVE)
@@ -96,6 +104,11 @@ def build(config: Config | None = None) -> MCPServer:
     def rank(recipe: ranking.Recipe, preview: Annotated[int, Field(ge=1, le=100)] = 25) -> dict:
         """Order every genome with a recipe: tiers of groups first, then the best genomes within each group. Deletes nothing."""
         return ranking.rank(store, recipe, preview)
+
+    @tool(SAVE)
+    def adjust_rank(ranking_id: str, changes: ranking.Changes, preview: Annotated[int, Field(ge=1, le=100)] = 25) -> dict:
+        """Change part of a saved ranking without rewriting its recipe. Makes a new ranking; the old one is kept."""
+        return ranking.adjust(store, ranking_id, changes, preview)
 
     @tool(READ)
     def explain_rank(ranking_id: str, genome: str) -> dict:
