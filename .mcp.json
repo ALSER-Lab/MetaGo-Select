@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "metago-select": {
+      "command": "uv",
+      "args": ["run", "--quiet", "--directory", "${CLAUDE_PROJECT_DIR:-.}/mcp_server", "metago-mcp"]
+    }
+  }
+}

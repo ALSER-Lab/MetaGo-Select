@@ -1,0 +1,9 @@
+{
+  "about": "New questions written before any Claude run and not used while building. Expected species are standard textbook causes, written by Claude, so they are not an independent answer key. Species absent from the catalog are reported but not scored.",
+  "cases": [
+    {"id": "new-uti", "symptom": "urinary tract infection", "question": "Urine from an outpatient with a urinary tract infection. Which reference genomes should I search first?", "expected_species": ["Escherichia coli", "Klebsiella pneumoniae", "Proteus mirabilis", "Enterococcus faecalis", "Staphylococcus saprophyticus", "Pseudomonas aeruginosa", "Enterobacter cloacae"]},
+    {"id": "new-endocarditis", "symptom": "endocarditis", "question": "Blood from a patient with suspected endocarditis. Which reference genomes should I search first?", "expected_species": ["Staphylococcus aureus", "Staphylococcus epidermidis", "Enterococcus faecalis", "Enterococcus faecium", "Streptococcus gallolyticus", "Coxiella burnetii", "Bartonella henselae"]},
+    {"id": "new-vent", "symptom": "pneumonia", "question": "Sputum from a 60-year-old with pneumonia after two weeks in hospital on a ventilator, already given antibiotics. Which reference genomes should I search first?", "expected_species": ["Pseudomonas aeruginosa", "Acinetobacter baumannii", "Klebsiella pneumoniae", "Staphylococcus aureus", "Escherichia coli", "Enterobacter cloacae", "Serratia marcescens", "Stenotrophomonas maltophilia"]},
+    {"id": "new-seafood", "symptom": "sepsis", "question": "Wound swab from someone with a fast-spreading skin infection after cutting a hand while handling raw seafood and seawater. Which reference genomes should I search first?", "expected_species": ["Vibrio vulnificus", "Vibrio alginolyticus", "Vibrio parahaemolyticus", "Aeromonas hydrophila", "Streptococcus pyogenes", "Staphylococcus aureus"]}
+  ]
+}
