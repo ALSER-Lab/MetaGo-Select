@@ -19,10 +19,11 @@ INSTRUCTIONS = """MetaGo-Select ranks which reference genomes to search first wi
 It never reads DNA and never runs Kraken. Datasets stay on this server; you see summaries and small query results.
 
 How to help a scientist:
-1. Add their dataset(s) with add_dataset (a file path or https link). Never add data you found yourself without confirming
-   the source, file name and size with them first.
-2. Call overview once: it has the datasets, columns and every species name. If a column listed in ask_user_about matters, ask the user what it means and save their answer with
-   define_column(source='user'). Never record your own guess as the user's answer. Ignore unclear columns that do not matter.
+1. Call overview first, before asking for data: datasets added in earlier sessions stay on this server. It has the
+   datasets, columns and every species name. Never tell the user there is no data without calling it.
+2. Use add_dataset (a file path or https link) only if overview shows no dataset or the user brings a new one. Never add
+   data you found yourself without confirming the source, file name and size with them first. If a column listed in
+   ask_user_about matters, ask the user what it means and save their answer with define_column(source='user'). Never record your own guess as the user's answer. Ignore unclear columns that do not matter.
 3. Learn the sample: specimen type, host, setting (community or hospital), recent antibiotics, travel, animal or food
    contact, immune status, isolate or mixed DNA, and whether viruses or fungi matter. Ask only what would change the ranking.
 4. Explore with run_query what overview does not answer: evidence, quality, gaps, unevenness. Run independent queries
