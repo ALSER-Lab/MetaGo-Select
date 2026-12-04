@@ -1,0 +1,274 @@
+tax_id,rank,name,symptoms,diseases,source
+1659,species,Actinomyces israelii,fatigue,actinomycosis,wikidata
+2955291,species,Alphainfluenzavirus influenzae,cough; fever; pneumonia,canine influenza,wikidata
+3426294,species,Alphavirus barmah,fatigue; fever; headache,barmah forest virus disease,wikidata
+3426298,species,Alphavirus chikungunya,fatigue; fever; headache; nausea; rash,chikungunya,disease_ontology; wikidata
+3426299,species,Alphavirus eastern,fever; headache; vomiting,eastern equine encephalitis,wikidata
+3426306,species,Alphavirus mayaro,fever; headache,mayaro virus disease,wikidata
+3426314,species,Alphavirus rossriver,diarrhea; fever; meningitis; rash,ross river fever,wikidata
+3426317,species,Alphavirus semliki,fever; headache; nausea; rash; vomiting,semliki forest fever,wikidata
+3426318,species,Alphavirus sindbis,fever; headache; rash,pogosta disease; sindbis fever,wikidata
+3426322,species,Alphavirus venezuelan,diarrhea; fatigue; fever; headache; nausea; vomiting,venezuelan equine encephalitis,wikidata
+3426323,species,Alphavirus western,fatigue; fever; headache; nausea; vomiting,western equine encephalitis,wikidata
+34608,species,Amblyomma hebraeum,fever; headache; rash,african tick-bite fever,wikidata
+34610,species,Amblyomma variegatum,fever; headache; rash,african tick-bite fever,wikidata
+51022,species,Ancylostoma duodenale,abdominal pain; fatigue,ancylostoma duodenale ancylostomiasis,wikidata
+6268,genus,Anisakis,abdominal pain; diarrhea; fever; nausea; vomiting,anisakiasis,wikidata
+6269,species,Anisakis simplex,abdominal pain; nausea; vomiting,anisakiasis,disease_ontology
+3426401,species,Aphthovirus vesiculae,fever,foot-and-mouth disease,wikidata
+39030,species,Apodemus agrarius,nausea,korean hemorrhagic fever,wikidata
+6252,species,Ascaris lumbricoides,abdominal pain; cough; diarrhea; fatigue; fever; nausea; vomiting,ascariasis,wikidata
+5864,genus,Babesia,fatigue; fever; headache; nausea; vomiting,babesiosis,wikidata
+5865,species,Babesia bovis,fatigue; fever; headache; nausea; vomiting,babesiosis,wikidata
+32595,species,Babesia divergens,fatigue; fever; headache; nausea; vomiting,babesiosis,wikidata
+5868,species,Babesia microti,fatigue; fever; headache; nausea; vomiting,babesiosis,wikidata
+1392,species,Bacillus anthracis,diarrhea; fever; nausea,anthrax; anthrax disease,disease_ontology; wikidata
+1396,species,Bacillus cereus,abdominal pain; diarrhea; headache; vomiting,foodborne illness,wikidata
+71585,species,Balantioides coli,abdominal pain; diarrhea; fever; nausea,balantidiasis,wikidata
+56426,species,Bartonella clarridgeiae,abdominal pain; headache,cat-scratch disease,disease_ontology
+38323,species,Bartonella henselae,abdominal pain; headache,cat-scratch disease,disease_ontology
+803,species,Bartonella quintana,diarrhea; fever; headache; rash; vomiting,trench fever,wikidata
+3433633,species,Betacoronavirus cameli,cough; diarrhea; fever,middle east respiratory syndrome,wikidata
+3418604,species,Betacoronavirus pandemicum,abdominal pain; cough; diarrhea; fatigue; fever; headache; nausea; pneumonia; rash; vomiting,covid-19; flurona; pediatric multisystem inflammatory syndrome,wikidata
+520,species,Bordetella pertussis,cough; fatigue; fever; vomiting,pertussis,wikidata
+29520,species,Borrelia crocidurae,abdominal pain; diarrhea; fever; headache,tick-borne relapsing fever,wikidata
+140,species,Borrelia hermsii,abdominal pain; diarrhea; fever; headache,tick-borne relapsing fever,wikidata
+40835,species,Borrelia hispanica,abdominal pain; diarrhea; fever; headache,tick-borne relapsing fever,wikidata
+47466,species,Borrelia miyamotoi,fever,borrelia miyamotoi disease,disease_ontology
+141,species,Borrelia parkeri,abdominal pain; diarrhea; fever; headache,tick-borne relapsing fever,wikidata
+44449,species,Borrelia recurrentis,fever; rash; vomiting,louse-borne relapsing fever,wikidata
+142,species,Borrelia turicatae,abdominal pain; diarrhea; fever; headache,tick-borne relapsing fever,wikidata
+234,genus,Brucella,fatigue; fever,brucellosis,wikidata
+235,species,Brucella abortus,fatigue; fever,brucellosis,wikidata
+36855,species,Brucella canis,fatigue; fever,brucellosis,wikidata
+29459,species,Brucella melitensis,fatigue; fever,brucellosis,wikidata
+29460,species,Brucella neotomae,fatigue; fever,brucellosis,wikidata
+29461,species,Brucella suis,fatigue; fever,brucellosis,wikidata
+6279,species,Brugia malayi,fever,brugia malayi filariasis,wikidata
+42155,species,Brugia timori,fever,brugia malayi filariasis,wikidata
+13373,species,Burkholderia mallei,fever; headache,glanders,wikidata
+28450,species,Burkholderia pseudomallei,abdominal pain; diarrhea; fever; vomiting,melioidosis,disease_ontology; wikidata
+169174,species,Calabazo virus,abdominal pain; cough; diarrhea; fever; headache; vomiting,hantavirus pulmonary syndrome,wikidata
+194,genus,Campylobacter,abdominal pain; diarrhea; fever; headache; nausea; vomiting,campylobacteriosis; gastroenteritis,wikidata
+197,species,Campylobacter jejuni,abdominal pain; diarrhea; fever; headache,campylobacteriosis,disease_ontology; wikidata
+10144,species,Cavia cutleri,cough,guinea pig disease,wikidata
+10141,species,Cavia porcellus,cough,guinea pig disease,wikidata
+83554,species,Chlamydia psittaci,fever; headache; pneumonia; rash,ornithosis,disease_ontology
+79923,species,Clonorchis sinensis,abdominal pain; diarrhea; fever; nausea,clonorchiasis,wikidata
+1502,species,Clostridium perfringens,diarrhea; fever,fournier gangrene; lamb dysentery,wikidata
+1513,species,Clostridium tetani,fever; headache,tetanus,wikidata
+3428066,species,Coltivirus dermacentoris,abdominal pain; fever; headache; meningitis; nausea; rash; vomiting,colorado tick fever,wikidata
+1717,species,Corynebacterium diphtheriae,cough; fever,diphtheria,wikidata
+777,species,Coxiella burnetii,abdominal pain; cough; diarrhea; fever; headache; nausea; rash; vomiting,q fever,disease_ontology; wikidata
+5806,genus,Cryptosporidium,diarrhea; fever; nausea; vomiting,cryptosporidiosis,wikidata
+487910,species,Cryptosporidium fragile,diarrhea; fever; nausea; vomiting,cryptosporidiosis,wikidata
+237895,species,Cryptosporidium hominis,diarrhea; fever; nausea; vomiting,cryptosporidiosis,wikidata
+5808,species,Cryptosporidium muris,diarrhea; fever; nausea; vomiting,cryptosporidiosis,wikidata
+5807,species,Cryptosporidium parvum,diarrhea; fever; nausea; vomiting,cryptosporidiosis,wikidata
+7174,genus,Culex,diarrhea; fatigue; fever; headache; nausea; vomiting,venezuelan equine encephalitis; western equine encephalitis,wikidata
+41820,genus,Culicoides,fever; vomiting,oropouche fever,wikidata
+88456,species,Cyclospora cayetanensis,abdominal pain; diarrhea; nausea; vomiting,cyclosporiasis,wikidata
+10358,genus,Cytomegalovirus,rash,congenital cytomegalovirus infection,wikidata
+3050295,species,Cytomegalovirus humanbeta5,fever; rash,infectious mononucleosis,wikidata
+2844074,species,Deltavirus italiense,abdominal pain; nausea,hepatitis; hepatitis d,wikidata
+34620,species,Dermacentor andersoni,abdominal pain; fever; headache; meningitis; nausea; rash; vomiting,colorado tick fever,wikidata
+60516,species,Dibothriocephalus latus,abdominal pain; diarrhea; nausea; rash,diphyllobothriasis,wikidata
+57077,genus,Dicrocoelium,abdominal pain; fever; nausea; vomiting,dicrocoeliasis,wikidata
+57078,species,Dicrocoelium dendriticum,abdominal pain; fever; nausea; vomiting,dicrocoeliasis,wikidata
+43352,species,Dientamoeba fragilis,abdominal pain; diarrhea; nausea,dientamoebiasis,wikidata
+28844,genus,Diphyllobothrium,abdominal pain; diarrhea; nausea; rash,diphyllobothriasis,wikidata
+372083,species,Diphyllobothrium cordatum,abdominal pain; diarrhea; nausea; rash,diphyllobothriasis,wikidata
+66787,species,Dipylidium caninum,abdominal pain; diarrhea,dipylidium caninum infectious disease,wikidata
+6286,genus,Dirofilaria,cough; fever,dirofilariasis,wikidata
+6287,species,Dirofilaria immitis,cough; fever,dirofilariasis,wikidata
+31241,species,Dirofilaria repens,cough; fever,dirofilariasis,wikidata
+318479,species,Dracunculus medinensis,fever; nausea; vomiting,dracunculiasis,wikidata
+6209,genus,Echinococcus,abdominal pain; cough; nausea; vomiting,echinococcosis,wikidata
+6210,species,Echinococcus granulosus,abdominal pain; cough; nausea; vomiting,echinococcosis,wikidata
+6211,species,Echinococcus multilocularis,fatigue; fever,alveolar echinococcosis,wikidata
+33758,species,Echovirus,diarrhea; fever; headache; rash,enterovirus infectious disease,wikidata
+944,species,Ehrlichia canis,cough; fatigue; fever; headache; nausea,ehrlichiosis,wikidata
+945,species,Ehrlichia chaffeensis,cough; fatigue; fever; headache; nausea; rash,ehrlichiosis,disease_ontology; wikidata
+947,species,Ehrlichia ewingii,cough; fatigue; fever; headache; nausea,ehrlichiosis,wikidata
+35795,species,Ehrlichia muris,cough; fatigue; fever; headache; nausea,ehrlichiosis,wikidata
+5759,species,Entamoeba histolytica,abdominal pain; diarrhea; fever,amebiasis,wikidata
+51028,species,Enterobius vermicularis,abdominal pain,enterobiasis,wikidata
+12059,genus,Enterovirus,diarrhea; fatigue; fever; headache; rash,"enterovirus infectious disease; hand, foot and mouth disease",disease_ontology; wikidata
+1648,species,Erysipelothrix rhusiopathiae,fever,erysipelothrix rhusiopathiae infectious disease,wikidata
+562,species,Escherichia coli,abdominal pain; diarrhea; fever; headache; nausea; vomiting,an outbreak of e. coli o157:h7 colitis among school children in sakai city; purulent meningitis,wikidata
+6191,genus,Fasciola,abdominal pain; diarrhea; fever; nausea; rash; vomiting,fasciolosis,wikidata
+6192,species,Fasciola hepatica,abdominal pain; diarrhea; fever; nausea; rash; vomiting,fasciolosis,wikidata
+27845,species,Fasciolopsis buskii,abdominal pain; diarrhea; nausea; vomiting,fasciolopsiasis,wikidata
+263,species,Francisella tularensis,abdominal pain; diarrhea; fatigue; fever; headache; nausea; pneumonia; rash; vomiting,tularemia,wikidata
+859,species,Fusobacterium necrophorum,fever; rash,lemierre's syndrome,wikidata
+279404,species,Gnathostoma hispidum,abdominal pain; nausea; vomiting,gnathomiasis,wikidata
+75299,species,Gnathostoma spinigerum,abdominal pain; nausea; vomiting,gnathomiasis,wikidata
+6289,species,Haemonchus contortus,abdominal pain; headache,trichostrongyloidosis,wikidata
+197575,species,Haemophilus aegyptius,abdominal pain; fever; nausea; rash; vomiting,brazilian purpuric fever,wikidata
+727,species,Haemophilus influenzae,fever; headache; nausea; vomiting,meningitis; purulent meningitis,wikidata
+1849833,species,Heterophyes heterophyes,abdominal pain; diarrhea,heterophyiasis,wikidata
+5037,species,Histoplasma capsulatum,cough; headache,histoplasmosis,disease_ontology
+12721,species,Human immunodeficiency virus,diarrhea; fatigue; fever; rash,hiv/aids,wikidata
+34625,genus,Hyalomma,abdominal pain; fever; headache; nausea; vomiting,crimean-congo hemorrhagic fever,wikidata
+6216,species,Hymenolepis diminuta,abdominal pain; diarrhea; headache; nausea; vomiting,hymenolepiasis,wikidata
+29930,species,Ixodes pacificus,fatigue; fever; headache; meningitis,lyme disease,wikidata
+6945,species,Ixodes scapularis,fatigue; fever; headache; meningitis,lyme disease,wikidata
+2231982,genus,La,fever; headache,la crosse encephalitis,disease_ontology
+446,species,Legionella pneumophila,cough; fever; headache; pneumonia,legionnaires' disease,wikidata
+5658,genus,Leishmania,fever,leishmaniasis,wikidata
+5660,species,Leishmania braziliensis,fever,leishmaniasis,wikidata
+5661,species,Leishmania donovani,fever,leishmaniasis,wikidata
+5671,species,Leishmania infantum,fever,leishmaniasis,wikidata
+5664,species,Leishmania major,fever,leishmaniasis,wikidata
+5665,species,Leishmania mexicana,fever,leishmaniasis,wikidata
+5666,species,Leishmania tropica,fever,leishmaniasis,wikidata
+173,species,Leptospira interrogans,fever; headache; rash,leptospirosis,wikidata
+1637,genus,Listeria,diarrhea; fever; meningitis; nausea; vomiting,listeriosis,wikidata
+1641,species,Listeria grayi,diarrhea; fever; meningitis; nausea; vomiting,listeriosis,wikidata
+1638,species,Listeria ivanovii,diarrhea; fever; meningitis; nausea; vomiting,listeriosis,wikidata
+1639,species,Listeria monocytogenes,diarrhea; fatigue; fever; headache; meningitis; nausea; vomiting,listeriosis; meningitis; purulent meningitis,disease_ontology; wikidata
+3050299,species,Lymphocryptovirus humangamma4,fever; rash,infectious mononucleosis,wikidata
+2169991,species,Mammarenavirus juninense,fatigue; fever; headache; nausea; rash; vomiting,argentine hemorrhagic fever,wikidata
+75985,species,Mannheimia haemolytica,fever; pneumonia,pasteurellosis,wikidata
+1761664,species,Mansonella streptocerca,rash,streptocerciasis,wikidata
+237660,species,Mecistocirrus digitatus,abdominal pain; headache,trichostrongyloidosis,wikidata
+1041114,species,Metagonimus miyatai,abdominal pain; diarrhea; fever; headache; nausea,metagonimiasis,wikidata
+84528,species,Metagonimus takahashii,abdominal pain; diarrhea; fever; headache; nausea,metagonimiasis,wikidata
+84529,species,Metagonimus yokogawai,abdominal pain; diarrhea; fever; headache; nausea,metagonimiasis,wikidata
+162387,genus,Metapneumovirus,cough; fever; pneumonia,metapneumovirus infection,wikidata
+3048148,species,Metapneumovirus hominis,cough; fever; headache; pneumonia,common cold; metapneumovirus infection,wikidata
+55276,species,Metastrongylus salmi,cough,metastrongylosis,wikidata
+3052345,species,Morbillivirus hominis,cough; diarrhea; fever; rash,measles,wikidata
+1764,species,Mycobacterium avium,diarrhea,paratuberculosis,wikidata
+1773,species,Mycobacterium tuberculosis,cough; fatigue; fever,tuberculosis,wikidata
+2104,species,Mycoplasmoides pneumoniae,cough; fatigue; fever; headache,mycoplasma pneumoniae infection,wikidata
+447135,species,Myodes glareolus,nausea; vomiting,nephropathia epidemica,wikidata
+5763,species,Naegleria fowleri,fever; headache; nausea; vomiting,primary amebic meningoencephalitis,wikidata
+197560,genus,Nanophyetus,diarrhea; fatigue; nausea; vomiting,nanophyetiasis,wikidata
+240278,species,Nanophyetus salmincola,diarrhea; fatigue; nausea; vomiting,nanophyetiasis,wikidata
+51031,species,Necator americanus,abdominal pain; diarrhea; fatigue,ancylostoma duodenale ancylostomiasis; necatoriasis,wikidata
+487,species,Neisseria meningitidis,fever; headache; meningitis; nausea; rash; vomiting,meningitis; meningococcal disease; purulent meningitis,wikidata
+120957,species,Nocardia abscessus,cough; fatigue; fever; meningitis,nocardiosis,wikidata
+1824,species,Nocardia asteroides,cough; fatigue; fever; meningitis; pneumonia,nocardiosis,disease_ontology; wikidata
+37326,species,Nocardia brasiliensis,cough; fatigue; fever; meningitis,nocardiosis,wikidata
+37327,species,Nocardia brevicatena,cough; fatigue; fever; meningitis,nocardiosis,wikidata
+135487,species,Nocardia cyriacigeorgica,cough; fatigue; fever; meningitis,nocardiosis,wikidata
+37329,species,Nocardia farcinica,cough; fatigue; fever; meningitis,nocardiosis,wikidata
+37330,species,Nocardia nova,cough; fatigue; fever; meningitis,nocardiosis,wikidata
+114259,species,Nocardia paucivorans,cough; fatigue; fever; meningitis,nocardiosis,wikidata
+37333,species,Nocardia transvalensis,cough; fatigue; fever; meningitis,nocardiosis,wikidata
+142786,genus,Norovirus,abdominal pain; diarrhea; fever; nausea; vomiting,gastroenteritis,wikidata
+3431196,species,Norovirus norwalkense,abdominal pain; diarrhea; fever; nausea; vomiting,norovirus infection,wikidata
+6282,species,Onchocerca volvulus,rash,onchocerciasis,wikidata
+147828,species,Opisthorchis felineus,abdominal pain; diarrhea; fever; nausea; vomiting,opisthorchiasis,wikidata
+6198,species,Opisthorchis viverrini,abdominal pain; diarrhea; fever; nausea; vomiting,opisthorchiasis,wikidata
+784,species,Orientia tsutsugamushi,cough; fever; headache; rash,scrub typhus,wikidata
+140564,species,Ornithodoros parkeri,abdominal pain; diarrhea; fever; headache,tick-borne relapsing fever,wikidata
+69826,species,Ornithodoros savignyi,vomiting,alkhurma hemorrhagic fever,wikidata
+3052390,species,Orthobunyavirus encephalitidis,fever; headache; nausea; rash; vomiting,california encephalitis,wikidata
+3052429,species,Orthobunyavirus oropoucheense,fever; vomiting,oropouche fever,wikidata
+3052458,species,Orthoebolavirus bundibugyoense,abdominal pain; diarrhea; fever; headache; rash; vomiting,ebola virus disease,disease_ontology
+3052462,species,Orthoebolavirus zairense,abdominal pain; diarrhea; fever; headache; nausea; rash; vomiting,ebola hemorrhagic fever,wikidata
+3052464,species,Orthoflavivirus denguei,fatigue; headache; nausea; rash; vomiting,dengue fever,wikidata
+3052465,species,Orthoflavivirus encephalitidis,fatigue; fever; headache; nausea; vomiting,tick-borne encephalitis,wikidata
+3046277,species,Orthoflavivirus flavi,abdominal pain; fatigue; fever; headache; nausea; vomiting,yellow fever,wikidata
+3052466,species,Orthoflavivirus ilheusense,fever; headache; nausea; vomiting,rocio virus encephalitis,wikidata
+3048158,species,Orthoflavivirus japonicum,fatigue; fever; headache; vomiting,japanese encephalitis,wikidata
+3048170,species,Orthoflavivirus kyasanurense,abdominal pain; cough; diarrhea; fever; headache; nausea; vomiting,kyasanur forest disease,wikidata
+3048215,species,Orthoflavivirus murrayense,fatigue; fever; headache; nausea; vomiting,murray valley encephalitis,wikidata
+3048448,species,Orthoflavivirus nilense,fever; headache; meningitis; nausea; rash; vomiting,kunjin encephalitis; west nile fever,disease_ontology; wikidata
+3048233,species,Orthoflavivirus omskense,fever; headache; nausea; rash,omsk hemorrhagic fever,wikidata
+3048287,species,Orthoflavivirus powassanense,fever; headache; vomiting,powassan encephalitis,disease_ontology; wikidata
+3048459,species,Orthoflavivirus zikaense,fever; headache; rash,zika fever,disease_ontology; wikidata
+1980442,genus,Orthohantavirus,abdominal pain; fever; headache,hemorrhagic fever with renal syndrome,wikidata
+3052480,species,Orthohantavirus hantanense,abdominal pain; fever; headache,hemorrhagic fever with renal syndrome,wikidata
+3052493,species,Orthohantavirus puumalaense,abdominal pain; headache; nausea; vomiting,nephropathia epidemica,disease_ontology
+3431302,species,Orthohepadnavirus hominoidei,abdominal pain; fever; nausea; vomiting,hepatitis; hepatitis b; hepatitis e,wikidata
+3431481,species,Orthopoxvirus cowpox,fever,cowpox,wikidata
+3431483,species,Orthopoxvirus monkeypox,fever; headache,mpox,wikidata
+10245,species,Orthopoxvirus vaccinia,fever; rash,cowpox; vaccinia,wikidata
+3431487,species,Orthopoxvirus variola,abdominal pain; fatigue; fever; headache; rash; vomiting,smallpox,wikidata
+6317,species,Ostertagia ostertagi,abdominal pain; headache,trichostrongyloidosis,wikidata
+1457282,species,Paracapillaria philippinensis,abdominal pain; diarrhea,intestinal capillariasis,wikidata
+34503,genus,Paragonimus,abdominal pain; diarrhea; fever; pneumonia,paragonimiasis,wikidata
+100268,species,Paragonimus heterotremus,abdominal pain; diarrhea; fever; pneumonia,paragonimiasis,wikidata
+100269,species,Paragonimus kellicotti,abdominal pain; diarrhea; fever; pneumonia,paragonimiasis,wikidata
+100270,species,Paragonimus mexicanus,abdominal pain; diarrhea; fever; pneumonia,paragonimiasis,wikidata
+2912759,species,Paragonimus uterobilateralis,abdominal pain; diarrhea; fever; pneumonia,paragonimiasis,wikidata
+34504,species,Paragonimus westermani,abdominal pain; diarrhea; fever; pneumonia,paragonimiasis,wikidata
+3431390,species,Parapoxvirus pseudocowpox,fever,milker's nodule,disease_ontology
+745,genus,Pasteurella,fever; pneumonia,pasteurellosis,wikidata
+747,species,Pasteurella multocida,fever; pneumonia,pasteurellosis,disease_ontology; wikidata
+29031,species,Phlebotomus papatasi,fever; headache; rash,phlebotomus fever,wikidata
+3052666,species,Phlebovirus napoliense,fever; headache; rash,phlebotomus fever,wikidata
+3052676,species,Phlebovirus riftense,fever; headache; rash,rift valley fever,wikidata
+3052681,species,Phlebovirus siciliaense,fever; headache; rash,phlebotomus fever,wikidata
+3052686,species,Phlebovirus toscanaense,fever; headache; rash,phlebotomus fever,wikidata
+5820,genus,Plasmodium,fever,malaria,wikidata
+5833,species,Plasmodium falciparum,fever,malaria,wikidata
+5850,species,Plasmodium knowlesi,fever,malaria,wikidata
+5858,species,Plasmodium malariae,fever,malaria,wikidata
+36330,species,Plasmodium ovale,fever,malaria,wikidata
+5855,species,Plasmodium vivax,fever,malaria,wikidata
+42068,species,Pneumocystis jirovecii,cough; fever; pneumonia,pneumocystis pneumonia,wikidata
+3052707,species,Protoparvovirus carnivoran1,abdominal pain; diarrhea; fatigue; vomiting,feline panleukopenia,wikidata
+6271,species,Pseudoterranova decipiens,abdominal pain; nausea; vomiting,anisakiasis,disease_ontology
+10116,species,Rattus norvegicus,nausea,korean hemorrhagic fever,wikidata
+780,genus,Rickettsia,fever; headache; rash,rickettsialpox,wikidata
+35788,species,Rickettsia africae,fever; headache; rash,african tick-bite fever,disease_ontology; wikidata
+786,species,Rickettsia akari,fever; headache; rash,rickettsialpox,disease_ontology
+787,species,Rickettsia australis,fever; headache; rash,queensland tick typhus,disease_ontology; wikidata
+781,species,Rickettsia conorii,fever; rash,astrakhan spotted fever; boutonneuse fever; indian tick typhus; israeli tick typhus,disease_ontology; wikidata
+35789,species,Rickettsia helvetica,fever; headache,aneruptive fever,disease_ontology
+37816,species,Rickettsia honei,fever,flinders island spotted fever,disease_ontology
+35790,species,Rickettsia japonica,fever; rash,japanese spotted fever,disease_ontology
+35792,species,Rickettsia parkeri,fever; headache; rash,rickettsia parkeri spotted fever,disease_ontology
+782,species,Rickettsia prowazekii,cough; fever; headache; rash,epidemic typhus,disease_ontology; wikidata
+783,species,Rickettsia rickettsii,abdominal pain; fever; headache; nausea; rash; vomiting,rocky mountain spotted fever,disease_ontology; wikidata
+35793,species,Rickettsia sibirica,fever; headache; rash,siberian tick typhus,disease_ontology; wikidata
+785,species,Rickettsia typhi,fever; headache; nausea; rash; vomiting,endemic typhus,wikidata
+10912,genus,Rotavirus,abdominal pain; diarrhea; fever; nausea; vomiting,gastroenteritis; rotaviral gastroenteritis,wikidata
+2846071,species,Rubivirus rubellae,fatigue; fever; headache; rash,rubella,disease_ontology; wikidata
+590,genus,Salmonella,abdominal pain; diarrhea; fever; nausea; vomiting,salmonellosis,wikidata
+28901,species,Salmonella enterica,abdominal pain; cough; diarrhea; fatigue; fever; headache; rash,paratyphoid fever; typhoid fever,disease_ontology; wikidata
+5812,genus,Sarcocystis,diarrhea; vomiting,sarcocystosis,wikidata
+52283,species,Sarcoptes scabiei,fever; rash,scabies,wikidata
+6181,genus,Schistosoma,diarrhea; nausea,intestinal schistosomiasis; schistosomiasis,wikidata
+620,genus,Shigella,abdominal pain; diarrhea; fever,shigellosis,wikidata
+621,species,Shigella boydii,abdominal pain; diarrhea; fever,shigellosis,wikidata
+622,species,Shigella dysenteriae,abdominal pain; diarrhea; fever,shigellosis,wikidata
+623,species,Shigella flexneri,abdominal pain; diarrhea; fever,shigellosis,wikidata
+624,species,Shigella sonnei,abdominal pain; diarrhea; fever,shigellosis,wikidata
+3050292,species,Simplexvirus humanalpha1,fever; rash,herpes simplex,wikidata
+1279,genus,Staphylococcus,fever; headache; nausea; vomiting,purulent meningitis,wikidata
+1280,species,Staphylococcus aureus,diarrhea; fever; headache; nausea; rash; vomiting,fournier gangrene; staphyloenterotoxemia; toxic shock syndrome,disease_ontology; wikidata
+34105,species,Streptobacillus moniliformis,fever; rash,haverhill fever,disease_ontology; wikidata
+1313,species,Streptococcus pneumoniae,fever; headache; nausea; vomiting,meningitis; purulent meningitis,wikidata
+1314,species,Streptococcus pyogenes,abdominal pain; diarrhea; fever; headache; rash; vomiting,erysipelas; fournier gangrene; scarlet fever; toxic shock syndrome,disease_ontology; wikidata
+6248,species,Strongyloides stercoralis,abdominal pain; cough; diarrhea; fever; headache; meningitis; nausea,strongyloidiasis,wikidata
+94034,species,Taenia multiceps,headache; vomiting,coenurosis,wikidata
+6206,species,Taenia saginata,abdominal pain; diarrhea; nausea,taeniasis saginata,wikidata
+94035,species,Taenia serialis,headache; vomiting,coenurosis,wikidata
+2956525,species,Thogotovirus ozense,fatigue; fever; vomiting,oz virus disease,wikidata
+59264,species,Toxascaris leonina,diarrhea; vomiting,toxascariasis,wikidata
+6264,genus,Toxocara,abdominal pain; cough; fever; headache,toxocariasis,wikidata
+6265,species,Toxocara canis,abdominal pain; cough; fever; headache,toxocariasis,wikidata
+6266,species,Toxocara cati,abdominal pain; cough; fever; headache,toxocariasis,wikidata
+5811,species,Toxoplasma gondii,fever,toxoplasmosis,wikidata
+160,species,Treponema pallidum,fever,yaws,wikidata
+6333,genus,Trichinella,abdominal pain; fever,trichinosis,wikidata
+6335,species,Trichinella nativa,abdominal pain; fever,trichinosis,wikidata
+6334,species,Trichinella spiralis,abdominal pain; fever,trichinosis,wikidata
+6318,genus,Trichostrongylus,abdominal pain; headache,trichostrongyloidosis,wikidata
+40349,species,Trichostrongylus axei,abdominal pain; headache,trichostrongyloidosis,wikidata
+6319,species,Trichostrongylus colubriformis,abdominal pain; headache,trichostrongyloidosis,wikidata
+53330,species,Trichostrongylus probolurus,abdominal pain; headache,trichostrongyloidosis,wikidata
+40352,species,Trichostrongylus vitrinus,abdominal pain; headache,trichostrongyloidosis,wikidata
+36087,species,Trichuris trichiura,abdominal pain; diarrhea,trichuriasis,disease_ontology; wikidata
+5691,species,Trypanosoma brucei,fatigue; fever; headache,african trypanosomiasis,wikidata
+5693,species,Trypanosoma cruzi,diarrhea; fever; vomiting,chagas disease,wikidata
+666,species,Vibrio cholerae,diarrhea; vomiting,cholera,wikidata
+672,species,Vibrio vulnificus,fever,fournier gangrene,wikidata
+630,species,Yersinia enterocolitica,abdominal pain; diarrhea; fever; headache; rash,yersiniosis,wikidata
+632,species,Yersinia pestis,cough; fever; headache; rash; vomiting,plague,wikidata
+633,species,Yersinia pseudotuberculosis,abdominal pain; diarrhea; fever; headache; meningitis; nausea; rash; vomiting,far east scarlet-like fever,wikidata

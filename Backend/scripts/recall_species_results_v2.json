@@ -1,0 +1,2309 @@
+{
+  "summary_micro_recall": {
+    "strict": {
+      "10": {
+        "found": 15,
+        "expected": 45,
+        "recall": 0.333
+      },
+      "100": {
+        "found": 26,
+        "expected": 45,
+        "recall": 0.578
+      },
+      "1000": {
+        "found": 30,
+        "expected": 45,
+        "recall": 0.667
+      }
+    },
+    "balanced": {
+      "10": {
+        "found": 17,
+        "expected": 45,
+        "recall": 0.378
+      },
+      "100": {
+        "found": 34,
+        "expected": 45,
+        "recall": 0.756
+      },
+      "1000": {
+        "found": 38,
+        "expected": 45,
+        "recall": 0.844
+      }
+    },
+    "broad": {
+      "10": {
+        "found": 17,
+        "expected": 45,
+        "recall": 0.378
+      },
+      "100": {
+        "found": 34,
+        "expected": 45,
+        "recall": 0.756
+      },
+      "1000": {
+        "found": 38,
+        "expected": 45,
+        "recall": 0.844
+      }
+    }
+  },
+  "summary_full_library": {
+    "strict": {
+      "kept": 30,
+      "expected": 45,
+      "kept_recall": 0.667,
+      "median_share_of_catalog": 0.0001
+    },
+    "balanced": {
+      "kept": 39,
+      "expected": 45,
+      "kept_recall": 0.867,
+      "median_share_of_catalog": 0.6083
+    },
+    "broad": {
+      "kept": 40,
+      "expected": 45,
+      "kept_recall": 0.889,
+      "median_share_of_catalog": 0.7726
+    }
+  },
+  "results": [
+    {
+      "symptom": "pneumonia",
+      "mode": "strict",
+      "matches": 994,
+      "query_ms": 116,
+      "expected_in_catalog": [
+        "Streptococcus pneumoniae",
+        "Klebsiella pneumoniae",
+        "Haemophilus influenzae",
+        "Legionella pneumophila",
+        "Staphylococcus aureus",
+        "Pseudomonas aeruginosa",
+        "Acinetobacter baumannii"
+      ],
+      "expected_not_in_catalog": [
+        "Mycoplasma pneumoniae"
+      ],
+      "recall_at": {
+        "10": {
+          "found": [
+            "Klebsiella pneumoniae",
+            "Acinetobacter baumannii"
+          ],
+          "recall": 0.286
+        },
+        "100": {
+          "found": [
+            "Streptococcus pneumoniae",
+            "Klebsiella pneumoniae",
+            "Staphylococcus aureus",
+            "Pseudomonas aeruginosa",
+            "Acinetobacter baumannii"
+          ],
+          "recall": 0.714
+        },
+        "1000": {
+          "found": [
+            "Streptococcus pneumoniae",
+            "Klebsiella pneumoniae",
+            "Haemophilus influenzae",
+            "Legionella pneumophila",
+            "Staphylococcus aureus",
+            "Pseudomonas aeruginosa",
+            "Acinetobacter baumannii"
+          ],
+          "recall": 1.0
+        }
+      },
+      "full_library": {
+        "genomes": 994,
+        "share_of_catalog": 0.0005,
+        "kept": [
+          "Streptococcus pneumoniae",
+          "Klebsiella pneumoniae",
+          "Haemophilus influenzae",
+          "Legionella pneumophila",
+          "Staphylococcus aureus",
+          "Pseudomonas aeruginosa",
+          "Acinetobacter baumannii"
+        ],
+        "kept_recall": 1.0
+      },
+      "top10_species": [
+        [
+          "Klebsiella pneumoniae",
+          37
+        ],
+        [
+          "Pseudomonas aeruginosa",
+          26
+        ],
+        [
+          "Acinetobacter baumannii",
+          11
+        ],
+        [
+          "Enterobacter hormaechei",
+          6
+        ],
+        [
+          "Streptococcus pneumoniae",
+          5
+        ],
+        [
+          "Staphylococcus aureus",
+          3
+        ],
+        [
+          "Proteus mirabilis",
+          3
+        ],
+        [
+          "Escherichia coli",
+          3
+        ],
+        [
+          "Enterococcus faecalis",
+          1
+        ],
+        [
+          "Serratia marcescens",
+          1
+        ]
+      ]
+    },
+    {
+      "symptom": "pneumonia",
+      "mode": "balanced",
+      "matches": 1100462,
+      "query_ms": 143,
+      "expected_in_catalog": [
+        "Streptococcus pneumoniae",
+        "Klebsiella pneumoniae",
+        "Haemophilus influenzae",
+        "Legionella pneumophila",
+        "Staphylococcus aureus",
+        "Pseudomonas aeruginosa",
+        "Acinetobacter baumannii"
+      ],
+      "expected_not_in_catalog": [
+        "Mycoplasma pneumoniae"
+      ],
+      "recall_at": {
+        "10": {
+          "found": [
+            "Klebsiella pneumoniae",
+            "Acinetobacter baumannii"
+          ],
+          "recall": 0.286
+        },
+        "100": {
+          "found": [
+            "Streptococcus pneumoniae",
+            "Klebsiella pneumoniae",
+            "Staphylococcus aureus",
+            "Pseudomonas aeruginosa",
+            "Acinetobacter baumannii"
+          ],
+          "recall": 0.714
+        },
+        "1000": {
+          "found": [
+            "Streptococcus pneumoniae",
+            "Klebsiella pneumoniae",
+            "Haemophilus influenzae",
+            "Legionella pneumophila",
+            "Staphylococcus aureus",
+            "Pseudomonas aeruginosa",
+            "Acinetobacter baumannii"
+          ],
+          "recall": 1.0
+        }
+      },
+      "full_library": {
+        "genomes": 1100462,
+        "share_of_catalog": 0.5309,
+        "kept": [
+          "Streptococcus pneumoniae",
+          "Klebsiella pneumoniae",
+          "Haemophilus influenzae",
+          "Legionella pneumophila",
+          "Staphylococcus aureus",
+          "Pseudomonas aeruginosa",
+          "Acinetobacter baumannii"
+        ],
+        "kept_recall": 1.0
+      },
+      "top10_species": [
+        [
+          "Klebsiella pneumoniae",
+          37
+        ],
+        [
+          "Pseudomonas aeruginosa",
+          26
+        ],
+        [
+          "Acinetobacter baumannii",
+          11
+        ],
+        [
+          "Enterobacter hormaechei",
+          6
+        ],
+        [
+          "Streptococcus pneumoniae",
+          5
+        ],
+        [
+          "Staphylococcus aureus",
+          3
+        ],
+        [
+          "Proteus mirabilis",
+          3
+        ],
+        [
+          "Escherichia coli",
+          3
+        ],
+        [
+          "Enterococcus faecalis",
+          1
+        ],
+        [
+          "Serratia marcescens",
+          1
+        ]
+      ]
+    },
+    {
+      "symptom": "pneumonia",
+      "mode": "broad",
+      "matches": 1101855,
+      "query_ms": 119,
+      "expected_in_catalog": [
+        "Streptococcus pneumoniae",
+        "Klebsiella pneumoniae",
+        "Haemophilus influenzae",
+        "Legionella pneumophila",
+        "Staphylococcus aureus",
+        "Pseudomonas aeruginosa",
+        "Acinetobacter baumannii"
+      ],
+      "expected_not_in_catalog": [
+        "Mycoplasma pneumoniae"
+      ],
+      "recall_at": {
+        "10": {
+          "found": [
+            "Klebsiella pneumoniae",
+            "Acinetobacter baumannii"
+          ],
+          "recall": 0.286
+        },
+        "100": {
+          "found": [
+            "Streptococcus pneumoniae",
+            "Klebsiella pneumoniae",
+            "Staphylococcus aureus",
+            "Pseudomonas aeruginosa",
+            "Acinetobacter baumannii"
+          ],
+          "recall": 0.714
+        },
+        "1000": {
+          "found": [
+            "Streptococcus pneumoniae",
+            "Klebsiella pneumoniae",
+            "Haemophilus influenzae",
+            "Legionella pneumophila",
+            "Staphylococcus aureus",
+            "Pseudomonas aeruginosa",
+            "Acinetobacter baumannii"
+          ],
+          "recall": 1.0
+        }
+      },
+      "full_library": {
+        "genomes": 1101855,
+        "share_of_catalog": 0.5315,
+        "kept": [
+          "Streptococcus pneumoniae",
+          "Klebsiella pneumoniae",
+          "Haemophilus influenzae",
+          "Legionella pneumophila",
+          "Staphylococcus aureus",
+          "Pseudomonas aeruginosa",
+          "Acinetobacter baumannii"
+        ],
+        "kept_recall": 1.0
+      },
+      "top10_species": [
+        [
+          "Klebsiella pneumoniae",
+          37
+        ],
+        [
+          "Pseudomonas aeruginosa",
+          26
+        ],
+        [
+          "Acinetobacter baumannii",
+          11
+        ],
+        [
+          "Enterobacter hormaechei",
+          6
+        ],
+        [
+          "Streptococcus pneumoniae",
+          5
+        ],
+        [
+          "Staphylococcus aureus",
+          3
+        ],
+        [
+          "Proteus mirabilis",
+          3
+        ],
+        [
+          "Escherichia coli",
+          3
+        ],
+        [
+          "Enterococcus faecalis",
+          1
+        ],
+        [
+          "Serratia marcescens",
+          1
+        ]
+      ]
+    },
+    {
+      "symptom": "diarrhea",
+      "mode": "strict",
+      "matches": 1289,
+      "query_ms": 135,
+      "expected_in_catalog": [
+        "Campylobacter jejuni",
+        "Salmonella enterica",
+        "Shigella sonnei",
+        "Shigella flexneri",
+        "Escherichia coli",
+        "Clostridioides difficile",
+        "Vibrio cholerae",
+        "Vibrio parahaemolyticus",
+        "Yersinia enterocolitica"
+      ],
+      "expected_not_in_catalog": [],
+      "recall_at": {
+        "10": {
+          "found": [
+            "Salmonella enterica",
+            "Shigella sonnei",
+            "Shigella flexneri",
+            "Escherichia coli"
+          ],
+          "recall": 0.444
+        },
+        "100": {
+          "found": [
+            "Campylobacter jejuni",
+            "Salmonella enterica",
+            "Shigella sonnei",
+            "Shigella flexneri",
+            "Escherichia coli",
+            "Clostridioides difficile",
+            "Vibrio cholerae"
+          ],
+          "recall": 0.778
+        },
+        "1000": {
+          "found": [
+            "Campylobacter jejuni",
+            "Salmonella enterica",
+            "Shigella sonnei",
+            "Shigella flexneri",
+            "Escherichia coli",
+            "Clostridioides difficile",
+            "Vibrio cholerae",
+            "Vibrio parahaemolyticus"
+          ],
+          "recall": 0.889
+        }
+      },
+      "full_library": {
+        "genomes": 1289,
+        "share_of_catalog": 0.0006,
+        "kept": [
+          "Campylobacter jejuni",
+          "Salmonella enterica",
+          "Shigella sonnei",
+          "Shigella flexneri",
+          "Escherichia coli",
+          "Clostridioides difficile",
+          "Vibrio cholerae",
+          "Vibrio parahaemolyticus"
+        ],
+        "kept_recall": 0.889
+      },
+      "top10_species": [
+        [
+          "Escherichia coli",
+          53
+        ],
+        [
+          "Shigella sonnei",
+          9
+        ],
+        [
+          "Salmonella enterica",
+          9
+        ],
+        [
+          "Campylobacter jejuni",
+          7
+        ],
+        [
+          "Shigella boydii",
+          5
+        ],
+        [
+          "Clostridioides difficile",
+          5
+        ],
+        [
+          "Shigella flexneri",
+          3
+        ],
+        [
+          "Shigella dysenteriae",
+          3
+        ],
+        [
+          "Klebsiella pneumoniae",
+          2
+        ],
+        [
+          "Staphylococcus aureus",
+          1
+        ]
+      ]
+    },
+    {
+      "symptom": "diarrhea",
+      "mode": "balanced",
+      "matches": 1718834,
+      "query_ms": 185,
+      "expected_in_catalog": [
+        "Campylobacter jejuni",
+        "Salmonella enterica",
+        "Shigella sonnei",
+        "Shigella flexneri",
+        "Escherichia coli",
+        "Clostridioides difficile",
+        "Vibrio cholerae",
+        "Vibrio parahaemolyticus",
+        "Yersinia enterocolitica"
+      ],
+      "expected_not_in_catalog": [],
+      "recall_at": {
+        "10": {
+          "found": [
+            "Salmonella enterica",
+            "Shigella sonnei",
+            "Shigella flexneri",
+            "Escherichia coli"
+          ],
+          "recall": 0.444
+        },
+        "100": {
+          "found": [
+            "Campylobacter jejuni",
+            "Salmonella enterica",
+            "Shigella sonnei",
+            "Shigella flexneri",
+            "Escherichia coli",
+            "Clostridioides difficile",
+            "Vibrio cholerae"
+          ],
+          "recall": 0.778
+        },
+        "1000": {
+          "found": [
+            "Campylobacter jejuni",
+            "Salmonella enterica",
+            "Shigella sonnei",
+            "Shigella flexneri",
+            "Escherichia coli",
+            "Clostridioides difficile",
+            "Vibrio cholerae",
+            "Vibrio parahaemolyticus"
+          ],
+          "recall": 0.889
+        }
+      },
+      "full_library": {
+        "genomes": 1718834,
+        "share_of_catalog": 0.8292,
+        "kept": [
+          "Campylobacter jejuni",
+          "Salmonella enterica",
+          "Shigella sonnei",
+          "Shigella flexneri",
+          "Escherichia coli",
+          "Clostridioides difficile",
+          "Vibrio cholerae",
+          "Vibrio parahaemolyticus",
+          "Yersinia enterocolitica"
+        ],
+        "kept_recall": 1.0
+      },
+      "top10_species": [
+        [
+          "Escherichia coli",
+          53
+        ],
+        [
+          "Shigella sonnei",
+          9
+        ],
+        [
+          "Salmonella enterica",
+          9
+        ],
+        [
+          "Campylobacter jejuni",
+          7
+        ],
+        [
+          "Shigella boydii",
+          5
+        ],
+        [
+          "Clostridioides difficile",
+          5
+        ],
+        [
+          "Shigella flexneri",
+          3
+        ],
+        [
+          "Shigella dysenteriae",
+          3
+        ],
+        [
+          "Klebsiella pneumoniae",
+          2
+        ],
+        [
+          "Staphylococcus aureus",
+          1
+        ]
+      ]
+    },
+    {
+      "symptom": "diarrhea",
+      "mode": "broad",
+      "matches": 1723355,
+      "query_ms": 512,
+      "expected_in_catalog": [
+        "Campylobacter jejuni",
+        "Salmonella enterica",
+        "Shigella sonnei",
+        "Shigella flexneri",
+        "Escherichia coli",
+        "Clostridioides difficile",
+        "Vibrio cholerae",
+        "Vibrio parahaemolyticus",
+        "Yersinia enterocolitica"
+      ],
+      "expected_not_in_catalog": [],
+      "recall_at": {
+        "10": {
+          "found": [
+            "Salmonella enterica",
+            "Shigella sonnei",
+            "Shigella flexneri",
+            "Escherichia coli"
+          ],
+          "recall": 0.444
+        },
+        "100": {
+          "found": [
+            "Campylobacter jejuni",
+            "Salmonella enterica",
+            "Shigella sonnei",
+            "Shigella flexneri",
+            "Escherichia coli",
+            "Clostridioides difficile",
+            "Vibrio cholerae"
+          ],
+          "recall": 0.778
+        },
+        "1000": {
+          "found": [
+            "Campylobacter jejuni",
+            "Salmonella enterica",
+            "Shigella sonnei",
+            "Shigella flexneri",
+            "Escherichia coli",
+            "Clostridioides difficile",
+            "Vibrio cholerae",
+            "Vibrio parahaemolyticus"
+          ],
+          "recall": 0.889
+        }
+      },
+      "full_library": {
+        "genomes": 1723355,
+        "share_of_catalog": 0.8313,
+        "kept": [
+          "Campylobacter jejuni",
+          "Salmonella enterica",
+          "Shigella sonnei",
+          "Shigella flexneri",
+          "Escherichia coli",
+          "Clostridioides difficile",
+          "Vibrio cholerae",
+          "Vibrio parahaemolyticus",
+          "Yersinia enterocolitica"
+        ],
+        "kept_recall": 1.0
+      },
+      "top10_species": [
+        [
+          "Escherichia coli",
+          53
+        ],
+        [
+          "Shigella sonnei",
+          9
+        ],
+        [
+          "Salmonella enterica",
+          9
+        ],
+        [
+          "Campylobacter jejuni",
+          7
+        ],
+        [
+          "Shigella boydii",
+          5
+        ],
+        [
+          "Clostridioides difficile",
+          5
+        ],
+        [
+          "Shigella flexneri",
+          3
+        ],
+        [
+          "Shigella dysenteriae",
+          3
+        ],
+        [
+          "Klebsiella pneumoniae",
+          2
+        ],
+        [
+          "Staphylococcus aureus",
+          1
+        ]
+      ]
+    },
+    {
+      "symptom": "meningitis",
+      "mode": "strict",
+      "matches": 386,
+      "query_ms": 66,
+      "expected_in_catalog": [
+        "Neisseria meningitidis",
+        "Streptococcus pneumoniae",
+        "Haemophilus influenzae",
+        "Listeria monocytogenes",
+        "Streptococcus agalactiae",
+        "Escherichia coli"
+      ],
+      "expected_not_in_catalog": [],
+      "recall_at": {
+        "10": {
+          "found": [
+            "Neisseria meningitidis",
+            "Streptococcus agalactiae"
+          ],
+          "recall": 0.333
+        },
+        "100": {
+          "found": [
+            "Neisseria meningitidis",
+            "Streptococcus pneumoniae",
+            "Haemophilus influenzae",
+            "Listeria monocytogenes",
+            "Streptococcus agalactiae",
+            "Escherichia coli"
+          ],
+          "recall": 1.0
+        },
+        "1000": {
+          "found": [
+            "Neisseria meningitidis",
+            "Streptococcus pneumoniae",
+            "Haemophilus influenzae",
+            "Listeria monocytogenes",
+            "Streptococcus agalactiae",
+            "Escherichia coli"
+          ],
+          "recall": 1.0
+        }
+      },
+      "full_library": {
+        "genomes": 386,
+        "share_of_catalog": 0.0002,
+        "kept": [
+          "Neisseria meningitidis",
+          "Streptococcus pneumoniae",
+          "Haemophilus influenzae",
+          "Listeria monocytogenes",
+          "Streptococcus agalactiae",
+          "Escherichia coli"
+        ],
+        "kept_recall": 1.0
+      },
+      "top10_species": [
+        [
+          "Neisseria meningitidis",
+          49
+        ],
+        [
+          "Listeria monocytogenes",
+          11
+        ],
+        [
+          "Streptococcus suis",
+          9
+        ],
+        [
+          "Escherichia coli",
+          6
+        ],
+        [
+          "Streptococcus agalactiae",
+          5
+        ],
+        [
+          "Streptococcus pneumoniae",
+          4
+        ],
+        [
+          "Acinetobacter baumannii",
+          3
+        ],
+        [
+          "Klebsiella pneumoniae",
+          3
+        ],
+        [
+          "Haemophilus influenzae",
+          3
+        ],
+        [
+          "Streptococcus pyogenes",
+          2
+        ]
+      ]
+    },
+    {
+      "symptom": "meningitis",
+      "mode": "balanced",
+      "matches": 1601245,
+      "query_ms": 140,
+      "expected_in_catalog": [
+        "Neisseria meningitidis",
+        "Streptococcus pneumoniae",
+        "Haemophilus influenzae",
+        "Listeria monocytogenes",
+        "Streptococcus agalactiae",
+        "Escherichia coli"
+      ],
+      "expected_not_in_catalog": [],
+      "recall_at": {
+        "10": {
+          "found": [
+            "Neisseria meningitidis",
+            "Streptococcus agalactiae"
+          ],
+          "recall": 0.333
+        },
+        "100": {
+          "found": [
+            "Neisseria meningitidis",
+            "Streptococcus pneumoniae",
+            "Haemophilus influenzae",
+            "Listeria monocytogenes",
+            "Streptococcus agalactiae",
+            "Escherichia coli"
+          ],
+          "recall": 1.0
+        },
+        "1000": {
+          "found": [
+            "Neisseria meningitidis",
+            "Streptococcus pneumoniae",
+            "Haemophilus influenzae",
+            "Listeria monocytogenes",
+            "Streptococcus agalactiae",
+            "Escherichia coli"
+          ],
+          "recall": 1.0
+        }
+      },
+      "full_library": {
+        "genomes": 1601245,
+        "share_of_catalog": 0.7724,
+        "kept": [
+          "Neisseria meningitidis",
+          "Streptococcus pneumoniae",
+          "Haemophilus influenzae",
+          "Listeria monocytogenes",
+          "Streptococcus agalactiae",
+          "Escherichia coli"
+        ],
+        "kept_recall": 1.0
+      },
+      "top10_species": [
+        [
+          "Neisseria meningitidis",
+          49
+        ],
+        [
+          "Listeria monocytogenes",
+          11
+        ],
+        [
+          "Streptococcus suis",
+          9
+        ],
+        [
+          "Escherichia coli",
+          6
+        ],
+        [
+          "Streptococcus agalactiae",
+          5
+        ],
+        [
+          "Streptococcus pneumoniae",
+          4
+        ],
+        [
+          "Acinetobacter baumannii",
+          3
+        ],
+        [
+          "Klebsiella pneumoniae",
+          3
+        ],
+        [
+          "Haemophilus influenzae",
+          3
+        ],
+        [
+          "Streptococcus pyogenes",
+          2
+        ]
+      ]
+    },
+    {
+      "symptom": "meningitis",
+      "mode": "broad",
+      "matches": 1601531,
+      "query_ms": 130,
+      "expected_in_catalog": [
+        "Neisseria meningitidis",
+        "Streptococcus pneumoniae",
+        "Haemophilus influenzae",
+        "Listeria monocytogenes",
+        "Streptococcus agalactiae",
+        "Escherichia coli"
+      ],
+      "expected_not_in_catalog": [],
+      "recall_at": {
+        "10": {
+          "found": [
+            "Neisseria meningitidis",
+            "Streptococcus agalactiae"
+          ],
+          "recall": 0.333
+        },
+        "100": {
+          "found": [
+            "Neisseria meningitidis",
+            "Streptococcus pneumoniae",
+            "Haemophilus influenzae",
+            "Listeria monocytogenes",
+            "Streptococcus agalactiae",
+            "Escherichia coli"
+          ],
+          "recall": 1.0
+        },
+        "1000": {
+          "found": [
+            "Neisseria meningitidis",
+            "Streptococcus pneumoniae",
+            "Haemophilus influenzae",
+            "Listeria monocytogenes",
+            "Streptococcus agalactiae",
+            "Escherichia coli"
+          ],
+          "recall": 1.0
+        }
+      },
+      "full_library": {
+        "genomes": 1601531,
+        "share_of_catalog": 0.7726,
+        "kept": [
+          "Neisseria meningitidis",
+          "Streptococcus pneumoniae",
+          "Haemophilus influenzae",
+          "Listeria monocytogenes",
+          "Streptococcus agalactiae",
+          "Escherichia coli"
+        ],
+        "kept_recall": 1.0
+      },
+      "top10_species": [
+        [
+          "Neisseria meningitidis",
+          49
+        ],
+        [
+          "Listeria monocytogenes",
+          11
+        ],
+        [
+          "Streptococcus suis",
+          9
+        ],
+        [
+          "Escherichia coli",
+          6
+        ],
+        [
+          "Streptococcus agalactiae",
+          5
+        ],
+        [
+          "Streptococcus pneumoniae",
+          4
+        ],
+        [
+          "Acinetobacter baumannii",
+          3
+        ],
+        [
+          "Klebsiella pneumoniae",
+          3
+        ],
+        [
+          "Haemophilus influenzae",
+          3
+        ],
+        [
+          "Streptococcus pyogenes",
+          2
+        ]
+      ]
+    },
+    {
+      "symptom": "cough",
+      "mode": "strict",
+      "matches": 24,
+      "query_ms": 66,
+      "expected_in_catalog": [
+        "Mycobacterium tuberculosis",
+        "Streptococcus pneumoniae",
+        "Haemophilus influenzae",
+        "Klebsiella pneumoniae"
+      ],
+      "expected_not_in_catalog": [
+        "Bordetella pertussis",
+        "Mycoplasma pneumoniae"
+      ],
+      "recall_at": {
+        "10": {
+          "found": [
+            "Haemophilus influenzae",
+            "Klebsiella pneumoniae"
+          ],
+          "recall": 0.5
+        },
+        "100": {
+          "found": [
+            "Haemophilus influenzae",
+            "Klebsiella pneumoniae"
+          ],
+          "recall": 0.5
+        },
+        "1000": {
+          "found": [
+            "Haemophilus influenzae",
+            "Klebsiella pneumoniae"
+          ],
+          "recall": 0.5
+        }
+      },
+      "full_library": {
+        "genomes": 24,
+        "share_of_catalog": 0.0,
+        "kept": [
+          "Haemophilus influenzae",
+          "Klebsiella pneumoniae"
+        ],
+        "kept_recall": 0.5
+      },
+      "top10_species": [
+        [
+          "Enterobacter hormaechei",
+          7
+        ],
+        [
+          "Pseudomonas aeruginosa",
+          6
+        ],
+        [
+          "Haemophilus influenzae",
+          2
+        ],
+        [
+          "Proteus mirabilis",
+          2
+        ],
+        [
+          "Serratia marcescens",
+          1
+        ],
+        [
+          "Klebsiella pneumoniae",
+          1
+        ],
+        [
+          "Enterobacter roggenkampii",
+          1
+        ],
+        [
+          "Enterobacter kobei",
+          1
+        ],
+        [
+          "Providencia stuartii",
+          1
+        ],
+        [
+          "Campylobacter fetus",
+          1
+        ]
+      ]
+    },
+    {
+      "symptom": "cough",
+      "mode": "balanced",
+      "matches": 850323,
+      "query_ms": 223,
+      "expected_in_catalog": [
+        "Mycobacterium tuberculosis",
+        "Streptococcus pneumoniae",
+        "Haemophilus influenzae",
+        "Klebsiella pneumoniae"
+      ],
+      "expected_not_in_catalog": [
+        "Bordetella pertussis",
+        "Mycoplasma pneumoniae"
+      ],
+      "recall_at": {
+        "10": {
+          "found": [
+            "Haemophilus influenzae",
+            "Klebsiella pneumoniae"
+          ],
+          "recall": 0.5
+        },
+        "100": {
+          "found": [
+            "Mycobacterium tuberculosis",
+            "Haemophilus influenzae",
+            "Klebsiella pneumoniae"
+          ],
+          "recall": 0.75
+        },
+        "1000": {
+          "found": [
+            "Mycobacterium tuberculosis",
+            "Haemophilus influenzae",
+            "Klebsiella pneumoniae"
+          ],
+          "recall": 0.75
+        }
+      },
+      "full_library": {
+        "genomes": 850323,
+        "share_of_catalog": 0.4102,
+        "kept": [
+          "Mycobacterium tuberculosis",
+          "Haemophilus influenzae",
+          "Klebsiella pneumoniae"
+        ],
+        "kept_recall": 0.75
+      },
+      "top10_species": [
+        [
+          "Salmonella enterica",
+          26
+        ],
+        [
+          "Mycobacterium tuberculosis",
+          16
+        ],
+        [
+          "Pseudomonas aeruginosa",
+          13
+        ],
+        [
+          "Haemophilus influenzae",
+          9
+        ],
+        [
+          "Enterobacter hormaechei",
+          8
+        ],
+        [
+          "Legionella pneumophila",
+          6
+        ],
+        [
+          "Klebsiella pneumoniae",
+          5
+        ],
+        [
+          "Proteus mirabilis",
+          3
+        ],
+        [
+          "Providencia stuartii",
+          3
+        ],
+        [
+          "Campylobacter fetus",
+          3
+        ]
+      ]
+    },
+    {
+      "symptom": "cough",
+      "mode": "broad",
+      "matches": 1701629,
+      "query_ms": 797,
+      "expected_in_catalog": [
+        "Mycobacterium tuberculosis",
+        "Streptococcus pneumoniae",
+        "Haemophilus influenzae",
+        "Klebsiella pneumoniae"
+      ],
+      "expected_not_in_catalog": [
+        "Bordetella pertussis",
+        "Mycoplasma pneumoniae"
+      ],
+      "recall_at": {
+        "10": {
+          "found": [
+            "Haemophilus influenzae",
+            "Klebsiella pneumoniae"
+          ],
+          "recall": 0.5
+        },
+        "100": {
+          "found": [
+            "Mycobacterium tuberculosis",
+            "Haemophilus influenzae",
+            "Klebsiella pneumoniae"
+          ],
+          "recall": 0.75
+        },
+        "1000": {
+          "found": [
+            "Mycobacterium tuberculosis",
+            "Haemophilus influenzae",
+            "Klebsiella pneumoniae"
+          ],
+          "recall": 0.75
+        }
+      },
+      "full_library": {
+        "genomes": 1701629,
+        "share_of_catalog": 0.8209,
+        "kept": [
+          "Mycobacterium tuberculosis",
+          "Streptococcus pneumoniae",
+          "Haemophilus influenzae",
+          "Klebsiella pneumoniae"
+        ],
+        "kept_recall": 1.0
+      },
+      "top10_species": [
+        [
+          "Salmonella enterica",
+          26
+        ],
+        [
+          "Mycobacterium tuberculosis",
+          16
+        ],
+        [
+          "Pseudomonas aeruginosa",
+          13
+        ],
+        [
+          "Haemophilus influenzae",
+          9
+        ],
+        [
+          "Enterobacter hormaechei",
+          8
+        ],
+        [
+          "Legionella pneumophila",
+          6
+        ],
+        [
+          "Klebsiella pneumoniae",
+          5
+        ],
+        [
+          "Proteus mirabilis",
+          3
+        ],
+        [
+          "Providencia stuartii",
+          3
+        ],
+        [
+          "Campylobacter fetus",
+          3
+        ]
+      ]
+    },
+    {
+      "symptom": "fever",
+      "mode": "strict",
+      "matches": 255,
+      "query_ms": 66,
+      "expected_in_catalog": [
+        "Salmonella enterica",
+        "Streptococcus pyogenes",
+        "Neisseria meningitidis",
+        "Staphylococcus aureus"
+      ],
+      "expected_not_in_catalog": [
+        "Brucella melitensis",
+        "Rickettsia rickettsii"
+      ],
+      "recall_at": {
+        "10": {
+          "found": [
+            "Salmonella enterica",
+            "Streptococcus pyogenes"
+          ],
+          "recall": 0.5
+        },
+        "100": {
+          "found": [
+            "Salmonella enterica",
+            "Streptococcus pyogenes",
+            "Staphylococcus aureus"
+          ],
+          "recall": 0.75
+        },
+        "1000": {
+          "found": [
+            "Salmonella enterica",
+            "Streptococcus pyogenes",
+            "Neisseria meningitidis",
+            "Staphylococcus aureus"
+          ],
+          "recall": 1.0
+        }
+      },
+      "full_library": {
+        "genomes": 255,
+        "share_of_catalog": 0.0001,
+        "kept": [
+          "Salmonella enterica",
+          "Streptococcus pyogenes",
+          "Neisseria meningitidis",
+          "Staphylococcus aureus"
+        ],
+        "kept_recall": 1.0
+      },
+      "top10_species": [
+        [
+          "Salmonella enterica",
+          48
+        ],
+        [
+          "Streptococcus pyogenes",
+          17
+        ],
+        [
+          "Enterobacter hormaechei",
+          12
+        ],
+        [
+          "Klebsiella pneumoniae",
+          5
+        ],
+        [
+          "Pseudomonas aeruginosa",
+          4
+        ],
+        [
+          "Haemophilus influenzae",
+          3
+        ],
+        [
+          "Klebsiella ornithinolytica",
+          2
+        ],
+        [
+          "Staphylococcus aureus",
+          2
+        ],
+        [
+          "Providencia rettgeri",
+          1
+        ],
+        [
+          "Citrobacter freundii",
+          1
+        ]
+      ]
+    },
+    {
+      "symptom": "fever",
+      "mode": "balanced",
+      "matches": 1872088,
+      "query_ms": 189,
+      "expected_in_catalog": [
+        "Salmonella enterica",
+        "Streptococcus pyogenes",
+        "Neisseria meningitidis",
+        "Staphylococcus aureus"
+      ],
+      "expected_not_in_catalog": [
+        "Brucella melitensis",
+        "Rickettsia rickettsii"
+      ],
+      "recall_at": {
+        "10": {
+          "found": [
+            "Salmonella enterica",
+            "Streptococcus pyogenes"
+          ],
+          "recall": 0.5
+        },
+        "100": {
+          "found": [
+            "Salmonella enterica",
+            "Streptococcus pyogenes",
+            "Staphylococcus aureus"
+          ],
+          "recall": 0.75
+        },
+        "1000": {
+          "found": [
+            "Salmonella enterica",
+            "Streptococcus pyogenes",
+            "Neisseria meningitidis",
+            "Staphylococcus aureus"
+          ],
+          "recall": 1.0
+        }
+      },
+      "full_library": {
+        "genomes": 1872088,
+        "share_of_catalog": 0.9031,
+        "kept": [
+          "Salmonella enterica",
+          "Streptococcus pyogenes",
+          "Neisseria meningitidis",
+          "Staphylococcus aureus"
+        ],
+        "kept_recall": 1.0
+      },
+      "top10_species": [
+        [
+          "Salmonella enterica",
+          48
+        ],
+        [
+          "Streptococcus pyogenes",
+          17
+        ],
+        [
+          "Enterobacter hormaechei",
+          12
+        ],
+        [
+          "Klebsiella pneumoniae",
+          5
+        ],
+        [
+          "Pseudomonas aeruginosa",
+          4
+        ],
+        [
+          "Haemophilus influenzae",
+          3
+        ],
+        [
+          "Klebsiella ornithinolytica",
+          2
+        ],
+        [
+          "Staphylococcus aureus",
+          2
+        ],
+        [
+          "Providencia rettgeri",
+          1
+        ],
+        [
+          "Citrobacter freundii",
+          1
+        ]
+      ]
+    },
+    {
+      "symptom": "fever",
+      "mode": "broad",
+      "matches": 1899780,
+      "query_ms": 385,
+      "expected_in_catalog": [
+        "Salmonella enterica",
+        "Streptococcus pyogenes",
+        "Neisseria meningitidis",
+        "Staphylococcus aureus"
+      ],
+      "expected_not_in_catalog": [
+        "Brucella melitensis",
+        "Rickettsia rickettsii"
+      ],
+      "recall_at": {
+        "10": {
+          "found": [
+            "Salmonella enterica",
+            "Streptococcus pyogenes"
+          ],
+          "recall": 0.5
+        },
+        "100": {
+          "found": [
+            "Salmonella enterica",
+            "Streptococcus pyogenes",
+            "Staphylococcus aureus"
+          ],
+          "recall": 0.75
+        },
+        "1000": {
+          "found": [
+            "Salmonella enterica",
+            "Streptococcus pyogenes",
+            "Neisseria meningitidis",
+            "Staphylococcus aureus"
+          ],
+          "recall": 1.0
+        }
+      },
+      "full_library": {
+        "genomes": 1899780,
+        "share_of_catalog": 0.9164,
+        "kept": [
+          "Salmonella enterica",
+          "Streptococcus pyogenes",
+          "Neisseria meningitidis",
+          "Staphylococcus aureus"
+        ],
+        "kept_recall": 1.0
+      },
+      "top10_species": [
+        [
+          "Salmonella enterica",
+          48
+        ],
+        [
+          "Streptococcus pyogenes",
+          17
+        ],
+        [
+          "Enterobacter hormaechei",
+          12
+        ],
+        [
+          "Klebsiella pneumoniae",
+          5
+        ],
+        [
+          "Pseudomonas aeruginosa",
+          4
+        ],
+        [
+          "Haemophilus influenzae",
+          3
+        ],
+        [
+          "Klebsiella ornithinolytica",
+          2
+        ],
+        [
+          "Staphylococcus aureus",
+          2
+        ],
+        [
+          "Providencia rettgeri",
+          1
+        ],
+        [
+          "Citrobacter freundii",
+          1
+        ]
+      ]
+    },
+    {
+      "symptom": "vomiting",
+      "mode": "strict",
+      "matches": 11,
+      "query_ms": 68,
+      "expected_in_catalog": [
+        "Bacillus cereus",
+        "Staphylococcus aureus",
+        "Salmonella enterica",
+        "Vibrio parahaemolyticus",
+        "Clostridium perfringens",
+        "Escherichia coli"
+      ],
+      "expected_not_in_catalog": [],
+      "recall_at": {
+        "10": {
+          "found": [
+            "Bacillus cereus"
+          ],
+          "recall": 0.167
+        },
+        "100": {
+          "found": [
+            "Bacillus cereus"
+          ],
+          "recall": 0.167
+        },
+        "1000": {
+          "found": [
+            "Bacillus cereus"
+          ],
+          "recall": 0.167
+        }
+      },
+      "full_library": {
+        "genomes": 11,
+        "share_of_catalog": 0.0,
+        "kept": [
+          "Bacillus cereus"
+        ],
+        "kept_recall": 0.167
+      },
+      "top10_species": [
+        [
+          "Vibrio cholerae",
+          6
+        ],
+        [
+          "Proteus mirabilis",
+          1
+        ],
+        [
+          "Enterobacter hormaechei",
+          1
+        ],
+        [
+          "Bacillus cereus",
+          1
+        ],
+        [
+          "Streptococcus agalactiae",
+          1
+        ],
+        [
+          "Bacillus paranthracis",
+          1
+        ]
+      ]
+    },
+    {
+      "symptom": "vomiting",
+      "mode": "balanced",
+      "matches": 796106,
+      "query_ms": 206,
+      "expected_in_catalog": [
+        "Bacillus cereus",
+        "Staphylococcus aureus",
+        "Salmonella enterica",
+        "Vibrio parahaemolyticus",
+        "Clostridium perfringens",
+        "Escherichia coli"
+      ],
+      "expected_not_in_catalog": [],
+      "recall_at": {
+        "10": {
+          "found": [
+            "Bacillus cereus"
+          ],
+          "recall": 0.167
+        },
+        "100": {
+          "found": [
+            "Bacillus cereus",
+            "Staphylococcus aureus",
+            "Escherichia coli"
+          ],
+          "recall": 0.5
+        },
+        "1000": {
+          "found": [
+            "Bacillus cereus",
+            "Staphylococcus aureus",
+            "Escherichia coli"
+          ],
+          "recall": 0.5
+        }
+      },
+      "full_library": {
+        "genomes": 796106,
+        "share_of_catalog": 0.384,
+        "kept": [
+          "Bacillus cereus",
+          "Staphylococcus aureus",
+          "Escherichia coli"
+        ],
+        "kept_recall": 0.5
+      },
+      "top10_species": [
+        [
+          "Escherichia coli",
+          24
+        ],
+        [
+          "Staphylococcus aureus",
+          15
+        ],
+        [
+          "Vibrio cholerae",
+          12
+        ],
+        [
+          "Streptococcus pneumoniae",
+          10
+        ],
+        [
+          "Streptococcus pyogenes",
+          10
+        ],
+        [
+          "Bacillus cereus",
+          7
+        ],
+        [
+          "Streptococcus agalactiae",
+          5
+        ],
+        [
+          "Neisseria meningitidis",
+          5
+        ],
+        [
+          "Listeria monocytogenes",
+          4
+        ],
+        [
+          "Proteus mirabilis",
+          2
+        ]
+      ]
+    },
+    {
+      "symptom": "vomiting",
+      "mode": "broad",
+      "matches": 965820,
+      "query_ms": 445,
+      "expected_in_catalog": [
+        "Bacillus cereus",
+        "Staphylococcus aureus",
+        "Salmonella enterica",
+        "Vibrio parahaemolyticus",
+        "Clostridium perfringens",
+        "Escherichia coli"
+      ],
+      "expected_not_in_catalog": [],
+      "recall_at": {
+        "10": {
+          "found": [
+            "Bacillus cereus"
+          ],
+          "recall": 0.167
+        },
+        "100": {
+          "found": [
+            "Bacillus cereus",
+            "Staphylococcus aureus",
+            "Escherichia coli"
+          ],
+          "recall": 0.5
+        },
+        "1000": {
+          "found": [
+            "Bacillus cereus",
+            "Staphylococcus aureus",
+            "Escherichia coli"
+          ],
+          "recall": 0.5
+        }
+      },
+      "full_library": {
+        "genomes": 965820,
+        "share_of_catalog": 0.4659,
+        "kept": [
+          "Bacillus cereus",
+          "Staphylococcus aureus",
+          "Escherichia coli"
+        ],
+        "kept_recall": 0.5
+      },
+      "top10_species": [
+        [
+          "Escherichia coli",
+          24
+        ],
+        [
+          "Staphylococcus aureus",
+          15
+        ],
+        [
+          "Vibrio cholerae",
+          12
+        ],
+        [
+          "Streptococcus pneumoniae",
+          10
+        ],
+        [
+          "Streptococcus pyogenes",
+          10
+        ],
+        [
+          "Bacillus cereus",
+          7
+        ],
+        [
+          "Streptococcus agalactiae",
+          5
+        ],
+        [
+          "Neisseria meningitidis",
+          5
+        ],
+        [
+          "Listeria monocytogenes",
+          4
+        ],
+        [
+          "Proteus mirabilis",
+          2
+        ]
+      ]
+    },
+    {
+      "symptom": "abdominal pain",
+      "mode": "strict",
+      "matches": 7,
+      "query_ms": 68,
+      "expected_in_catalog": [
+        "Campylobacter jejuni",
+        "Salmonella enterica",
+        "Yersinia enterocolitica",
+        "Shigella sonnei",
+        "Escherichia coli",
+        "Clostridioides difficile"
+      ],
+      "expected_not_in_catalog": [
+        "Helicobacter pylori"
+      ],
+      "recall_at": {
+        "10": {
+          "found": [
+            "Yersinia enterocolitica",
+            "Escherichia coli"
+          ],
+          "recall": 0.333
+        },
+        "100": {
+          "found": [
+            "Yersinia enterocolitica",
+            "Escherichia coli"
+          ],
+          "recall": 0.333
+        },
+        "1000": {
+          "found": [
+            "Yersinia enterocolitica",
+            "Escherichia coli"
+          ],
+          "recall": 0.333
+        }
+      },
+      "full_library": {
+        "genomes": 7,
+        "share_of_catalog": 0.0,
+        "kept": [
+          "Yersinia enterocolitica",
+          "Escherichia coli"
+        ],
+        "kept_recall": 0.333
+      },
+      "top10_species": [
+        [
+          "Neisseria gonorrhoeae",
+          5
+        ],
+        [
+          "Escherichia coli",
+          1
+        ],
+        [
+          "Yersinia enterocolitica",
+          1
+        ]
+      ]
+    },
+    {
+      "symptom": "abdominal pain",
+      "mode": "balanced",
+      "matches": 1260924,
+      "query_ms": 145,
+      "expected_in_catalog": [
+        "Campylobacter jejuni",
+        "Salmonella enterica",
+        "Yersinia enterocolitica",
+        "Shigella sonnei",
+        "Escherichia coli",
+        "Clostridioides difficile"
+      ],
+      "expected_not_in_catalog": [
+        "Helicobacter pylori"
+      ],
+      "recall_at": {
+        "10": {
+          "found": [
+            "Salmonella enterica",
+            "Yersinia enterocolitica",
+            "Escherichia coli"
+          ],
+          "recall": 0.5
+        },
+        "100": {
+          "found": [
+            "Campylobacter jejuni",
+            "Salmonella enterica",
+            "Yersinia enterocolitica",
+            "Shigella sonnei",
+            "Escherichia coli"
+          ],
+          "recall": 0.833
+        },
+        "1000": {
+          "found": [
+            "Campylobacter jejuni",
+            "Salmonella enterica",
+            "Yersinia enterocolitica",
+            "Shigella sonnei",
+            "Escherichia coli"
+          ],
+          "recall": 0.833
+        }
+      },
+      "full_library": {
+        "genomes": 1260924,
+        "share_of_catalog": 0.6083,
+        "kept": [
+          "Campylobacter jejuni",
+          "Salmonella enterica",
+          "Yersinia enterocolitica",
+          "Shigella sonnei",
+          "Escherichia coli"
+        ],
+        "kept_recall": 0.833
+      },
+      "top10_species": [
+        [
+          "Escherichia coli",
+          37
+        ],
+        [
+          "Salmonella enterica",
+          16
+        ],
+        [
+          "Streptococcus pyogenes",
+          11
+        ],
+        [
+          "Neisseria gonorrhoeae",
+          9
+        ],
+        [
+          "Campylobacter jejuni",
+          7
+        ],
+        [
+          "Bacillus cereus",
+          6
+        ],
+        [
+          "Shigella flexneri",
+          4
+        ],
+        [
+          "Yersinia enterocolitica",
+          3
+        ],
+        [
+          "Shigella boydii",
+          3
+        ],
+        [
+          "Shigella sonnei",
+          2
+        ]
+      ]
+    },
+    {
+      "symptom": "abdominal pain",
+      "mode": "broad",
+      "matches": 1261768,
+      "query_ms": 131,
+      "expected_in_catalog": [
+        "Campylobacter jejuni",
+        "Salmonella enterica",
+        "Yersinia enterocolitica",
+        "Shigella sonnei",
+        "Escherichia coli",
+        "Clostridioides difficile"
+      ],
+      "expected_not_in_catalog": [
+        "Helicobacter pylori"
+      ],
+      "recall_at": {
+        "10": {
+          "found": [
+            "Salmonella enterica",
+            "Yersinia enterocolitica",
+            "Escherichia coli"
+          ],
+          "recall": 0.5
+        },
+        "100": {
+          "found": [
+            "Campylobacter jejuni",
+            "Salmonella enterica",
+            "Yersinia enterocolitica",
+            "Shigella sonnei",
+            "Escherichia coli"
+          ],
+          "recall": 0.833
+        },
+        "1000": {
+          "found": [
+            "Campylobacter jejuni",
+            "Salmonella enterica",
+            "Yersinia enterocolitica",
+            "Shigella sonnei",
+            "Escherichia coli"
+          ],
+          "recall": 0.833
+        }
+      },
+      "full_library": {
+        "genomes": 1261768,
+        "share_of_catalog": 0.6087,
+        "kept": [
+          "Campylobacter jejuni",
+          "Salmonella enterica",
+          "Yersinia enterocolitica",
+          "Shigella sonnei",
+          "Escherichia coli"
+        ],
+        "kept_recall": 0.833
+      },
+      "top10_species": [
+        [
+          "Escherichia coli",
+          37
+        ],
+        [
+          "Salmonella enterica",
+          16
+        ],
+        [
+          "Streptococcus pyogenes",
+          11
+        ],
+        [
+          "Neisseria gonorrhoeae",
+          9
+        ],
+        [
+          "Campylobacter jejuni",
+          7
+        ],
+        [
+          "Bacillus cereus",
+          6
+        ],
+        [
+          "Shigella flexneri",
+          4
+        ],
+        [
+          "Yersinia enterocolitica",
+          3
+        ],
+        [
+          "Shigella boydii",
+          3
+        ],
+        [
+          "Shigella sonnei",
+          2
+        ]
+      ]
+    },
+    {
+      "symptom": "rash",
+      "mode": "strict",
+      "matches": 4,
+      "query_ms": 67,
+      "expected_in_catalog": [
+        "Streptococcus pyogenes",
+        "Neisseria meningitidis",
+        "Treponema pallidum"
+      ],
+      "expected_not_in_catalog": [
+        "Rickettsia rickettsii",
+        "Borreliella burgdorferi"
+      ],
+      "recall_at": {
+        "10": {
+          "found": [],
+          "recall": 0.0
+        },
+        "100": {
+          "found": [],
+          "recall": 0.0
+        },
+        "1000": {
+          "found": [],
+          "recall": 0.0
+        }
+      },
+      "full_library": {
+        "genomes": 4,
+        "share_of_catalog": 0.0,
+        "kept": [],
+        "kept_recall": 0.0
+      },
+      "top10_species": [
+        [
+          "Candidozyma auris",
+          2
+        ],
+        [
+          "Vibrio vulnificus",
+          1
+        ],
+        [
+          "Staphylococcus aureus",
+          1
+        ]
+      ]
+    },
+    {
+      "symptom": "rash",
+      "mode": "balanced",
+      "matches": 796487,
+      "query_ms": 249,
+      "expected_in_catalog": [
+        "Streptococcus pyogenes",
+        "Neisseria meningitidis",
+        "Treponema pallidum"
+      ],
+      "expected_not_in_catalog": [
+        "Rickettsia rickettsii",
+        "Borreliella burgdorferi"
+      ],
+      "recall_at": {
+        "10": {
+          "found": [
+            "Neisseria meningitidis"
+          ],
+          "recall": 0.333
+        },
+        "100": {
+          "found": [
+            "Streptococcus pyogenes",
+            "Neisseria meningitidis"
+          ],
+          "recall": 0.667
+        },
+        "1000": {
+          "found": [
+            "Streptococcus pyogenes",
+            "Neisseria meningitidis"
+          ],
+          "recall": 0.667
+        }
+      },
+      "full_library": {
+        "genomes": 796487,
+        "share_of_catalog": 0.3842,
+        "kept": [
+          "Streptococcus pyogenes",
+          "Neisseria meningitidis"
+        ],
+        "kept_recall": 0.667
+      },
+      "top10_species": [
+        [
+          "Staphylococcus aureus",
+          30
+        ],
+        [
+          "Salmonella enterica",
+          30
+        ],
+        [
+          "Neisseria meningitidis",
+          15
+        ],
+        [
+          "Streptococcus pyogenes",
+          14
+        ],
+        [
+          "Vibrio vulnificus",
+          5
+        ],
+        [
+          "Candidozyma auris",
+          3
+        ],
+        [
+          "Yersinia enterocolitica",
+          3
+        ]
+      ]
+    },
+    {
+      "symptom": "rash",
+      "mode": "broad",
+      "matches": 802365,
+      "query_ms": 737,
+      "expected_in_catalog": [
+        "Streptococcus pyogenes",
+        "Neisseria meningitidis",
+        "Treponema pallidum"
+      ],
+      "expected_not_in_catalog": [
+        "Rickettsia rickettsii",
+        "Borreliella burgdorferi"
+      ],
+      "recall_at": {
+        "10": {
+          "found": [
+            "Neisseria meningitidis"
+          ],
+          "recall": 0.333
+        },
+        "100": {
+          "found": [
+            "Streptococcus pyogenes",
+            "Neisseria meningitidis"
+          ],
+          "recall": 0.667
+        },
+        "1000": {
+          "found": [
+            "Streptococcus pyogenes",
+            "Neisseria meningitidis"
+          ],
+          "recall": 0.667
+        }
+      },
+      "full_library": {
+        "genomes": 802365,
+        "share_of_catalog": 0.3871,
+        "kept": [
+          "Streptococcus pyogenes",
+          "Neisseria meningitidis"
+        ],
+        "kept_recall": 0.667
+      },
+      "top10_species": [
+        [
+          "Staphylococcus aureus",
+          30
+        ],
+        [
+          "Salmonella enterica",
+          30
+        ],
+        [
+          "Neisseria meningitidis",
+          15
+        ],
+        [
+          "Streptococcus pyogenes",
+          14
+        ],
+        [
+          "Vibrio vulnificus",
+          5
+        ],
+        [
+          "Candidozyma auris",
+          3
+        ],
+        [
+          "Yersinia enterocolitica",
+          3
+        ]
+      ]
+    }
+  ]
+}

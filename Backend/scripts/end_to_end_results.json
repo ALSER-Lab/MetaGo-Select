@@ -1,0 +1,3001 @@
+{
+  "catalog_genomes": 2072992,
+  "reference_settings": "balanced + complete genomes",
+  "models": {
+    "google/gemini-2.5-flash": {
+      "requests": 16,
+      "libraries_built": 16,
+      "asked_question": 0,
+      "fallbacks": 0,
+      "kept": 78,
+      "expected": 90,
+      "median_share": 0.38403717911115914,
+      "libraries_over_10pct": 8,
+      "rows": [
+        {
+          "symptom": "pneumonia",
+          "style": "explicit",
+          "message": "Complete genomes of bacteria linked to pneumonia",
+          "source": "OpenRouter \u00b7 google/gemini-2.5-flash",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [
+              "Complete Genome"
+            ],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "pneumonia"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 24610,
+          "share": 0.011871729365091616,
+          "kept": [
+            "Streptococcus pneumoniae",
+            "Klebsiella pneumoniae",
+            "Haemophilus influenzae",
+            "Legionella pneumophila",
+            "Staphylococcus aureus",
+            "Pseudomonas aeruginosa",
+            "Acinetobacter baumannii"
+          ],
+          "expected": 7
+        },
+        {
+          "symptom": "pneumonia",
+          "style": "casual",
+          "message": "My patients have pneumonia. Which reference genomes should I search?",
+          "source": "OpenRouter \u00b7 google/gemini-2.5-flash",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "pneumonia"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 1100462,
+          "share": 0.530856848458653,
+          "kept": [
+            "Streptococcus pneumoniae",
+            "Klebsiella pneumoniae",
+            "Haemophilus influenzae",
+            "Legionella pneumophila",
+            "Staphylococcus aureus",
+            "Pseudomonas aeruginosa",
+            "Acinetobacter baumannii"
+          ],
+          "expected": 7
+        },
+        {
+          "symptom": "diarrhea",
+          "style": "explicit",
+          "message": "Complete genomes of bacteria linked to diarrhea",
+          "source": "OpenRouter \u00b7 google/gemini-2.5-flash",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [
+              "Complete Genome"
+            ],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "diarrhea"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 24650,
+          "share": 0.011891025146262021,
+          "kept": [
+            "Campylobacter jejuni",
+            "Salmonella enterica",
+            "Shigella sonnei",
+            "Shigella flexneri",
+            "Escherichia coli",
+            "Clostridioides difficile",
+            "Vibrio cholerae",
+            "Vibrio parahaemolyticus",
+            "Yersinia enterocolitica"
+          ],
+          "expected": 9
+        },
+        {
+          "symptom": "diarrhea",
+          "style": "casual",
+          "message": "My patients have diarrhea. Which reference genomes should I search?",
+          "source": "OpenRouter \u00b7 google/gemini-2.5-flash",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "diarrhea"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 1718834,
+          "share": 0.8291561183062935,
+          "kept": [
+            "Campylobacter jejuni",
+            "Salmonella enterica",
+            "Shigella sonnei",
+            "Shigella flexneri",
+            "Escherichia coli",
+            "Clostridioides difficile",
+            "Vibrio cholerae",
+            "Vibrio parahaemolyticus",
+            "Yersinia enterocolitica"
+          ],
+          "expected": 9
+        },
+        {
+          "symptom": "meningitis",
+          "style": "explicit",
+          "message": "Complete genomes of bacteria linked to meningitis",
+          "source": "OpenRouter \u00b7 google/gemini-2.5-flash",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [
+              "Complete Genome"
+            ],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "meningitis"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 22777,
+          "share": 0.010987500192957812,
+          "kept": [
+            "Neisseria meningitidis",
+            "Streptococcus pneumoniae",
+            "Haemophilus influenzae",
+            "Listeria monocytogenes",
+            "Streptococcus agalactiae",
+            "Escherichia coli"
+          ],
+          "expected": 6
+        },
+        {
+          "symptom": "meningitis",
+          "style": "casual",
+          "message": "My patients have meningitis. Which reference genomes should I search?",
+          "source": "OpenRouter \u00b7 google/gemini-2.5-flash",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [],
+            "min_reference_score": 0,
+            "human_host_only": true,
+            "symptoms": [
+              "meningitis"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 1601245,
+          "share": 0.772431828005125,
+          "kept": [
+            "Neisseria meningitidis",
+            "Streptococcus pneumoniae",
+            "Haemophilus influenzae",
+            "Listeria monocytogenes",
+            "Streptococcus agalactiae",
+            "Escherichia coli"
+          ],
+          "expected": 6
+        },
+        {
+          "symptom": "fever",
+          "style": "explicit",
+          "message": "Complete genomes of bacteria linked to fever",
+          "source": "OpenRouter \u00b7 google/gemini-2.5-flash",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [
+              "Complete Genome"
+            ],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "fever"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 27833,
+          "share": 0.013426486932896992,
+          "kept": [
+            "Salmonella enterica",
+            "Streptococcus pyogenes",
+            "Neisseria meningitidis",
+            "Staphylococcus aureus"
+          ],
+          "expected": 4
+        },
+        {
+          "symptom": "fever",
+          "style": "casual",
+          "message": "My patients have a fever. Which reference genomes should I search?",
+          "source": "OpenRouter \u00b7 google/gemini-2.5-flash",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "fever"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 1872088,
+          "share": 0.9030850094935243,
+          "kept": [
+            "Salmonella enterica",
+            "Streptococcus pyogenes",
+            "Neisseria meningitidis",
+            "Staphylococcus aureus"
+          ],
+          "expected": 4
+        },
+        {
+          "symptom": "cough",
+          "style": "explicit",
+          "message": "Complete genomes of bacteria linked to cough",
+          "source": "OpenRouter \u00b7 google/gemini-2.5-flash",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [
+              "Complete Genome"
+            ],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "cough"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 11406,
+          "share": 0.005502192000740958,
+          "kept": [
+            "Mycobacterium tuberculosis",
+            "Haemophilus influenzae",
+            "Klebsiella pneumoniae"
+          ],
+          "expected": 4
+        },
+        {
+          "symptom": "cough",
+          "style": "casual",
+          "message": "My patients have a bad cough. Which reference genomes should I search?",
+          "source": "OpenRouter \u00b7 google/gemini-2.5-flash",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "cough"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 850323,
+          "share": 0.4101911633040552,
+          "kept": [
+            "Mycobacterium tuberculosis",
+            "Haemophilus influenzae",
+            "Klebsiella pneumoniae"
+          ],
+          "expected": 4
+        },
+        {
+          "symptom": "vomiting",
+          "style": "explicit",
+          "message": "Complete genomes of bacteria linked to vomiting",
+          "source": "OpenRouter \u00b7 google/gemini-2.5-flash",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [
+              "Complete Genome"
+            ],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "vomiting"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 13085,
+          "share": 0.006312132415368704,
+          "kept": [
+            "Bacillus cereus",
+            "Staphylococcus aureus",
+            "Escherichia coli"
+          ],
+          "expected": 6
+        },
+        {
+          "symptom": "vomiting",
+          "style": "casual",
+          "message": "My patients keep vomiting. Which reference genomes should I search?",
+          "source": "OpenRouter \u00b7 google/gemini-2.5-flash",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "vomiting"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 796106,
+          "share": 0.38403717911115914,
+          "kept": [
+            "Bacillus cereus",
+            "Staphylococcus aureus",
+            "Escherichia coli"
+          ],
+          "expected": 6
+        },
+        {
+          "symptom": "abdominal pain",
+          "style": "explicit",
+          "message": "Complete genomes of bacteria linked to abdominal pain",
+          "source": "OpenRouter \u00b7 google/gemini-2.5-flash",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [
+              "Complete Genome"
+            ],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "abdominal pain"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 11405,
+          "share": 0.005501709606211698,
+          "kept": [
+            "Campylobacter jejuni",
+            "Salmonella enterica",
+            "Yersinia enterocolitica",
+            "Shigella sonnei",
+            "Escherichia coli"
+          ],
+          "expected": 6
+        },
+        {
+          "symptom": "abdominal pain",
+          "style": "casual",
+          "message": "My patients have stomach pain. Which reference genomes should I search?",
+          "source": "OpenRouter \u00b7 google/gemini-2.5-flash",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "abdominal pain"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 1260924,
+          "share": 0.6082628394127908,
+          "kept": [
+            "Campylobacter jejuni",
+            "Salmonella enterica",
+            "Yersinia enterocolitica",
+            "Shigella sonnei",
+            "Escherichia coli"
+          ],
+          "expected": 6
+        },
+        {
+          "symptom": "rash",
+          "style": "explicit",
+          "message": "Complete genomes of bacteria linked to rash",
+          "source": "OpenRouter \u00b7 google/gemini-2.5-flash",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [
+              "Complete Genome"
+            ],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "rash"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 5964,
+          "share": 0.002877000972507371,
+          "kept": [
+            "Streptococcus pyogenes",
+            "Neisseria meningitidis"
+          ],
+          "expected": 3
+        },
+        {
+          "symptom": "rash",
+          "style": "casual",
+          "message": "My patients have a rash. Which reference genomes should I search?",
+          "source": "OpenRouter \u00b7 google/gemini-2.5-flash",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "rash"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 796487,
+          "share": 0.3842209714268072,
+          "kept": [
+            "Streptococcus pyogenes",
+            "Neisseria meningitidis"
+          ],
+          "expected": 3
+        }
+      ]
+    },
+    "openai/gpt-4.1-mini": {
+      "requests": 16,
+      "libraries_built": 16,
+      "asked_question": 0,
+      "fallbacks": 0,
+      "kept": 78,
+      "expected": 90,
+      "median_share": 0.38403717911115914,
+      "libraries_over_10pct": 8,
+      "rows": [
+        {
+          "symptom": "pneumonia",
+          "style": "explicit",
+          "message": "Complete genomes of bacteria linked to pneumonia",
+          "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [
+              "Complete Genome"
+            ],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "pneumonia"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 24610,
+          "share": 0.011871729365091616,
+          "kept": [
+            "Streptococcus pneumoniae",
+            "Klebsiella pneumoniae",
+            "Haemophilus influenzae",
+            "Legionella pneumophila",
+            "Staphylococcus aureus",
+            "Pseudomonas aeruginosa",
+            "Acinetobacter baumannii"
+          ],
+          "expected": 7
+        },
+        {
+          "symptom": "pneumonia",
+          "style": "casual",
+          "message": "My patients have pneumonia. Which reference genomes should I search?",
+          "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "pneumonia"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 1100462,
+          "share": 0.530856848458653,
+          "kept": [
+            "Streptococcus pneumoniae",
+            "Klebsiella pneumoniae",
+            "Haemophilus influenzae",
+            "Legionella pneumophila",
+            "Staphylococcus aureus",
+            "Pseudomonas aeruginosa",
+            "Acinetobacter baumannii"
+          ],
+          "expected": 7
+        },
+        {
+          "symptom": "diarrhea",
+          "style": "explicit",
+          "message": "Complete genomes of bacteria linked to diarrhea",
+          "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [
+              "Complete Genome"
+            ],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "diarrhea"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 24650,
+          "share": 0.011891025146262021,
+          "kept": [
+            "Campylobacter jejuni",
+            "Salmonella enterica",
+            "Shigella sonnei",
+            "Shigella flexneri",
+            "Escherichia coli",
+            "Clostridioides difficile",
+            "Vibrio cholerae",
+            "Vibrio parahaemolyticus",
+            "Yersinia enterocolitica"
+          ],
+          "expected": 9
+        },
+        {
+          "symptom": "diarrhea",
+          "style": "casual",
+          "message": "My patients have diarrhea. Which reference genomes should I search?",
+          "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "diarrhea"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 1718834,
+          "share": 0.8291561183062935,
+          "kept": [
+            "Campylobacter jejuni",
+            "Salmonella enterica",
+            "Shigella sonnei",
+            "Shigella flexneri",
+            "Escherichia coli",
+            "Clostridioides difficile",
+            "Vibrio cholerae",
+            "Vibrio parahaemolyticus",
+            "Yersinia enterocolitica"
+          ],
+          "expected": 9
+        },
+        {
+          "symptom": "meningitis",
+          "style": "explicit",
+          "message": "Complete genomes of bacteria linked to meningitis",
+          "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [
+              "Complete Genome"
+            ],
+            "min_reference_score": 0,
+            "human_host_only": true,
+            "symptoms": [
+              "meningitis"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 22777,
+          "share": 0.010987500192957812,
+          "kept": [
+            "Neisseria meningitidis",
+            "Streptococcus pneumoniae",
+            "Haemophilus influenzae",
+            "Listeria monocytogenes",
+            "Streptococcus agalactiae",
+            "Escherichia coli"
+          ],
+          "expected": 6
+        },
+        {
+          "symptom": "meningitis",
+          "style": "casual",
+          "message": "My patients have meningitis. Which reference genomes should I search?",
+          "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "meningitis"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 1601245,
+          "share": 0.772431828005125,
+          "kept": [
+            "Neisseria meningitidis",
+            "Streptococcus pneumoniae",
+            "Haemophilus influenzae",
+            "Listeria monocytogenes",
+            "Streptococcus agalactiae",
+            "Escherichia coli"
+          ],
+          "expected": 6
+        },
+        {
+          "symptom": "fever",
+          "style": "explicit",
+          "message": "Complete genomes of bacteria linked to fever",
+          "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [
+              "Complete Genome"
+            ],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "fever"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 27833,
+          "share": 0.013426486932896992,
+          "kept": [
+            "Salmonella enterica",
+            "Streptococcus pyogenes",
+            "Neisseria meningitidis",
+            "Staphylococcus aureus"
+          ],
+          "expected": 4
+        },
+        {
+          "symptom": "fever",
+          "style": "casual",
+          "message": "My patients have a fever. Which reference genomes should I search?",
+          "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "fever"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 1872088,
+          "share": 0.9030850094935243,
+          "kept": [
+            "Salmonella enterica",
+            "Streptococcus pyogenes",
+            "Neisseria meningitidis",
+            "Staphylococcus aureus"
+          ],
+          "expected": 4
+        },
+        {
+          "symptom": "cough",
+          "style": "explicit",
+          "message": "Complete genomes of bacteria linked to cough",
+          "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [
+              "Complete Genome"
+            ],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "cough"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 11406,
+          "share": 0.005502192000740958,
+          "kept": [
+            "Mycobacterium tuberculosis",
+            "Haemophilus influenzae",
+            "Klebsiella pneumoniae"
+          ],
+          "expected": 4
+        },
+        {
+          "symptom": "cough",
+          "style": "casual",
+          "message": "My patients have a bad cough. Which reference genomes should I search?",
+          "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "cough"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 850323,
+          "share": 0.4101911633040552,
+          "kept": [
+            "Mycobacterium tuberculosis",
+            "Haemophilus influenzae",
+            "Klebsiella pneumoniae"
+          ],
+          "expected": 4
+        },
+        {
+          "symptom": "vomiting",
+          "style": "explicit",
+          "message": "Complete genomes of bacteria linked to vomiting",
+          "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [
+              "Complete Genome"
+            ],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "vomiting"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 13085,
+          "share": 0.006312132415368704,
+          "kept": [
+            "Bacillus cereus",
+            "Staphylococcus aureus",
+            "Escherichia coli"
+          ],
+          "expected": 6
+        },
+        {
+          "symptom": "vomiting",
+          "style": "casual",
+          "message": "My patients keep vomiting. Which reference genomes should I search?",
+          "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "vomiting"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 796106,
+          "share": 0.38403717911115914,
+          "kept": [
+            "Bacillus cereus",
+            "Staphylococcus aureus",
+            "Escherichia coli"
+          ],
+          "expected": 6
+        },
+        {
+          "symptom": "abdominal pain",
+          "style": "explicit",
+          "message": "Complete genomes of bacteria linked to abdominal pain",
+          "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [
+              "Complete Genome"
+            ],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "abdominal pain"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 11405,
+          "share": 0.005501709606211698,
+          "kept": [
+            "Campylobacter jejuni",
+            "Salmonella enterica",
+            "Yersinia enterocolitica",
+            "Shigella sonnei",
+            "Escherichia coli"
+          ],
+          "expected": 6
+        },
+        {
+          "symptom": "abdominal pain",
+          "style": "casual",
+          "message": "My patients have stomach pain. Which reference genomes should I search?",
+          "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "abdominal pain"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 1260924,
+          "share": 0.6082628394127908,
+          "kept": [
+            "Campylobacter jejuni",
+            "Salmonella enterica",
+            "Yersinia enterocolitica",
+            "Shigella sonnei",
+            "Escherichia coli"
+          ],
+          "expected": 6
+        },
+        {
+          "symptom": "rash",
+          "style": "explicit",
+          "message": "Complete genomes of bacteria linked to rash",
+          "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [
+              "Complete Genome"
+            ],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "rash"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 5964,
+          "share": 0.002877000972507371,
+          "kept": [
+            "Streptococcus pyogenes",
+            "Neisseria meningitidis"
+          ],
+          "expected": 3
+        },
+        {
+          "symptom": "rash",
+          "style": "casual",
+          "message": "My patients have a rash. Which reference genomes should I search?",
+          "source": "OpenRouter \u00b7 openai/gpt-4.1-mini",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "rash"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 796487,
+          "share": 0.3842209714268072,
+          "kept": [
+            "Streptococcus pyogenes",
+            "Neisseria meningitidis"
+          ],
+          "expected": 3
+        }
+      ]
+    },
+    "openai/gpt-4.1": {
+      "requests": 16,
+      "libraries_built": 16,
+      "asked_question": 0,
+      "fallbacks": 0,
+      "kept": 78,
+      "expected": 90,
+      "median_share": 0.38403717911115914,
+      "libraries_over_10pct": 8,
+      "rows": [
+        {
+          "symptom": "pneumonia",
+          "style": "explicit",
+          "message": "Complete genomes of bacteria linked to pneumonia",
+          "source": "OpenRouter \u00b7 openai/gpt-4.1",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [
+              "Complete Genome"
+            ],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "pneumonia"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 24610,
+          "share": 0.011871729365091616,
+          "kept": [
+            "Streptococcus pneumoniae",
+            "Klebsiella pneumoniae",
+            "Haemophilus influenzae",
+            "Legionella pneumophila",
+            "Staphylococcus aureus",
+            "Pseudomonas aeruginosa",
+            "Acinetobacter baumannii"
+          ],
+          "expected": 7
+        },
+        {
+          "symptom": "pneumonia",
+          "style": "casual",
+          "message": "My patients have pneumonia. Which reference genomes should I search?",
+          "source": "OpenRouter \u00b7 openai/gpt-4.1",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "pneumonia"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 1100462,
+          "share": 0.530856848458653,
+          "kept": [
+            "Streptococcus pneumoniae",
+            "Klebsiella pneumoniae",
+            "Haemophilus influenzae",
+            "Legionella pneumophila",
+            "Staphylococcus aureus",
+            "Pseudomonas aeruginosa",
+            "Acinetobacter baumannii"
+          ],
+          "expected": 7
+        },
+        {
+          "symptom": "diarrhea",
+          "style": "explicit",
+          "message": "Complete genomes of bacteria linked to diarrhea",
+          "source": "OpenRouter \u00b7 openai/gpt-4.1",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [
+              "Complete Genome"
+            ],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "diarrhea"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 24650,
+          "share": 0.011891025146262021,
+          "kept": [
+            "Campylobacter jejuni",
+            "Salmonella enterica",
+            "Shigella sonnei",
+            "Shigella flexneri",
+            "Escherichia coli",
+            "Clostridioides difficile",
+            "Vibrio cholerae",
+            "Vibrio parahaemolyticus",
+            "Yersinia enterocolitica"
+          ],
+          "expected": 9
+        },
+        {
+          "symptom": "diarrhea",
+          "style": "casual",
+          "message": "My patients have diarrhea. Which reference genomes should I search?",
+          "source": "OpenRouter \u00b7 openai/gpt-4.1",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "diarrhea"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 1718834,
+          "share": 0.8291561183062935,
+          "kept": [
+            "Campylobacter jejuni",
+            "Salmonella enterica",
+            "Shigella sonnei",
+            "Shigella flexneri",
+            "Escherichia coli",
+            "Clostridioides difficile",
+            "Vibrio cholerae",
+            "Vibrio parahaemolyticus",
+            "Yersinia enterocolitica"
+          ],
+          "expected": 9
+        },
+        {
+          "symptom": "meningitis",
+          "style": "explicit",
+          "message": "Complete genomes of bacteria linked to meningitis",
+          "source": "OpenRouter \u00b7 openai/gpt-4.1",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [
+              "Complete Genome"
+            ],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "meningitis"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 22777,
+          "share": 0.010987500192957812,
+          "kept": [
+            "Neisseria meningitidis",
+            "Streptococcus pneumoniae",
+            "Haemophilus influenzae",
+            "Listeria monocytogenes",
+            "Streptococcus agalactiae",
+            "Escherichia coli"
+          ],
+          "expected": 6
+        },
+        {
+          "symptom": "meningitis",
+          "style": "casual",
+          "message": "My patients have meningitis. Which reference genomes should I search?",
+          "source": "OpenRouter \u00b7 openai/gpt-4.1",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "meningitis"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 1601245,
+          "share": 0.772431828005125,
+          "kept": [
+            "Neisseria meningitidis",
+            "Streptococcus pneumoniae",
+            "Haemophilus influenzae",
+            "Listeria monocytogenes",
+            "Streptococcus agalactiae",
+            "Escherichia coli"
+          ],
+          "expected": 6
+        },
+        {
+          "symptom": "fever",
+          "style": "explicit",
+          "message": "Complete genomes of bacteria linked to fever",
+          "source": "OpenRouter \u00b7 openai/gpt-4.1",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [
+              "Complete Genome"
+            ],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "fever"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 27833,
+          "share": 0.013426486932896992,
+          "kept": [
+            "Salmonella enterica",
+            "Streptococcus pyogenes",
+            "Neisseria meningitidis",
+            "Staphylococcus aureus"
+          ],
+          "expected": 4
+        },
+        {
+          "symptom": "fever",
+          "style": "casual",
+          "message": "My patients have a fever. Which reference genomes should I search?",
+          "source": "OpenRouter \u00b7 openai/gpt-4.1",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "fever"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 1872088,
+          "share": 0.9030850094935243,
+          "kept": [
+            "Salmonella enterica",
+            "Streptococcus pyogenes",
+            "Neisseria meningitidis",
+            "Staphylococcus aureus"
+          ],
+          "expected": 4
+        },
+        {
+          "symptom": "cough",
+          "style": "explicit",
+          "message": "Complete genomes of bacteria linked to cough",
+          "source": "OpenRouter \u00b7 openai/gpt-4.1",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [
+              "Complete Genome"
+            ],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "cough"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 11406,
+          "share": 0.005502192000740958,
+          "kept": [
+            "Mycobacterium tuberculosis",
+            "Haemophilus influenzae",
+            "Klebsiella pneumoniae"
+          ],
+          "expected": 4
+        },
+        {
+          "symptom": "cough",
+          "style": "casual",
+          "message": "My patients have a bad cough. Which reference genomes should I search?",
+          "source": "OpenRouter \u00b7 openai/gpt-4.1",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "cough"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 850323,
+          "share": 0.4101911633040552,
+          "kept": [
+            "Mycobacterium tuberculosis",
+            "Haemophilus influenzae",
+            "Klebsiella pneumoniae"
+          ],
+          "expected": 4
+        },
+        {
+          "symptom": "vomiting",
+          "style": "explicit",
+          "message": "Complete genomes of bacteria linked to vomiting",
+          "source": "OpenRouter \u00b7 openai/gpt-4.1",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [
+              "Complete Genome"
+            ],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "vomiting"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 13085,
+          "share": 0.006312132415368704,
+          "kept": [
+            "Bacillus cereus",
+            "Staphylococcus aureus",
+            "Escherichia coli"
+          ],
+          "expected": 6
+        },
+        {
+          "symptom": "vomiting",
+          "style": "casual",
+          "message": "My patients keep vomiting. Which reference genomes should I search?",
+          "source": "OpenRouter \u00b7 openai/gpt-4.1",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "vomiting"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 796106,
+          "share": 0.38403717911115914,
+          "kept": [
+            "Bacillus cereus",
+            "Staphylococcus aureus",
+            "Escherichia coli"
+          ],
+          "expected": 6
+        },
+        {
+          "symptom": "abdominal pain",
+          "style": "explicit",
+          "message": "Complete genomes of bacteria linked to abdominal pain",
+          "source": "OpenRouter \u00b7 openai/gpt-4.1",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [
+              "Complete Genome"
+            ],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "abdominal pain"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 11405,
+          "share": 0.005501709606211698,
+          "kept": [
+            "Campylobacter jejuni",
+            "Salmonella enterica",
+            "Yersinia enterocolitica",
+            "Shigella sonnei",
+            "Escherichia coli"
+          ],
+          "expected": 6
+        },
+        {
+          "symptom": "abdominal pain",
+          "style": "casual",
+          "message": "My patients have stomach pain. Which reference genomes should I search?",
+          "source": "OpenRouter \u00b7 openai/gpt-4.1",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "abdominal pain"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 1260924,
+          "share": 0.6082628394127908,
+          "kept": [
+            "Campylobacter jejuni",
+            "Salmonella enterica",
+            "Yersinia enterocolitica",
+            "Shigella sonnei",
+            "Escherichia coli"
+          ],
+          "expected": 6
+        },
+        {
+          "symptom": "rash",
+          "style": "explicit",
+          "message": "Complete genomes of bacteria linked to rash",
+          "source": "OpenRouter \u00b7 openai/gpt-4.1",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [
+              "Complete Genome"
+            ],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "rash"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 5964,
+          "share": 0.002877000972507371,
+          "kept": [
+            "Streptococcus pyogenes",
+            "Neisseria meningitidis"
+          ],
+          "expected": 3
+        },
+        {
+          "symptom": "rash",
+          "style": "casual",
+          "message": "My patients have a rash. Which reference genomes should I search?",
+          "source": "OpenRouter \u00b7 openai/gpt-4.1",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [],
+            "min_reference_score": 0,
+            "human_host_only": true,
+            "symptoms": [
+              "rash"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 796487,
+          "share": 0.3842209714268072,
+          "kept": [
+            "Streptococcus pyogenes",
+            "Neisseria meningitidis"
+          ],
+          "expected": 3
+        }
+      ]
+    },
+    "anthropic/claude-haiku-4.5": {
+      "requests": 16,
+      "libraries_built": 16,
+      "asked_question": 0,
+      "fallbacks": 0,
+      "kept": 78,
+      "expected": 90,
+      "median_share": 0.38403717911115914,
+      "libraries_over_10pct": 8,
+      "rows": [
+        {
+          "symptom": "pneumonia",
+          "style": "explicit",
+          "message": "Complete genomes of bacteria linked to pneumonia",
+          "source": "OpenRouter \u00b7 anthropic/claude-haiku-4.5",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [
+              "Complete Genome"
+            ],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "pneumonia"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 24610,
+          "share": 0.011871729365091616,
+          "kept": [
+            "Streptococcus pneumoniae",
+            "Klebsiella pneumoniae",
+            "Haemophilus influenzae",
+            "Legionella pneumophila",
+            "Staphylococcus aureus",
+            "Pseudomonas aeruginosa",
+            "Acinetobacter baumannii"
+          ],
+          "expected": 7
+        },
+        {
+          "symptom": "pneumonia",
+          "style": "casual",
+          "message": "My patients have pneumonia. Which reference genomes should I search?",
+          "source": "OpenRouter \u00b7 anthropic/claude-haiku-4.5",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "pneumonia"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 1100462,
+          "share": 0.530856848458653,
+          "kept": [
+            "Streptococcus pneumoniae",
+            "Klebsiella pneumoniae",
+            "Haemophilus influenzae",
+            "Legionella pneumophila",
+            "Staphylococcus aureus",
+            "Pseudomonas aeruginosa",
+            "Acinetobacter baumannii"
+          ],
+          "expected": 7
+        },
+        {
+          "symptom": "diarrhea",
+          "style": "explicit",
+          "message": "Complete genomes of bacteria linked to diarrhea",
+          "source": "OpenRouter \u00b7 anthropic/claude-haiku-4.5",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [
+              "Complete Genome"
+            ],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "diarrhea"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 24650,
+          "share": 0.011891025146262021,
+          "kept": [
+            "Campylobacter jejuni",
+            "Salmonella enterica",
+            "Shigella sonnei",
+            "Shigella flexneri",
+            "Escherichia coli",
+            "Clostridioides difficile",
+            "Vibrio cholerae",
+            "Vibrio parahaemolyticus",
+            "Yersinia enterocolitica"
+          ],
+          "expected": 9
+        },
+        {
+          "symptom": "diarrhea",
+          "style": "casual",
+          "message": "My patients have diarrhea. Which reference genomes should I search?",
+          "source": "OpenRouter \u00b7 anthropic/claude-haiku-4.5",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "diarrhea"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 1718834,
+          "share": 0.8291561183062935,
+          "kept": [
+            "Campylobacter jejuni",
+            "Salmonella enterica",
+            "Shigella sonnei",
+            "Shigella flexneri",
+            "Escherichia coli",
+            "Clostridioides difficile",
+            "Vibrio cholerae",
+            "Vibrio parahaemolyticus",
+            "Yersinia enterocolitica"
+          ],
+          "expected": 9
+        },
+        {
+          "symptom": "meningitis",
+          "style": "explicit",
+          "message": "Complete genomes of bacteria linked to meningitis",
+          "source": "OpenRouter \u00b7 anthropic/claude-haiku-4.5",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [
+              "Complete Genome"
+            ],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "meningitis"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 22777,
+          "share": 0.010987500192957812,
+          "kept": [
+            "Neisseria meningitidis",
+            "Streptococcus pneumoniae",
+            "Haemophilus influenzae",
+            "Listeria monocytogenes",
+            "Streptococcus agalactiae",
+            "Escherichia coli"
+          ],
+          "expected": 6
+        },
+        {
+          "symptom": "meningitis",
+          "style": "casual",
+          "message": "My patients have meningitis. Which reference genomes should I search?",
+          "source": "OpenRouter \u00b7 anthropic/claude-haiku-4.5",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "meningitis"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 1601245,
+          "share": 0.772431828005125,
+          "kept": [
+            "Neisseria meningitidis",
+            "Streptococcus pneumoniae",
+            "Haemophilus influenzae",
+            "Listeria monocytogenes",
+            "Streptococcus agalactiae",
+            "Escherichia coli"
+          ],
+          "expected": 6
+        },
+        {
+          "symptom": "fever",
+          "style": "explicit",
+          "message": "Complete genomes of bacteria linked to fever",
+          "source": "OpenRouter \u00b7 anthropic/claude-haiku-4.5",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [
+              "Complete Genome"
+            ],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "fever"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 27833,
+          "share": 0.013426486932896992,
+          "kept": [
+            "Salmonella enterica",
+            "Streptococcus pyogenes",
+            "Neisseria meningitidis",
+            "Staphylococcus aureus"
+          ],
+          "expected": 4
+        },
+        {
+          "symptom": "fever",
+          "style": "casual",
+          "message": "My patients have a fever. Which reference genomes should I search?",
+          "source": "OpenRouter \u00b7 anthropic/claude-haiku-4.5",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "fever"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 1872088,
+          "share": 0.9030850094935243,
+          "kept": [
+            "Salmonella enterica",
+            "Streptococcus pyogenes",
+            "Neisseria meningitidis",
+            "Staphylococcus aureus"
+          ],
+          "expected": 4
+        },
+        {
+          "symptom": "cough",
+          "style": "explicit",
+          "message": "Complete genomes of bacteria linked to cough",
+          "source": "OpenRouter \u00b7 anthropic/claude-haiku-4.5",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [
+              "Complete Genome"
+            ],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "cough"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 11406,
+          "share": 0.005502192000740958,
+          "kept": [
+            "Mycobacterium tuberculosis",
+            "Haemophilus influenzae",
+            "Klebsiella pneumoniae"
+          ],
+          "expected": 4
+        },
+        {
+          "symptom": "cough",
+          "style": "casual",
+          "message": "My patients have a bad cough. Which reference genomes should I search?",
+          "source": "OpenRouter \u00b7 anthropic/claude-haiku-4.5",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "cough"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 850323,
+          "share": 0.4101911633040552,
+          "kept": [
+            "Mycobacterium tuberculosis",
+            "Haemophilus influenzae",
+            "Klebsiella pneumoniae"
+          ],
+          "expected": 4
+        },
+        {
+          "symptom": "vomiting",
+          "style": "explicit",
+          "message": "Complete genomes of bacteria linked to vomiting",
+          "source": "OpenRouter \u00b7 anthropic/claude-haiku-4.5",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [
+              "Complete Genome"
+            ],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "vomiting"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 13085,
+          "share": 0.006312132415368704,
+          "kept": [
+            "Bacillus cereus",
+            "Staphylococcus aureus",
+            "Escherichia coli"
+          ],
+          "expected": 6
+        },
+        {
+          "symptom": "vomiting",
+          "style": "casual",
+          "message": "My patients keep vomiting. Which reference genomes should I search?",
+          "source": "OpenRouter \u00b7 anthropic/claude-haiku-4.5",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "vomiting"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 796106,
+          "share": 0.38403717911115914,
+          "kept": [
+            "Bacillus cereus",
+            "Staphylococcus aureus",
+            "Escherichia coli"
+          ],
+          "expected": 6
+        },
+        {
+          "symptom": "abdominal pain",
+          "style": "explicit",
+          "message": "Complete genomes of bacteria linked to abdominal pain",
+          "source": "OpenRouter \u00b7 anthropic/claude-haiku-4.5",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [
+              "Complete Genome"
+            ],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "abdominal pain"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 11405,
+          "share": 0.005501709606211698,
+          "kept": [
+            "Campylobacter jejuni",
+            "Salmonella enterica",
+            "Yersinia enterocolitica",
+            "Shigella sonnei",
+            "Escherichia coli"
+          ],
+          "expected": 6
+        },
+        {
+          "symptom": "abdominal pain",
+          "style": "casual",
+          "message": "My patients have stomach pain. Which reference genomes should I search?",
+          "source": "OpenRouter \u00b7 anthropic/claude-haiku-4.5",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "abdominal pain"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 1260924,
+          "share": 0.6082628394127908,
+          "kept": [
+            "Campylobacter jejuni",
+            "Salmonella enterica",
+            "Yersinia enterocolitica",
+            "Shigella sonnei",
+            "Escherichia coli"
+          ],
+          "expected": 6
+        },
+        {
+          "symptom": "rash",
+          "style": "explicit",
+          "message": "Complete genomes of bacteria linked to rash",
+          "source": "OpenRouter \u00b7 anthropic/claude-haiku-4.5",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [
+              "Complete Genome"
+            ],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "rash"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 5964,
+          "share": 0.002877000972507371,
+          "kept": [
+            "Streptococcus pyogenes",
+            "Neisseria meningitidis"
+          ],
+          "expected": 3
+        },
+        {
+          "symptom": "rash",
+          "style": "casual",
+          "message": "My patients have a rash. Which reference genomes should I search?",
+          "source": "OpenRouter \u00b7 anthropic/claude-haiku-4.5",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "rash"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 796487,
+          "share": 0.3842209714268072,
+          "kept": [
+            "Streptococcus pyogenes",
+            "Neisseria meningitidis"
+          ],
+          "expected": 3
+        }
+      ]
+    },
+    "anthropic/claude-sonnet-4.5": {
+      "requests": 16,
+      "libraries_built": 11,
+      "asked_question": 0,
+      "fallbacks": 5,
+      "kept": 59,
+      "expected": 66,
+      "median_share": 0.4101911633040552,
+      "libraries_over_10pct": 8,
+      "rows": [
+        {
+          "symptom": "pneumonia",
+          "style": "explicit",
+          "message": "Complete genomes of bacteria linked to pneumonia",
+          "source": "deterministic fallback",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [
+              "Complete Genome"
+            ],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "pneumonia"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "fallback"
+        },
+        {
+          "symptom": "pneumonia",
+          "style": "casual",
+          "message": "My patients have pneumonia. Which reference genomes should I search?",
+          "source": "OpenRouter \u00b7 anthropic/claude-sonnet-4.5",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "pneumonia"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 1100462,
+          "share": 0.530856848458653,
+          "kept": [
+            "Streptococcus pneumoniae",
+            "Klebsiella pneumoniae",
+            "Haemophilus influenzae",
+            "Legionella pneumophila",
+            "Staphylococcus aureus",
+            "Pseudomonas aeruginosa",
+            "Acinetobacter baumannii"
+          ],
+          "expected": 7
+        },
+        {
+          "symptom": "diarrhea",
+          "style": "explicit",
+          "message": "Complete genomes of bacteria linked to diarrhea",
+          "source": "OpenRouter \u00b7 anthropic/claude-sonnet-4.5",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [
+              "Complete Genome"
+            ],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "diarrhea"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 24650,
+          "share": 0.011891025146262021,
+          "kept": [
+            "Campylobacter jejuni",
+            "Salmonella enterica",
+            "Shigella sonnei",
+            "Shigella flexneri",
+            "Escherichia coli",
+            "Clostridioides difficile",
+            "Vibrio cholerae",
+            "Vibrio parahaemolyticus",
+            "Yersinia enterocolitica"
+          ],
+          "expected": 9
+        },
+        {
+          "symptom": "diarrhea",
+          "style": "casual",
+          "message": "My patients have diarrhea. Which reference genomes should I search?",
+          "source": "OpenRouter \u00b7 anthropic/claude-sonnet-4.5",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "diarrhea"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 1718834,
+          "share": 0.8291561183062935,
+          "kept": [
+            "Campylobacter jejuni",
+            "Salmonella enterica",
+            "Shigella sonnei",
+            "Shigella flexneri",
+            "Escherichia coli",
+            "Clostridioides difficile",
+            "Vibrio cholerae",
+            "Vibrio parahaemolyticus",
+            "Yersinia enterocolitica"
+          ],
+          "expected": 9
+        },
+        {
+          "symptom": "meningitis",
+          "style": "explicit",
+          "message": "Complete genomes of bacteria linked to meningitis",
+          "source": "OpenRouter \u00b7 anthropic/claude-sonnet-4.5",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [
+              "Complete Genome"
+            ],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "meningitis"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 22777,
+          "share": 0.010987500192957812,
+          "kept": [
+            "Neisseria meningitidis",
+            "Streptococcus pneumoniae",
+            "Haemophilus influenzae",
+            "Listeria monocytogenes",
+            "Streptococcus agalactiae",
+            "Escherichia coli"
+          ],
+          "expected": 6
+        },
+        {
+          "symptom": "meningitis",
+          "style": "casual",
+          "message": "My patients have meningitis. Which reference genomes should I search?",
+          "source": "OpenRouter \u00b7 anthropic/claude-sonnet-4.5",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "meningitis"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 1601245,
+          "share": 0.772431828005125,
+          "kept": [
+            "Neisseria meningitidis",
+            "Streptococcus pneumoniae",
+            "Haemophilus influenzae",
+            "Listeria monocytogenes",
+            "Streptococcus agalactiae",
+            "Escherichia coli"
+          ],
+          "expected": 6
+        },
+        {
+          "symptom": "fever",
+          "style": "explicit",
+          "message": "Complete genomes of bacteria linked to fever",
+          "source": "deterministic fallback",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [
+              "Complete Genome"
+            ],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "fever"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "fallback"
+        },
+        {
+          "symptom": "fever",
+          "style": "casual",
+          "message": "My patients have a fever. Which reference genomes should I search?",
+          "source": "OpenRouter \u00b7 anthropic/claude-sonnet-4.5",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "fever"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 1872088,
+          "share": 0.9030850094935243,
+          "kept": [
+            "Salmonella enterica",
+            "Streptococcus pyogenes",
+            "Neisseria meningitidis",
+            "Staphylococcus aureus"
+          ],
+          "expected": 4
+        },
+        {
+          "symptom": "cough",
+          "style": "explicit",
+          "message": "Complete genomes of bacteria linked to cough",
+          "source": "deterministic fallback",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [
+              "Complete Genome"
+            ],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "cough"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "fallback"
+        },
+        {
+          "symptom": "cough",
+          "style": "casual",
+          "message": "My patients have a bad cough. Which reference genomes should I search?",
+          "source": "OpenRouter \u00b7 anthropic/claude-sonnet-4.5",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "cough"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 850323,
+          "share": 0.4101911633040552,
+          "kept": [
+            "Mycobacterium tuberculosis",
+            "Haemophilus influenzae",
+            "Klebsiella pneumoniae"
+          ],
+          "expected": 4
+        },
+        {
+          "symptom": "vomiting",
+          "style": "explicit",
+          "message": "Complete genomes of bacteria linked to vomiting",
+          "source": "deterministic fallback",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [
+              "Complete Genome"
+            ],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "vomiting"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "fallback"
+        },
+        {
+          "symptom": "vomiting",
+          "style": "casual",
+          "message": "My patients keep vomiting. Which reference genomes should I search?",
+          "source": "OpenRouter \u00b7 anthropic/claude-sonnet-4.5",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "vomiting"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 796106,
+          "share": 0.38403717911115914,
+          "kept": [
+            "Bacillus cereus",
+            "Staphylococcus aureus",
+            "Escherichia coli"
+          ],
+          "expected": 6
+        },
+        {
+          "symptom": "abdominal pain",
+          "style": "explicit",
+          "message": "Complete genomes of bacteria linked to abdominal pain",
+          "source": "OpenRouter \u00b7 anthropic/claude-sonnet-4.5",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [
+              "Complete Genome"
+            ],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "abdominal pain"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 11405,
+          "share": 0.005501709606211698,
+          "kept": [
+            "Campylobacter jejuni",
+            "Salmonella enterica",
+            "Yersinia enterocolitica",
+            "Shigella sonnei",
+            "Escherichia coli"
+          ],
+          "expected": 6
+        },
+        {
+          "symptom": "abdominal pain",
+          "style": "casual",
+          "message": "My patients have stomach pain. Which reference genomes should I search?",
+          "source": "OpenRouter \u00b7 anthropic/claude-sonnet-4.5",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "abdominal pain"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 1260924,
+          "share": 0.6082628394127908,
+          "kept": [
+            "Campylobacter jejuni",
+            "Salmonella enterica",
+            "Yersinia enterocolitica",
+            "Shigella sonnei",
+            "Escherichia coli"
+          ],
+          "expected": 6
+        },
+        {
+          "symptom": "rash",
+          "style": "explicit",
+          "message": "Complete genomes of bacteria linked to rash",
+          "source": "deterministic fallback",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [
+              "Complete Genome"
+            ],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "rash"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "fallback"
+        },
+        {
+          "symptom": "rash",
+          "style": "casual",
+          "message": "My patients have a rash. Which reference genomes should I search?",
+          "source": "OpenRouter \u00b7 anthropic/claude-sonnet-4.5",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "rash"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 796487,
+          "share": 0.3842209714268072,
+          "kept": [
+            "Streptococcus pyogenes",
+            "Neisseria meningitidis"
+          ],
+          "expected": 3
+        }
+      ]
+    },
+    "openai/gpt-4.1-nano": {
+      "requests": 16,
+      "libraries_built": 16,
+      "asked_question": 0,
+      "fallbacks": 0,
+      "kept": 78,
+      "expected": 90,
+      "median_share": 0.3842209714268072,
+      "libraries_over_10pct": 9,
+      "rows": [
+        {
+          "symptom": "pneumonia",
+          "style": "explicit",
+          "message": "Complete genomes of bacteria linked to pneumonia",
+          "source": "OpenRouter \u00b7 openai/gpt-4.1-nano",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [
+              "Complete Genome"
+            ],
+            "min_reference_score": 0,
+            "human_host_only": true,
+            "symptoms": [
+              "pneumonia"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 24450,
+          "share": 0.011794546240409997,
+          "kept": [
+            "Streptococcus pneumoniae",
+            "Klebsiella pneumoniae",
+            "Haemophilus influenzae",
+            "Legionella pneumophila",
+            "Staphylococcus aureus",
+            "Pseudomonas aeruginosa",
+            "Acinetobacter baumannii"
+          ],
+          "expected": 7
+        },
+        {
+          "symptom": "pneumonia",
+          "style": "casual",
+          "message": "My patients have pneumonia. Which reference genomes should I search?",
+          "source": "OpenRouter \u00b7 openai/gpt-4.1-nano",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "pneumonia"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 1100462,
+          "share": 0.530856848458653,
+          "kept": [
+            "Streptococcus pneumoniae",
+            "Klebsiella pneumoniae",
+            "Haemophilus influenzae",
+            "Legionella pneumophila",
+            "Staphylococcus aureus",
+            "Pseudomonas aeruginosa",
+            "Acinetobacter baumannii"
+          ],
+          "expected": 7
+        },
+        {
+          "symptom": "diarrhea",
+          "style": "explicit",
+          "message": "Complete genomes of bacteria linked to diarrhea",
+          "source": "OpenRouter \u00b7 openai/gpt-4.1-nano",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [
+              "Complete Genome"
+            ],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "diarrhea"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 24650,
+          "share": 0.011891025146262021,
+          "kept": [
+            "Campylobacter jejuni",
+            "Salmonella enterica",
+            "Shigella sonnei",
+            "Shigella flexneri",
+            "Escherichia coli",
+            "Clostridioides difficile",
+            "Vibrio cholerae",
+            "Vibrio parahaemolyticus",
+            "Yersinia enterocolitica"
+          ],
+          "expected": 9
+        },
+        {
+          "symptom": "diarrhea",
+          "style": "casual",
+          "message": "My patients have diarrhea. Which reference genomes should I search?",
+          "source": "OpenRouter \u00b7 openai/gpt-4.1-nano",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "diarrhea"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 1718834,
+          "share": 0.8291561183062935,
+          "kept": [
+            "Campylobacter jejuni",
+            "Salmonella enterica",
+            "Shigella sonnei",
+            "Shigella flexneri",
+            "Escherichia coli",
+            "Clostridioides difficile",
+            "Vibrio cholerae",
+            "Vibrio parahaemolyticus",
+            "Yersinia enterocolitica"
+          ],
+          "expected": 9
+        },
+        {
+          "symptom": "meningitis",
+          "style": "explicit",
+          "message": "Complete genomes of bacteria linked to meningitis",
+          "source": "OpenRouter \u00b7 openai/gpt-4.1-nano",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [
+              "Complete Genome"
+            ],
+            "min_reference_score": 0,
+            "human_host_only": true,
+            "symptoms": [
+              "meningitis"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 22777,
+          "share": 0.010987500192957812,
+          "kept": [
+            "Neisseria meningitidis",
+            "Streptococcus pneumoniae",
+            "Haemophilus influenzae",
+            "Listeria monocytogenes",
+            "Streptococcus agalactiae",
+            "Escherichia coli"
+          ],
+          "expected": 6
+        },
+        {
+          "symptom": "meningitis",
+          "style": "casual",
+          "message": "My patients have meningitis. Which reference genomes should I search?",
+          "source": "OpenRouter \u00b7 openai/gpt-4.1-nano",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [],
+            "min_reference_score": 0,
+            "human_host_only": true,
+            "symptoms": [
+              "meningitis"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 1601245,
+          "share": 0.772431828005125,
+          "kept": [
+            "Neisseria meningitidis",
+            "Streptococcus pneumoniae",
+            "Haemophilus influenzae",
+            "Listeria monocytogenes",
+            "Streptococcus agalactiae",
+            "Escherichia coli"
+          ],
+          "expected": 6
+        },
+        {
+          "symptom": "fever",
+          "style": "explicit",
+          "message": "Complete genomes of bacteria linked to fever",
+          "source": "OpenRouter \u00b7 openai/gpt-4.1-nano",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [
+              "Complete Genome"
+            ],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "fever"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 27833,
+          "share": 0.013426486932896992,
+          "kept": [
+            "Salmonella enterica",
+            "Streptococcus pyogenes",
+            "Neisseria meningitidis",
+            "Staphylococcus aureus"
+          ],
+          "expected": 4
+        },
+        {
+          "symptom": "fever",
+          "style": "casual",
+          "message": "My patients have a fever. Which reference genomes should I search?",
+          "source": "OpenRouter \u00b7 openai/gpt-4.1-nano",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "fever"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 1872088,
+          "share": 0.9030850094935243,
+          "kept": [
+            "Salmonella enterica",
+            "Streptococcus pyogenes",
+            "Neisseria meningitidis",
+            "Staphylococcus aureus"
+          ],
+          "expected": 4
+        },
+        {
+          "symptom": "cough",
+          "style": "explicit",
+          "message": "Complete genomes of bacteria linked to cough",
+          "source": "OpenRouter \u00b7 openai/gpt-4.1-nano",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "cough"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 850323,
+          "share": 0.4101911633040552,
+          "kept": [
+            "Mycobacterium tuberculosis",
+            "Haemophilus influenzae",
+            "Klebsiella pneumoniae"
+          ],
+          "expected": 4
+        },
+        {
+          "symptom": "cough",
+          "style": "casual",
+          "message": "My patients have a bad cough. Which reference genomes should I search?",
+          "source": "OpenRouter \u00b7 openai/gpt-4.1-nano",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "cough"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 850323,
+          "share": 0.4101911633040552,
+          "kept": [
+            "Mycobacterium tuberculosis",
+            "Haemophilus influenzae",
+            "Klebsiella pneumoniae"
+          ],
+          "expected": 4
+        },
+        {
+          "symptom": "vomiting",
+          "style": "explicit",
+          "message": "Complete genomes of bacteria linked to vomiting",
+          "source": "OpenRouter \u00b7 openai/gpt-4.1-nano",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [
+              "Complete Genome"
+            ],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "vomiting"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 13085,
+          "share": 0.006312132415368704,
+          "kept": [
+            "Bacillus cereus",
+            "Staphylococcus aureus",
+            "Escherichia coli"
+          ],
+          "expected": 6
+        },
+        {
+          "symptom": "vomiting",
+          "style": "casual",
+          "message": "My patients keep vomiting. Which reference genomes should I search?",
+          "source": "OpenRouter \u00b7 openai/gpt-4.1-nano",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "vomiting"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 796106,
+          "share": 0.38403717911115914,
+          "kept": [
+            "Bacillus cereus",
+            "Staphylococcus aureus",
+            "Escherichia coli"
+          ],
+          "expected": 6
+        },
+        {
+          "symptom": "abdominal pain",
+          "style": "explicit",
+          "message": "Complete genomes of bacteria linked to abdominal pain",
+          "source": "OpenRouter \u00b7 openai/gpt-4.1-nano",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [
+              "Complete Genome"
+            ],
+            "min_reference_score": 0,
+            "human_host_only": true,
+            "symptoms": [
+              "abdominal pain"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 11405,
+          "share": 0.005501709606211698,
+          "kept": [
+            "Campylobacter jejuni",
+            "Salmonella enterica",
+            "Yersinia enterocolitica",
+            "Shigella sonnei",
+            "Escherichia coli"
+          ],
+          "expected": 6
+        },
+        {
+          "symptom": "abdominal pain",
+          "style": "casual",
+          "message": "My patients have stomach pain. Which reference genomes should I search?",
+          "source": "OpenRouter \u00b7 openai/gpt-4.1-nano",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "abdominal pain"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 1260924,
+          "share": 0.6082628394127908,
+          "kept": [
+            "Campylobacter jejuni",
+            "Salmonella enterica",
+            "Yersinia enterocolitica",
+            "Shigella sonnei",
+            "Escherichia coli"
+          ],
+          "expected": 6
+        },
+        {
+          "symptom": "rash",
+          "style": "explicit",
+          "message": "Complete genomes of bacteria linked to rash",
+          "source": "OpenRouter \u00b7 openai/gpt-4.1-nano",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [
+              "Complete Genome"
+            ],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "rash"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 5964,
+          "share": 0.002877000972507371,
+          "kept": [
+            "Streptococcus pyogenes",
+            "Neisseria meningitidis"
+          ],
+          "expected": 3
+        },
+        {
+          "symptom": "rash",
+          "style": "casual",
+          "message": "My patients have a rash. Which reference genomes should I search?",
+          "source": "OpenRouter \u00b7 openai/gpt-4.1-nano",
+          "question": null,
+          "filters": {
+            "confidence_mode": "balanced",
+            "official_only": false,
+            "levels": [],
+            "min_reference_score": 0,
+            "human_host_only": false,
+            "symptoms": [
+              "rash"
+            ],
+            "organism_terms": [],
+            "max_results": 100
+          },
+          "status": "library",
+          "genomes": 796487,
+          "share": 0.3842209714268072,
+          "kept": [
+            "Streptococcus pyogenes",
+            "Neisseria meningitidis"
+          ],
+          "expected": 3
+        }
+      ]
+    }
+  },
+  "reference": {
+    "kept": 39,
+    "expected": 45,
+    "median_share": 0.010987500192957812
+  }
+}

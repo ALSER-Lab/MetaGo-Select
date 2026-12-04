@@ -1,0 +1,13 @@
+{
+  "about": "Answer key for species-level Recall@N. Each list holds well-established bacterial causes of the symptom from standard clinical microbiology (CDC disease pages, Bartlett et al. 2022 human-pathogen list). Written by hand, independently of the NCBI host-disease text used to build the database. Species absent from the catalog are reported but not scored.",
+  "cases": [
+    {"symptom": "pneumonia", "expected_species": ["Streptococcus pneumoniae", "Klebsiella pneumoniae", "Haemophilus influenzae", "Legionella pneumophila", "Staphylococcus aureus", "Pseudomonas aeruginosa", "Acinetobacter baumannii", "Mycoplasma pneumoniae"]},
+    {"symptom": "diarrhea", "expected_species": ["Campylobacter jejuni", "Salmonella enterica", "Shigella sonnei", "Shigella flexneri", "Escherichia coli", "Clostridioides difficile", "Vibrio cholerae", "Vibrio parahaemolyticus", "Yersinia enterocolitica"]},
+    {"symptom": "meningitis", "expected_species": ["Neisseria meningitidis", "Streptococcus pneumoniae", "Haemophilus influenzae", "Listeria monocytogenes", "Streptococcus agalactiae", "Escherichia coli"]},
+    {"symptom": "cough", "expected_species": ["Bordetella pertussis", "Mycobacterium tuberculosis", "Streptococcus pneumoniae", "Haemophilus influenzae", "Mycoplasma pneumoniae", "Klebsiella pneumoniae"]},
+    {"symptom": "fever", "expected_species": ["Salmonella enterica", "Streptococcus pyogenes", "Neisseria meningitidis", "Staphylococcus aureus", "Brucella melitensis", "Rickettsia rickettsii"]},
+    {"symptom": "vomiting", "expected_species": ["Bacillus cereus", "Staphylococcus aureus", "Salmonella enterica", "Vibrio parahaemolyticus", "Clostridium perfringens", "Escherichia coli"]},
+    {"symptom": "abdominal pain", "expected_species": ["Campylobacter jejuni", "Salmonella enterica", "Yersinia enterocolitica", "Shigella sonnei", "Escherichia coli", "Clostridioides difficile", "Helicobacter pylori"]},
+    {"symptom": "rash", "expected_species": ["Streptococcus pyogenes", "Neisseria meningitidis", "Treponema pallidum", "Rickettsia rickettsii", "Borreliella burgdorferi"]}
+  ]
+}

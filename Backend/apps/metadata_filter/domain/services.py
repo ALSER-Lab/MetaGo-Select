@@ -62,8 +62,82 @@ SYMPTOM_CONCEPTS = {
 }
 
 
+# Everyday wording and spelling variants mapped to the catalog's symptom words. Symptom matching
+# is literal, so "febrile illness" or "diarrhoea" would otherwise silently match far fewer records.
+SYMPTOM_SYNONYMS = {
+    "fever": ("fever", "fevers", "febrile", "febrile illness", "pyrexia", "high fever", "high temperature"),
+    "cough": ("cough", "coughs", "coughing"),
+    "diarrhea": ("diarrhea", "diarrhoea", "diarrheal", "diarrhoeal", "diarrheal disease", "diarrhoeal disease",
+                 "the runs", "loose stool", "loose stools"),
+    "pneumonia": ("pneumonia",),
+    "headache": ("headache", "headaches", "head pain"),
+    "vomiting": ("vomiting", "vomit", "throwing up", "emesis"),
+    "nausea": ("nausea", "nauseous", "nauseated", "feeling sick"),
+    "fatigue": ("fatigue", "tiredness", "exhaustion"),
+    "rash": ("rash", "rashes", "skin rash", "skin rashes", "exanthem"),
+    "meningitis": ("meningitis",),
+    "abdominal pain": ("abdominal pain", "stomach pain", "stomach ache", "stomachache", "belly pain",
+                       "abdominal cramps", "stomach cramps"),
+}
+_SYMPTOM_LOOKUP = {variant: canonical for canonical, variants in SYMPTOM_SYNONYMS.items() for variant in variants}
+
+
+def normalize_symptoms(symptoms) -> list[str]:
+    """Map synonyms to catalog symptom words; keep unknown terms as given (literal search)."""
+    normalized = []
+    for item in symptoms:
+        term = str(item).casefold().strip()
+        if term:
+            normalized.append(_SYMPTOM_LOOKUP.get(term, term))
+    return list(dict.fromkeys(normalized))
+
+
+# Generic words are not organism names; as a name filter they match nothing (end-to-end test found
+# "Complete genomes of bacteria linked to pneumonia" produced organism_terms ["bacteria"] -> empty library).
+GENERIC_ORGANISM_TERMS = {
+    "bacteria", "bacterium", "bacterial", "microbe", "microbes", "microbial", "microorganism", "microorganisms",
+    "pathogen", "pathogens", "germ", "germs", "bug", "bugs", "organism", "organisms", "species", "genome", "genomes",
+    "prokaryote", "prokaryotes", "infection", "infections",
+}
+
+
+def clean_organism_terms(terms) -> list[str]:
+    cleaned = []
+    for item in terms:
+        term = str(item).casefold().strip()
+        if term and term not in GENERIC_ORGANISM_TERMS:
+            cleaned.append(term)
+    return list(dict.fromkeys(cleaned))
+
+
+RESET_PATTERN = re.compile(
+    r"\b(start(ing)? over|start again|start from scratch|from scratch|reset( all| everything)?( (the )?filters)?"
+    r"|clear (all|everything)( (the )?filters)?|clear all filters)\b"
+)
+
+
+def is_reset_only(message: str) -> bool:
+    """True when the whole message is a reset request with nothing else to apply."""
+    text = re.sub(r"[^a-z ]", " ", message.casefold())
+    remainder = RESET_PATTERN.sub(" ", text)
+    remainder = re.sub(r"\b(please|ok|okay|let s|lets|let us|can we|can you|just|and|now|everything|all)\b", " ", remainder)
+    return bool(RESET_PATTERN.search(text)) and not remainder.strip()
+
+
 class RequestScopeGuard:
     """Prevent real-world clues from being forced into incompatible metadata fields."""
+
+    ANIMAL_PATTERNS = (
+        r"\bdogs?\b", r"\bpupp(y|ies)\b", r"\bcats?\b", r"\bkittens?\b", r"\bpets?\b", r"\bcattle\b",
+        r"\bcows?\b", r"\bcalf\b", r"\bcalves\b", r"\bpigs?\b", r"\bswine\b", r"\bpoultry\b",
+        r"\bchickens?\b", r"\bhens?\b", r"\bducks?\b", r"\bhorses?\b", r"\bsheep\b", r"\bgoats?\b",
+        r"\bfish\b", r"\bbirds?\b", r"\bveterinar", r"\bherds?\b", r"\bflocks?\b",
+    )
+    # Stronger than HUMAN_HEALTH_PATTERNS: "my dog" says nothing about a person being ill.
+    ANIMAL_HUMAN_PATTERNS = (
+        r"\bpeople\b", r"\bpersons?\b", r"\bhumans?\b", r"\bpatients?\b", r"\bfarmers?\b", r"\bworkers?\b",
+        r"\bchild(ren)?\b", r"\bkids?\b", r"\bfamily\b", r"\bi (have|had|feel|got)\b", r"\bwe (have|had|feel|got)\b",
+    )
 
     AGRICULTURAL_PATTERNS = (
         r"\bcrops?\b", r"\bharvest\b", r"\bplants?\b", r"\bfields?\b",
@@ -80,7 +154,7 @@ class RequestScopeGuard:
         text = message.casefold()
         agricultural = any(re.search(pattern, text) for pattern in cls.AGRICULTURAL_PATTERNS)
         if not agricultural:
-            return None
+            return cls.clarify_animal(text)
         human_health = any(re.search(pattern, text) for pattern in cls.HUMAN_HEALTH_PATTERNS)
         if human_health:
             return (
@@ -91,6 +165,22 @@ class RequestScopeGuard:
         return (
             "That sounds like an **agricultural or plant-health outcome**, which is not a human symptom in this catalog. "
             "Do you want to search for a plant pathogen, an environmental/toxin exposure, or organisms associated with a particular crop or host?"
+        )
+
+    @classmethod
+    def clarify_animal(cls, text: str) -> str | None:
+        if not any(re.search(pattern, text) for pattern in cls.ANIMAL_PATTERNS):
+            return None
+        if any(re.search(pattern, text) for pattern in cls.ANIMAL_HUMAN_PATTERNS):
+            return (
+                "I found both a **human-health clue** and an **animal-health clue**. "
+                "Symptom labels in this catalog describe human illness, so I won't treat the animals' signs as human symptoms. "
+                "Are you looking for **an organism that spreads between animals and people**, **only the human illness**, or **two separate events**?"
+            )
+        return (
+            "That sounds like an **animal-health** problem. Symptom labels in this catalog describe human illness, "
+            "so I won't treat it as a human symptom. Do you want **organisms that also infect people (zoonoses)**, "
+            "a search by **organism name**, or something else?"
         )
 
 
@@ -196,7 +286,12 @@ class LLMFilterPlanner:
         "required": ["filters", "should_query", "assistant_question", "change_summary"],
         "additionalProperties": False,
     }
-    SYSTEM = """You are MetaGo Select's metadata-filter planner. Convert the conversational request into the complete supplied filter object. Preserve current values unless changed or reset. Ask one concise follow-up when a scientifically important choice is ambiguous. Never invent columns, SQL, organisms, symptoms, or evidence. Only put actual human clinical signs or symptoms in symptoms. Agricultural outcomes (for example crop failure, poor harvest, plant wilting), environmental observations, animal outcomes, and suspected toxin exposures are not human symptoms. If a clue has no compatible supplied filter field, do not force it into another field: preserve the current filters, set should_query false, and explain the missing metadata or ask which interpretation the user means. Mixed human and agricultural/environmental clues require clarification about a shared exposure, a cross-host organism, or separate events. strict excludes low-confidence inference; balanced allows direct evidence and records without symptom evidence; broad permits explicitly labeled group inference. reference_suitability_score is a ranking heuristic, not a probability. human_host_only means EID2 evidence of occurrence in humans, not proof of disease causation. Symptom matching is literal against documented metadata."""
+    SYSTEM = """You are MetaGo Select's metadata-filter planner. Convert the conversational request into the complete supplied filter object. Preserve current values unless changed or reset. Ask one concise follow-up when a scientifically important choice is ambiguous. Never invent columns, SQL, organisms, symptoms, or evidence. Only put actual human clinical signs or symptoms in symptoms. Agricultural outcomes (for example crop failure, poor harvest, plant wilting), environmental observations, animal outcomes, and suspected toxin exposures are not human symptoms. If a clue has no compatible supplied filter field, do not force it into another field: preserve the current filters, set should_query false, and explain the missing metadata or ask which interpretation the user means. Mixed human and agricultural/environmental clues require clarification about a shared exposure, a cross-host organism, or separate events. strict excludes low-confidence inference; balanced allows direct evidence and records without symptom evidence; broad permits explicitly labeled group inference. reference_suitability_score is a ranking heuristic, not a probability. human_host_only means EID2 evidence of occurrence in humans, not proof of disease causation. Symptom matching is literal against documented metadata.
+Field meanings: official_only true keeps only NCBI official reference genomes; a request to also include reference-like or candidate genomes sets official_only false and does not change confidence_mode. confidence_mode only controls how far symptom evidence is expanded.
+Write symptoms with these catalog words when they fit: fever, cough, diarrhea, pneumonia, headache, vomiting, nausea, fatigue, rash, meningitis, abdominal pain (for example febrile -> fever, diarrhoea -> diarrhea, skin rash -> rash, throwing up -> vomiting).
+organism_terms are only for named taxa; leave it empty for generic words such as bacteria, pathogens, germs or microbes. They are matched against full scientific names, so write the full name for abbreviations (for example E. coli -> escherichia coli, S. aureus -> staphylococcus aureus).
+Illness in pets, livestock, fish, birds or other animals is not a human symptom: set should_query false and ask whether the user wants organisms that also infect people.
+"Start over", "reset" or "clear everything" means every field returns to its default: confidence_mode balanced, official_only false, levels [], min_reference_score 0, human_host_only false, symptoms [], organism_terms [], max_results 100; then apply anything else in the same message."""
 
     @classmethod
     def configured(cls) -> bool:
@@ -217,16 +312,28 @@ class LLMFilterPlanner:
         )
         plan = json.loads(response.choices[0].message.content)
         filters = {**DEFAULT_FILTERS, **plan["filters"]}
-        filters["symptoms"] = [str(item).casefold().strip() for item in filters["symptoms"] if str(item).strip()]
-        filters["organism_terms"] = [str(item).casefold().strip() for item in filters["organism_terms"] if str(item).strip()]
+        filters["symptoms"] = normalize_symptoms(filters["symptoms"])
+        dropped = {str(t).casefold().strip() for t in filters["organism_terms"]} - set(clean_organism_terms(filters["organism_terms"]))
+        filters["organism_terms"] = clean_organism_terms(filters["organism_terms"])
         question = plan["assistant_question"] if not plan["should_query"] else None
-        return filters, plan["change_summary"], question
+        # Keep the reply honest: drop the model's notes about organism terms we removed above.
+        changes = [
+            change for change in plan["change_summary"]
+            if not any(re.search(rf"\b{re.escape(term)}\b", change.casefold()) for term in dropped)
+        ]
+        return filters, changes, question
 
     @classmethod
     def plan_with_fallback(cls, current: dict, message: str) -> tuple[dict, list[str], str | None, str]:
         scope_question = RequestScopeGuard.clarify(message)
         if scope_question:
             return {**DEFAULT_FILTERS, **current}, [], scope_question, "schema-aware validation"
+        if is_reset_only(message):
+            return DEFAULT_FILTERS.copy(), ["reset all filters"], None, "schema-aware validation"
+        if RESET_PATTERN.search(message.casefold()):
+            # "Start over with ..." — plan the rest of the message from defaults, not the old state.
+            current = {}
+            message = re.sub(RESET_PATTERN.pattern, " ", message, flags=re.IGNORECASE).strip()
         if cls.configured():
             try:
                 filters, changes, question = cls.plan(current, message)
@@ -306,7 +413,8 @@ class MetadataQueryService:
             where.append("coalesce(confidence_tiers, '') NOT LIKE '%inferred_low%'")
         elif mode == "balanced":
             where.append("evidence_scope IN ('direct_assembly', 'species_inference', 'none')")
-            where.append("(confidence_tiers IS NULL OR confidence_tiers LIKE '%direct%')")
+            # Direct record evidence, or curated species-level knowledge (Wikidata / Disease Ontology).
+            where.append("(confidence_tiers IS NULL OR confidence_tiers LIKE '%direct%' OR confidence_tiers LIKE '%curated%')")
 
         if count:
             select = "count(*)"
@@ -428,7 +536,7 @@ class MetadataChatService:
                 "broad": "exact, related symptom, related disease, and lower-priority genus evidence for maximum recall",
             }[filters["confidence_mode"]]
             reply = (
-                f"Applied: **{'; '.join(changes) or 'updated conversational filters'}**.\n\n"
+                f"Applied: **{'; '.join(change.strip().rstrip('.') for change in changes) or 'updated conversational filters'}**.\n\n"
                 f"Found **{count:,}** matching assemblies in **{elapsed:.1f} ms**; showing up to {filters['max_results']:,}.\n\n"
                 f"Evidence behavior: **{filters['confidence_mode']}** — {expansion_note}.\n\n"
                 f"{preview}\n\nUse **Download CSV** for the ranked accession list, or tell me what to narrow next."

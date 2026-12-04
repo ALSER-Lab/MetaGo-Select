@@ -1,0 +1,11 @@
+{
+ "about": "Common human bacterial pathogens to check for in PubMed even if the genome catalog lacks them. When one is a strong match for the user's syndrome but has no genomes in the catalog, the user is told it cannot be searched here. Names must be MeSH headings.",
+ "names": [
+  "Mycoplasma pneumoniae", "Chlamydophila pneumoniae", "Chlamydia trachomatis", "Bordetella pertussis",
+  "Borrelia burgdorferi", "Brucella", "Leptospira", "Rickettsia", "Coxiella burnetii", "Bartonella",
+  "Mycoplasma genitalium", "Ureaplasma", "Helicobacter pylori", "Moraxella catarrhalis", "Corynebacterium diphtheriae",
+  "Fusobacterium necrophorum", "Nocardia", "Actinomyces", "Francisella tularensis", "Yersinia pestis",
+  "Tropheryma", "Gardnerella vaginalis", "Haemophilus ducreyi", "Treponema pallidum", "Mycobacterium tuberculosis",
+  "Staphylococcus saprophyticus", "Streptococcus agalactiae", "Streptococcus anginosus"
+ ]
+}

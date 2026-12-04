@@ -1,0 +1,12 @@
+{
+ "about": "Species that genome matchers such as Kraken 2 easily confuse. If one is placed in a tier, the others in its group are placed in the same tier, so their reads compete in the same search. NCBI species tax IDs.",
+ "groups": [
+  {"name": "E. coli / Shigella", "taxids": [562, 623, 624, 621, 622]},
+  {"name": "Klebsiella pneumoniae complex", "taxids": [573, 244366, 1463165]},
+  {"name": "Streptococcus mitis group", "taxids": [1313, 28037, 257758, 1303]},
+  {"name": "Enterobacter cloacae complex", "taxids": [550, 158836, 61645, 208224]},
+  {"name": "Acinetobacter baumannii complex", "taxids": [470, 48296, 106654]},
+  {"name": "Bacillus cereus group", "taxids": [1396, 1392, 1428]},
+  {"name": "Citrobacter freundii complex", "taxids": [546, 57706]}
+ ]
+}

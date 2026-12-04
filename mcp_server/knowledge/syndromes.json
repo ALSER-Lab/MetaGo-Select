@@ -1,0 +1,509 @@
+{
+ "about": "Clinical syndromes the matcher knows. 'mesh' must be an exact MeSH heading: it is the PubMed search term. 'scope' other than 'bacteria' means the catalog cannot help, and the user is told so. Synonyms are hand-written seeds, including everyday wording.",
+ "syndromes": [
+  {
+   "id": "pharyngitis",
+   "mesh": "Pharyngitis",
+   "scope": "bacteria",
+   "synonyms": [
+    "sore throat",
+    "strep throat",
+    "throat infection",
+    "tonsillitis",
+    "painful swallowing",
+    "pharyngitis",
+    "scratchy throat"
+   ]
+  },
+  {
+   "id": "peritonsillar_abscess",
+   "mesh": "Peritonsillar Abscess",
+   "scope": "bacteria",
+   "synonyms": [
+    "peritonsillar abscess",
+    "quinsy",
+    "abscess near the tonsil"
+   ]
+  },
+  {
+   "id": "otitis_media",
+   "mesh": "Otitis Media",
+   "scope": "bacteria",
+   "synonyms": [
+    "ear infection",
+    "earache",
+    "middle ear infection",
+    "otitis media"
+   ]
+  },
+  {
+   "id": "sinusitis",
+   "mesh": "Sinusitis",
+   "scope": "bacteria",
+   "synonyms": [
+    "sinus infection",
+    "sinusitis",
+    "facial pain and blocked nose"
+   ]
+  },
+  {
+   "id": "pneumonia",
+   "mesh": "Pneumonia, Bacterial",
+   "scope": "bacteria",
+   "synonyms": [
+    "pneumonia",
+    "chest infection",
+    "lung infection",
+    "community-acquired pneumonia",
+    "cough with fever and shortness of breath"
+   ]
+  },
+  {
+   "id": "vap",
+   "mesh": "Pneumonia, Ventilator-Associated",
+   "scope": "bacteria",
+   "synonyms": [
+    "ventilator-associated pneumonia",
+    "ventilated patient with pneumonia",
+    "pneumonia on a breathing machine",
+    "ICU pneumonia on ventilator"
+   ]
+  },
+  {
+   "id": "hap",
+   "mesh": "Healthcare-Associated Pneumonia",
+   "scope": "bacteria",
+   "synonyms": [
+    "hospital-acquired pneumonia",
+    "healthcare-associated pneumonia",
+    "pneumonia caught in hospital"
+   ]
+  },
+  {
+   "id": "bronchitis",
+   "mesh": "Bronchitis",
+   "scope": "bacteria",
+   "synonyms": [
+    "bronchitis",
+    "chest cold",
+    "productive cough"
+   ]
+  },
+  {
+   "id": "pertussis",
+   "mesh": "Whooping Cough",
+   "scope": "bacteria",
+   "synonyms": [
+    "whooping cough",
+    "pertussis",
+    "coughing fits with whoop"
+   ]
+  },
+  {
+   "id": "tuberculosis",
+   "mesh": "Tuberculosis, Pulmonary",
+   "scope": "bacteria",
+   "synonyms": [
+    "tuberculosis",
+    "TB",
+    "coughing up blood for weeks",
+    "night sweats and weight loss with cough"
+   ]
+  },
+  {
+   "id": "legionnaires",
+   "mesh": "Legionnaires' Disease",
+   "scope": "bacteria",
+   "synonyms": [
+    "legionnaires disease",
+    "legionella pneumonia"
+   ]
+  },
+  {
+   "id": "uti",
+   "mesh": "Urinary Tract Infections",
+   "scope": "bacteria",
+   "synonyms": [
+    "urinary tract infection",
+    "UTI",
+    "burning when I pee",
+    "painful urination",
+    "dysuria",
+    "bladder infection",
+    "cystitis",
+    "peeing often"
+   ]
+  },
+  {
+   "id": "pyelonephritis",
+   "mesh": "Pyelonephritis",
+   "scope": "bacteria",
+   "synonyms": [
+    "kidney infection",
+    "pyelonephritis",
+    "flank pain with fever"
+   ]
+  },
+  {
+   "id": "meningitis",
+   "mesh": "Meningitis, Bacterial",
+   "scope": "bacteria",
+   "synonyms": [
+    "meningitis",
+    "stiff neck",
+    "neck stiffness with headache and fever",
+    "bacterial meningitis"
+   ]
+  },
+  {
+   "id": "sepsis",
+   "mesh": "Sepsis",
+   "scope": "bacteria",
+   "synonyms": [
+    "sepsis",
+    "blood infection",
+    "septic shock",
+    "bloodstream infection"
+   ]
+  },
+  {
+   "id": "bacteremia",
+   "mesh": "Bacteremia",
+   "scope": "bacteria",
+   "synonyms": [
+    "bacteremia",
+    "bacteria in the blood",
+    "positive blood culture"
+   ]
+  },
+  {
+   "id": "endocarditis",
+   "mesh": "Endocarditis, Bacterial",
+   "scope": "bacteria",
+   "synonyms": [
+    "endocarditis",
+    "heart valve infection",
+    "infected heart valve"
+   ]
+  },
+  {
+   "id": "diarrhea",
+   "mesh": "Diarrhea",
+   "scope": "bacteria",
+   "synonyms": [
+    "diarrhea",
+    "diarrhoea",
+    "loose stools",
+    "watery stools",
+    "runny stool"
+   ]
+  },
+  {
+   "id": "dysentery",
+   "mesh": "Dysentery",
+   "scope": "bacteria",
+   "synonyms": [
+    "bloody diarrhea",
+    "dysentery",
+    "blood in stool with diarrhea"
+   ]
+  },
+  {
+   "id": "gastroenteritis",
+   "mesh": "Gastroenteritis",
+   "scope": "bacteria",
+   "synonyms": [
+    "gastroenteritis",
+    "stomach bug",
+    "vomiting and diarrhea",
+    "stomach ache with diarrhea",
+    "my stomach hurts"
+   ]
+  },
+  {
+   "id": "food_poisoning",
+   "mesh": "Foodborne Diseases",
+   "scope": "bacteria",
+   "synonyms": [
+    "food poisoning",
+    "sick after eating",
+    "foodborne illness"
+   ]
+  },
+  {
+   "id": "cholera",
+   "mesh": "Cholera",
+   "scope": "bacteria",
+   "synonyms": [
+    "cholera",
+    "rice-water stools"
+   ]
+  },
+  {
+   "id": "typhoid",
+   "mesh": "Typhoid Fever",
+   "scope": "bacteria",
+   "synonyms": [
+    "typhoid",
+    "typhoid fever",
+    "enteric fever"
+   ]
+  },
+  {
+   "id": "pseudomembranous_colitis",
+   "mesh": "Enterocolitis, Pseudomembranous",
+   "scope": "bacteria",
+   "synonyms": [
+    "diarrhea after antibiotics",
+    "antibiotic-associated diarrhea",
+    "pseudomembranous colitis",
+    "C. diff infection"
+   ]
+  },
+  {
+   "id": "peritonitis",
+   "mesh": "Peritonitis",
+   "scope": "bacteria",
+   "synonyms": [
+    "peritonitis",
+    "infection in the abdomen",
+    "severe abdominal pain with fever"
+   ]
+  },
+  {
+   "id": "skin_infection",
+   "mesh": "Skin Diseases, Bacterial",
+   "scope": "bacteria",
+   "synonyms": [
+    "skin infection",
+    "infected skin",
+    "bacterial skin infection"
+   ]
+  },
+  {
+   "id": "cellulitis",
+   "mesh": "Cellulitis",
+   "scope": "bacteria",
+   "synonyms": [
+    "cellulitis",
+    "red swollen hot skin",
+    "spreading skin redness"
+   ]
+  },
+  {
+   "id": "impetigo",
+   "mesh": "Impetigo",
+   "scope": "bacteria",
+   "synonyms": [
+    "impetigo",
+    "crusty sores on the face",
+    "honey-colored crusts"
+   ]
+  },
+  {
+   "id": "wound_infection",
+   "mesh": "Wound Infection",
+   "scope": "bacteria",
+   "synonyms": [
+    "wound infection",
+    "infected wound",
+    "infected cut",
+    "pus from a wound"
+   ]
+  },
+  {
+   "id": "abscess",
+   "mesh": "Abscess",
+   "scope": "bacteria",
+   "synonyms": [
+    "abscess",
+    "boil",
+    "pus-filled lump"
+   ]
+  },
+  {
+   "id": "osteomyelitis",
+   "mesh": "Osteomyelitis",
+   "scope": "bacteria",
+   "synonyms": [
+    "bone infection",
+    "osteomyelitis"
+   ]
+  },
+  {
+   "id": "septic_arthritis",
+   "mesh": "Arthritis, Infectious",
+   "scope": "bacteria",
+   "synonyms": [
+    "septic arthritis",
+    "infected joint",
+    "hot swollen joint with fever"
+   ]
+  },
+  {
+   "id": "conjunctivitis",
+   "mesh": "Conjunctivitis, Bacterial",
+   "scope": "bacteria",
+   "synonyms": [
+    "pink eye",
+    "conjunctivitis",
+    "red sticky eye",
+    "eye discharge"
+   ]
+  },
+  {
+   "id": "gonorrhea",
+   "mesh": "Gonorrhea",
+   "scope": "bacteria",
+   "synonyms": [
+    "gonorrhea",
+    "gonorrhoea",
+    "penile discharge",
+    "pus from urethra"
+   ]
+  },
+  {
+   "id": "syphilis",
+   "mesh": "Syphilis",
+   "scope": "bacteria",
+   "synonyms": [
+    "syphilis",
+    "painless genital sore",
+    "chancre"
+   ]
+  },
+  {
+   "id": "listeriosis",
+   "mesh": "Listeriosis",
+   "scope": "bacteria",
+   "synonyms": [
+    "listeriosis",
+    "listeria infection",
+    "illness in pregnancy after soft cheese"
+   ]
+  },
+  {
+   "id": "lyme",
+   "mesh": "Lyme Disease",
+   "scope": "bacteria",
+   "synonyms": [
+    "lyme disease",
+    "tick bite with bullseye rash"
+   ]
+  },
+  {
+   "id": "anthrax",
+   "mesh": "Anthrax",
+   "scope": "bacteria",
+   "synonyms": [
+    "anthrax",
+    "black skin ulcer after animal hides"
+   ]
+  },
+  {
+   "id": "leptospirosis",
+   "mesh": "Leptospirosis",
+   "scope": "bacteria",
+   "synonyms": [
+    "leptospirosis",
+    "fever after flood water exposure"
+   ]
+  },
+  {
+   "id": "brucellosis",
+   "mesh": "Brucellosis",
+   "scope": "bacteria",
+   "synonyms": [
+    "brucellosis",
+    "fever after raw milk",
+    "undulant fever"
+   ]
+  },
+  {
+   "id": "influenza",
+   "mesh": "Influenza, Human",
+   "scope": "virus",
+   "synonyms": [
+    "flu",
+    "influenza",
+    "the flu"
+   ]
+  },
+  {
+   "id": "covid",
+   "mesh": "COVID-19",
+   "scope": "virus",
+   "synonyms": [
+    "covid",
+    "covid-19",
+    "coronavirus"
+   ]
+  },
+  {
+   "id": "common_cold",
+   "mesh": "Common Cold",
+   "scope": "virus",
+   "synonyms": [
+    "common cold",
+    "runny nose and sneezing",
+    "a cold"
+   ]
+  },
+  {
+   "id": "candidiasis",
+   "mesh": "Candidiasis",
+   "scope": "fungus",
+   "synonyms": [
+    "thrush",
+    "yeast infection",
+    "candida"
+   ]
+  },
+  {
+   "id": "aspergillosis",
+   "mesh": "Aspergillosis",
+   "scope": "fungus",
+   "synonyms": [
+    "aspergillosis",
+    "fungal lung infection"
+   ]
+  },
+  {
+   "id": "malaria",
+   "mesh": "Malaria",
+   "scope": "parasite",
+   "synonyms": [
+    "malaria",
+    "fever after mosquito bites in the tropics"
+   ]
+  }
+ ],
+ "nonspecific": [
+  "fever",
+  "high fever",
+  "temperature",
+  "chills",
+  "tired",
+  "fatigue",
+  "tiredness",
+  "weakness",
+  "malaise",
+  "headache",
+  "pain",
+  "aches",
+  "body aches",
+  "muscle aches",
+  "nausea",
+  "vomiting",
+  "feeling unwell",
+  "sick",
+  "ill",
+  "dizziness",
+  "loss of appetite",
+  "cough",
+  "sweating",
+  "night sweats",
+  "weight loss"
+ ],
+ "about_nonspecific": "Phrases too general to name a syndrome on their own. They are not matched; the user is asked for more."
+}
