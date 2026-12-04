@@ -10,7 +10,8 @@ def test_tools_over_mcp(config, files, recipe):
     async def talk():
         async with Client(build(config)) as client:
             tools = {t.name: t for t in (await client.list_tools()).tools}
-            assert set(tools) == {"add_dataset", "overview", "profile_dataset", "define_column", "run_query", "rank", "adjust_rank", "explain_rank", "export_tiers"}
+            assert set(tools) == {"add_dataset", "overview", "profile_dataset", "define_column", "run_query", "rank", "adjust_rank", "explain_rank", "export_tiers",
+                          "describe_catalog", "match_symptoms", "rank_sample", "export_candidates"}
 
             async def call(tool_name, **arguments):
                 return json.loads((await client.call_tool(tool_name, arguments)).content[0].text)
