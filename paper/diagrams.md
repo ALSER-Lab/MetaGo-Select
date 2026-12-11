@@ -4,6 +4,23 @@ The detailed version of the sample search, with an example and error handling fo
 [`mcp_server/docs/metago_pipeline.drawio`](../mcp_server/docs/metago_pipeline.drawio).
 Download it and open it at https://app.diagrams.net.
 
+## Background
+
+**The problem.** Metagenomic sequencing reads the DNA of all the organisms in a sample at once. To find out which species are present, a classifier such as Kraken 2 compares each read (a short piece of DNA) against a library of reference genomes. Public databases now hold millions of bacterial genomes. Searching all of them is expensive, and closely related genomes can cause reads to be assigned to the wrong species.
+
+**The idea.** People often know something about a sample before it is sequenced, such as the host and the symptoms. MetaGo-Select uses that description to choose which genomes to search first. It does not classify reads itself: it prepares a smaller or ranked library for tools that do. It works with metadata (information about each genome), not with DNA sequences.
+
+**Terms used below**
+
+| Term | Meaning |
+| --- | --- |
+| Assembly | One genome record in NCBI, put together from sequencing reads. A species can have thousands. |
+| Catalog | Our DuckDB database of metadata for 2,072,992 assemblies from 1,275 species. |
+| LLM | Large language model. Here it turns plain language into search fields. |
+| MeSH | The subject headings the US National Library of Medicine uses to tag PubMed papers. |
+| Syndrome | A clinical condition that groups symptoms, such as pharyngitis for a sore throat. |
+| Tier | A search-order group. Tier 1 is searched first, and "rest" is searched last. |
+
 ## 1. Methodology
 
 ```mermaid
@@ -21,6 +38,8 @@ flowchart TB
     H --> J["Species report"]
     I --> J
 ```
+
+**Background.** A smaller library can be faster to search and can give fewer false species, but it can also miss a species that was left out. The method therefore uses the selected library as a first pass, not as a replacement for the full one.
 
 **Explanation.** The catalog is built from public NCBI assembly metadata, and no genome sequences are stored. Each assembly gets a suitability score and symptom labels from fixed rules. There are two ways to search it. The web application turns a plain-language request into filters and returns a filtered genome library. The sample search matches symptoms to clinical syndromes and uses PubMed paper counts to place species in tiers. The selected library is searched first with Kraken 2, and only the reads it could not classify are searched against the full library. The dotted line marks a step we have not benchmarked yet: the Kraken 2 results so far use libraries from the web application only.
 
@@ -51,6 +70,8 @@ flowchart LR
     M --> O2["candidates.tsv<br/>genomes.tsv<br/>context.json"]
 ```
 
+**Background.** No single public source has everything the search needs. NCBI describes the genomes, but many records do not name a symptom or disease. Wikidata, the Human Disease Ontology and PubMed supply links between bacteria and illness.
+
 **Explanation.** This shows which script reads which source and what it produces. `prepare_database_inputs.py` combines the four Pathogen CSVs with the RefSeq assembly summary, which marks NCBI reference genomes. `build_demo_database.py` adds the NCBI taxonomy and the symptom links from Wikidata and the Human Disease Ontology, then writes the DuckDB catalog. Separately, `build_pubmed_table.py` counts the PubMed papers tagged with both a syndrome and a bacterium (MeSH terms). The web application reads only the catalog, while the sample search reads both the catalog and the PubMed table. Their outputs are a CSV export, and three files for tools such as Kraken 2, Bracken and Metalign.
 
 ## 3. Sequence: web application
@@ -74,6 +95,8 @@ sequenceDiagram
         A-->>U: Preview, active filters, CSV export
     end
 ```
+
+**Background.** Genome metadata is normally searched with exact field names and values, which is hard for people who do not know the database. An LLM can translate plain language, but it can also make mistakes, so its output has to be checked before it reaches the database.
 
 **Explanation.** Read this from top to bottom. The application first checks that the request is in scope. If it is about animals, crops or the environment, or mixes these with human symptoms, the user gets a clarifying question. Otherwise the LLM turns the request into a structured filter plan. The LLM never writes or runs SQL: the application checks the plan against known fields and allowed operators, then runs a parameterized query. The user sees the ranked genomes, can edit the filters, and can export the result as CSV.
 
@@ -101,5 +124,7 @@ sequenceDiagram
     S-->>C: Paths to candidates.tsv, genomes.tsv, context.json
     C-->>U: Where the files are
 ```
+
+**Background.** A patient description usually gives symptoms, not bacteria, and genome records rarely name symptoms. This search uses published papers as the link: if many papers are tagged with both a syndrome and a bacterium, that bacterium is searched earlier. Paper counts show how often the two are studied together, not that the bacterium is the cause.
 
 **Explanation.** The chat model only fills in the search form and explains the result. The server does the ranking with fixed rules, so the same form on the same data gives the same result. It matches symptoms to syndromes, looks up how many PubMed papers link each bacterium to them, and places species in tiers. It then picks the best genomes per species for the top tiers. No species is removed: those with little or no evidence are searched last. The exported files list NCBI taxonomy IDs and accessions for later tools. This search has not been benchmarked yet.
