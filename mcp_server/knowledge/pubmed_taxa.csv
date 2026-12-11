@@ -1,0 +1,1276 @@
+taxid,name,papers_total
+160,Treponema pallidum,4993
+195,Campylobacter coli,1251
+196,Campylobacter fetus,2209
+197,Campylobacter jejuni,6137
+198,Campylobacter hyointestinalis,16
+199,Campylobacter concisus,0
+200,Campylobacter curvus,0
+201,Campylobacter lari,83
+202,Campylobacter mucosalis,0
+203,Campylobacter rectus,148
+204,Campylobacter showae,0
+206,Campylobacter sputorum,7
+238,Elizabethkingia meningoseptica,0
+287,Pseudomonas aeruginosa,55348
+292,Burkholderia cepacia,1733
+303,Pseudomonas putida,5273
+446,Legionella pneumophila,4348
+447,Legionella bozemanae,0
+453,Legionella feeleii,0
+456,Legionella jordanis,0
+470,Acinetobacter baumannii,9522
+471,Acinetobacter calcoaceticus,578
+483,Neisseria cinerea,21
+485,Neisseria gonorrhoeae,11769
+486,Neisseria lactamica,81
+487,Neisseria meningitidis,10736
+489,Neisseria polysaccharea,0
+495,Neisseria elongata,25
+545,Citrobacter koseri,150
+546,Citrobacter freundii,795
+548,Klebsiella aerogenes,0
+550,Enterobacter cloacae,2246
+562,Escherichia coli,329833
+564,Escherichia fergusonii,0
+571,Klebsiella oxytoca,713
+573,Klebsiella pneumoniae,21896
+575,Klebsiella planticola,0
+577,Klebsiella terrigena,0
+580,Kluyvera cryocrescens,0
+582,Morganella morganii,316
+584,Proteus mirabilis,4015
+587,Providencia rettgeri,0
+588,Providencia stuartii,0
+614,Serratia liquefaciens,99
+615,Serratia marcescens,5794
+618,Serratia odorifera,0
+621,Shigella boydii,341
+622,Shigella dysenteriae,1873
+623,Shigella flexneri,4109
+624,Shigella sonnei,2849
+630,Yersinia enterocolitica,4006
+636,Edwardsiella tarda,859
+644,Aeromonas hydrophila,3194
+645,Aeromonas salmonicida,572
+646,Aeromonas sobria,0
+654,Aeromonas veronii,301
+661,Photobacterium angustum,0
+663,Vibrio alginolyticus,987
+666,Vibrio cholerae,10469
+669,Vibrio harveyi,0
+670,Vibrio parahaemolyticus,4022
+672,Vibrio vulnificus,1337
+674,Vibrio mimicus,84
+676,Vibrio fluvialis,0
+680,Vibrio campbellii,0
+727,Haemophilus influenzae,14713
+747,Pasteurella multocida,2407
+824,Campylobacter gracilis,0
+827,Campylobacter ureolyticus,0
+1267,Sarcina ventriculi,0
+1280,Staphylococcus aureus,106371
+1285,Staphylococcus intermedius,63
+1303,Streptococcus oralis,517
+1307,Streptococcus suis,1829
+1309,Streptococcus mutans,11417
+1311,Streptococcus agalactiae,9533
+1313,Streptococcus pneumoniae,26541
+1314,Streptococcus pyogenes,15305
+1336,Streptococcus equi,800
+1346,Streptococcus iniae,253
+1351,Enterococcus faecalis,13001
+1352,Enterococcus faecium,4993
+1354,Enterococcus hirae,98
+1392,Bacillus anthracis,5171
+1396,Bacillus cereus,7549
+1405,Bacillus mycoides,0
+1428,Bacillus thuringiensis,6827
+1490,Paraclostridium bifermentans,30
+1491,Clostridium botulinum,3188
+1496,Clostridioides difficile,12890
+1502,Clostridium perfringens,7918
+1505,Paraclostridium sordellii,130
+1509,Clostridium sporogenes,0
+1522,[Clostridium] innocuum,0
+1537,Romboutsia lituseburensis,0
+1542,Clostridium novyi,0
+1639,Listeria monocytogenes,16461
+1642,Listeria innocua,0
+1769,Mycobacterium leprae,6214
+1773,Mycobacterium tuberculosis,64123
+28037,Streptococcus mitis,495
+28080,Campylobacter upsaliensis,28
+28082,Legionella anisa,0
+28084,Legionella cherrii,0
+28091,Neisseria weaveri,0
+28141,Cronobacter sakazakii,728
+28151,Serratia proteamaculans,0
+28172,Vibrio metschnikovii,0
+28449,Neisseria subflava,0
+28898,Campylobacter helveticus,0
+28901,Salmonella enterica,51370
+29311,Mycobacterium haemophilum,161
+29359,Asaccharospora irregularis,0
+29486,Yersinia ruckeri,281
+29488,Photorhabdus luminescens,0
+29495,Vibrio navarrensis,0
+33053,Neisseria perflava,0
+35703,Citrobacter amalonaticus,0
+36841,Terrisporobacter glycolicus,0
+38293,Photobacterium damselae,0
+38301,Corynebacterium minutissimum,0
+38313,Shewanella algae,0
+39481,Clostridium combesii,0
+40324,Stenotrophomonas maltophilia,1906
+43770,Corynebacterium striatum,0
+47917,Serratia fonticola,0
+48296,Acinetobacter pittii,0
+50719,Vibrio diabolicus,0
+51288,Kluyvera ascorbata,0
+53344,Staphylococcus delphini,0
+53412,Metapseudomonas resinovorans,0
+54291,Klebsiella ornithinolytica,0
+54736,Salmonella bongori,0
+57706,Citrobacter braakii,0
+60550,Burkholderia pyrrocinia,0
+60552,Burkholderia vietnamiensis,0
+61645,Enterobacter asburiae,0
+61647,Pluralibacter gergoviae,0
+61648,Kluyvera intermedia,0
+61652,Serratia rubidaea,0
+64104,Bacillus pseudomycoides,0
+67780,Edwardsiella ictaluri,304
+67824,Citrobacter farmeri,0
+67825,Citrobacter rodentium,811
+67826,Citrobacter sedlakii,0
+67827,Citrobacter werkmanii,0
+67828,Citrobacter gillenii,0
+67829,Citrobacter murliniae,0
+68891,Streptococcus peroris,0
+68892,Streptococcus infantis,0
+69218,Enterobacter cancerogenus,0
+73098,Kluyvera georgiana,0
+75658,Campylobacter lanienae,0
+75985,Mannheimia haemolytica,1143
+76517,Campylobacter hominis,0
+78331,Mycobacterium canetti,0
+82995,Serratia grimesii,0
+82996,Serratia plymuthica,0
+87883,Burkholderia multivorans,0
+89152,Peptacetobacter hiranonis,0
+95485,Burkholderia stabilis,0
+95486,Burkholderia cenocepacia,436
+96345,Flavobacterium psychrophilum,0
+101571,Burkholderia ubonensis,0
+105751,Aeromonas bestiarum,0
+106654,Acinetobacter nosocomialis,0
+119641,Clostridium uliginosum,0
+126385,Providencia alcalifaciens,0
+133448,Citrobacter youngae,0
+138074,Serratia symbiotica,0
+149016,Streptococcus urinalis,0
+150340,Vibrio antiquarius,0
+152480,Burkholderia ambifaria,0
+152500,Burkholderia dolosa,0
+155322,Bacillus toyonensis,0
+158836,Enterobacter hormaechei,0
+161899,Corynebacterium singulare,0
+169292,Corynebacterium aurimucosum,0
+179879,Burkholderia anthina,0
+196024,Aeromonas dhakensis,0
+208224,Enterobacter kobei,0
+208962,Escherichia albertii,0
+244366,Klebsiella variicola,0
+257758,Streptococcus pseudopneumoniae,0
+260714,Campylobacter insulaenigrae,0
+261299,Intestinibacter bartlettii,0
+264574,Oceanimonas smirnovii,0
+267212,Neisseria bacilliformis,0
+283734,Staphylococcus pseudintermedius,0
+299767,Enterobacter ludwigii,0
+374106,Campylobacter cuniculorum,0
+413497,Cronobacter dublinensis,0
+413501,Cronobacter muytjensii,0
+413502,Cronobacter turicensis,0
+413503,Cronobacter malonaticus,0
+480418,Mycobacterium lepromatosis,0
+482957,Burkholderia lata,0
+488446,Burkholderia latens,0
+488447,Burkholderia contaminans,0
+488546,Campylobacter peloridis,0
+488729,Burkholderia metallica,0
+488730,Burkholderia arboris,0
+488731,Burkholderia seminalis,0
+488732,Burkholderia diffusa,0
+497724,Campylobacter subantarcticus,0
+498019,Candidozyma auris,0
+522485,Campylobacter avium,0
+535744,Cronobacter universalis,0
+539813,Enterobacter mori,0
+553611,Photobacterium leiognathi,0
+564710,Vagococcus acidifermentans,0
+574375,Bacillus gaemokensis,0
+574376,Bacillus manliponensis,0
+580165,Bacillus cytotoxicus,0
+658666,Bacillus bombysepticus,0
+665957,Bacillus sp. 7_6_55CFAA_CT2,0
+881260,Enterobacter bugandensis,0
+885040,Enterobacter soli,0
+903915,Acinetobacter sp. WC-141,0
+903918,Acinetobacter sp. WC-323,0
+903928,Acinetobacter sp. OIFC021,0
+985002,Staphylococcus argenteus,0
+1005665,Kosakonia oryzendophytica,0
+1005667,Kosakonia oryziphila,0
+1031542,Campylobacter volucris,0
+1107316,Neisseria oralis,0
+1108140,Burkholderia catarinensis,0
+1117645,Elizabethkingia anophelis,0
+1134687,Klebsiella michiganensis,0
+1148157,Acinetobacter oleivorans,0
+1163710,Cronobacter condimenti,0
+1207504,Burkholderia pseudomultivorans,0
+1221289,Acinetobacter sp. TG27347,0
+1244531,Campylobacter iguaniorum,0
+1259973,Klebsiella electrica,0
+1263550,Edwardsiella piscicida,0
+1310601,Acinetobacter sp. 479375,0
+1310603,Acinetobacter sp. 1294596,0
+1310608,Acinetobacter sp. 1295259,0
+1310609,Acinetobacter sp. 1289694,0
+1310615,Acinetobacter sp. 1396970,0
+1310621,Acinetobacter sp. 869535,0
+1310626,Acinetobacter sp. 21871,0
+1310637,Acinetobacter sp. 809848,0
+1310639,Acinetobacter sp. 272263,0
+1310647,Acinetobacter sp. 1461402,0
+1310651,Acinetobacter sp. 230853,0
+1310652,Acinetobacter sp. 1475718,0
+1310660,Acinetobacter sp. 983759,0
+1310670,Acinetobacter sp. 907131,0
+1310677,Acinetobacter sp. 766875,0
+1310678,Acinetobacter sp. 263903-1,0
+1310680,Acinetobacter sp. 1239920,0
+1310681,Acinetobacter sp. 1542444,0
+1310683,Acinetobacter sp. 1566109,0
+1310685,Acinetobacter sp. 72431,0
+1310689,Acinetobacter sp. 1578804,0
+1310695,Acinetobacter sp. 259052,0
+1310696,Acinetobacter sp. 1592897,0
+1310705,Acinetobacter sp. 694762,0
+1310711,Acinetobacter sp. 723929,0
+1310720,Acinetobacter sp. 478810,0
+1310723,Acinetobacter sp. 1564232,0
+1310724,Acinetobacter sp. 1245249,0
+1310728,Acinetobacter sp. 1245593,0
+1310734,Acinetobacter sp. 216872,0
+1310756,Acinetobacter sp. 1294243,0
+1310761,Acinetobacter sp. 88816,0
+1310764,Acinetobacter sp. 826659,0
+1310772,Acinetobacter sp. 1130196,0
+1310773,Acinetobacter sp. 883425,0
+1310779,Acinetobacter sp. 1424608,0
+1310788,Acinetobacter sp. 225588,0
+1310790,Acinetobacter sp. 1179249,0
+1310791,Acinetobacter sp. 742879,0
+1310795,Acinetobacter sp. 1281984,0
+1310800,Acinetobacter sp. 1000160,0
+1310824,Acinetobacter sp. 1264765,0
+1310833,Acinetobacter sp. 796380-1375,0
+1310834,Acinetobacter sp. 263903-2,0
+1310905,Acinetobacter sp. 25977_1,0
+1310906,Acinetobacter sp. 25977_2,0
+1310907,Acinetobacter sp. 25977_3,0
+1310908,Acinetobacter sp. 25977_4,0
+1310910,Acinetobacter sp. 25977_6,0
+1310911,Acinetobacter sp. 25977_7,0
+1310912,Acinetobacter sp. 25977_8,0
+1310914,Acinetobacter sp. 25977_10,0
+1448857,Campylobacter corcagiensis,0
+1463165,Klebsiella quasipneumoniae,0
+1481663,Vibrio metoecus,0
+1485952,Phytobacter massiliensis,0
+1498499,Legionella norrlandica,0
+1503054,Burkholderia stagnalis,0
+1503055,Burkholderia territorii,0
+1506587,Burkholderia paludis,0
+1530123,Acinetobacter seifertii,0
+1563222,Citrobacter pasteurii,0
+1577792,Terrisporobacter othiniensis,0
+1629550,Paraclostridium benzoelyticum,0
+1654388,Staphylococcus schweitzeri,0
+1763883,Vibrio cidicii,0
+1776391,Romboutsia timonensis,0
+1785128,Acinetobacter lactucae,0
+1805472,Clostridium mediterraneense,0
+1812935,Enterobacter roggenkampii,0
+1813019,Campylobacter hepaticus,0
+1826752,Bacillus sp. ISO11,0
+1839798,Bacillus sp. FDAARGOS_235,0
+1841507,Acinetobacter sp. AR_0276,0
+1844474,Mycobacterium mungi,0
+1848766,Campylobacter ornithocola,0
+1852387,Streptococcus timonensis,0
+1876769,Acinetobacter sp. FDAARGOS_131,0
+1886513,Shigella sp. FC1661,0
+1886514,Shigella sp. FC1764,0
+1886515,Shigella sp. FC1882,0
+1889241,Vagococcus humatus,0
+1890302,Bacillus wiedmannii,0
+1890303,Shigella sp. FC1172,0
+1890305,Shigella sp. FC2383,0
+1890306,Shigella sp. FC2833,0
+1892404,Bacillus sp. ABP14,0
+1892895,Shigella sp. FC1544,0
+1892898,Shigella sp. FC1056,0
+1898037,Shigella sp. FC1567,0
+1898038,Shigella sp. FC1655,0
+1898039,Shigella sp. FC1708,0
+1898040,Shigella sp. FC1737,0
+1898041,Shigella sp. FC1967,0
+1898676,Shigella sp. FC2710,0
+1898677,Shigella sp. FC2541,0
+1898678,Shigella sp. FC3196,0
+1898679,Shigella sp. FC2125,0
+1898680,Shigella sp. FC2175,0
+1898681,Shigella sp. FC2531,0
+1898682,Shigella sp. FC2117,0
+1904757,Burkholderia puraquae,0
+1962263,Clostridium tepidum,0
+1965231,Campylobacter pinnipediorum,0
+1973490,Bacillus sp. S2-R3J1-FB-BA1,0
+1973491,Bacillus sp. S1-R5C1-FB,0
+1973492,Bacillus sp. S1-R4H1-FB,0
+1973493,Bacillus sp. S1-R2T1-FB,0
+1973494,Bacillus sp. S1-R1J2-FB,0
+2015348,Burkholderia aenigmatica,0
+2026186,Bacillus paranthracis,0
+2026187,Bacillus pacificus,0
+2026188,Bacillus tropicus,0
+2026189,Bacillus albus,0
+2026190,Bacillus mobilis,0
+2026191,Bacillus luti,0
+2026192,Bacillus proteolyticus,0
+2026193,Bacillus nitratireducens,0
+2026194,Bacillus paramycoides,0
+2042961,Campylobacter blaseri,0
+2053832,Bacillus sp. HBCD-sjtu,0
+2071710,Enterobacter sichuanensis,0
+2116500,Shigella sp. SHS-1,0
+2116501,Shigella sp. SHS-2,0
+2116502,Shigella sp. SHS-3,0
+2116503,Shigella sp. SHS-4,0
+2116504,Shigella sp. SHS-5,0
+2116505,Shigella sp. SHS-6,0
+2116506,Shigella sp. SHS-7,0
+2116507,Shigella sp. SHS-8,0
+2116508,Shigella sp. SHS-9,0
+2172545,Streptococcus halitosis,0
+2217814,Bacillus sp. AY18-3,0
+2217815,Bacillus sp. BPN334,0
+2217816,Bacillus sp. AR2-1,0
+2217817,Bacillus sp. AY3-1,0
+2217818,Bacillus sp. SH7-1,0
+2217819,Bacillus sp. BB51/4,0
+2217820,Bacillus sp. BB081,0
+2217821,Bacillus sp. AR18-7,0
+2217822,Bacillus sp. BF9-10,0
+2217823,Bacillus sp. AY1-10,0
+2217824,Bacillus sp. JAS102,0
+2217825,Bacillus sp. AR4-2,0
+2217826,Bacillus sp. AR8-1,0
+2217827,Bacillus sp. BF2-3,0
+2217828,Bacillus sp. AY2-1,0
+2217829,Bacillus sp. TE8-1,0
+2217830,Bacillus sp. SH8-8,0
+2217831,Bacillus sp. BB56-3,0
+2217832,Bacillus sp. JAS24-2,0
+2217833,Bacillus sp. AR13-1,0
+2217834,Bacillus sp. SH5-2,0
+2338372,Bacillus clarus,0
+2478464,Enterobacter oligotrophicus,0
+2494701,Enterobacter chengduensis,0
+2497436,Enterobacter quasiroggenkampii,0
+2497875,Enterobacter chuandaensis,0
+2733506,Shigella sp. FC6557,0
+2733507,Shigella sp. FC6556,0
+2733508,Shigella sp. FC6555,0
+2733509,Shigella sp. FC6554,0
+2733510,Shigella sp. FC6553,0
+2733511,Shigella sp. FC6550,0
+2733512,Shigella sp. FC6549,0
+2733513,Shigella sp. FC6548,0
+2733514,Shigella sp. FC6547,0
+2733515,Shigella sp. FC6546,0
+2733516,Shigella sp. FC6545,0
+2733517,Shigella sp. FC6544,0
+2733518,Shigella sp. FC6543,0
+2733519,Shigella sp. FC6542,0
+2733520,Shigella sp. FC6541,0
+2733521,Shigella sp. FC6540,0
+2733522,Shigella sp. FC6539,0
+2733523,Shigella sp. FC6538,0
+2733524,Shigella sp. FC6537,0
+2733525,Shigella sp. FC6536,0
+2733526,Shigella sp. FC6535,0
+2733527,Shigella sp. FC6534,0
+2733528,Shigella sp. FC6533,0
+2733529,Shigella sp. FC6532,0
+2733530,Shigella sp. FC6529,0
+2733531,Shigella sp. FC6528,0
+2733532,Shigella sp. FC6527,0
+2733533,Shigella sp. FC6525,0
+2733534,Shigella sp. FC6524,0
+2733535,Shigella sp. FC6523,0
+2733536,Shigella sp. FC6522,0
+2733537,Shigella sp. FC6521,0
+2733538,Shigella sp. FC6520,0
+2733539,Shigella sp. FC6519,0
+2733540,Shigella sp. FC6518,0
+2733541,Shigella sp. FC6517,0
+2733542,Shigella sp. FC6516,0
+2733543,Shigella sp. FC6515,0
+2733544,Shigella sp. FC6514,0
+2733545,Shigella sp. FC6513,0
+2733546,Shigella sp. FC6512,0
+2733547,Shigella sp. FC6511,0
+2733548,Shigella sp. FC6510,0
+2733549,Shigella sp. FC6509,0
+2733550,Shigella sp. FC6508,0
+2733551,Shigella sp. FC6507,0
+2733552,Shigella sp. FC6506,0
+2733553,Shigella sp. FC6505,0
+2733554,Shigella sp. FC6502,0
+2733555,Shigella sp. FC6500,0
+2733556,Shigella sp. FC6499,0
+2733557,Shigella sp. FC6498,0
+2733558,Shigella sp. FC6496,0
+2733559,Shigella sp. FC6495,0
+2733560,Shigella sp. FC6494,0
+2733561,Shigella sp. FC6493,0
+2733562,Shigella sp. FC6492,0
+2733563,Shigella sp. FC6491,0
+2733564,Shigella sp. FC6490,0
+2733565,Shigella sp. FC6488,0
+2733566,Shigella sp. FC6487,0
+2733567,Shigella sp. FC6485,0
+2733568,Shigella sp. FC6484,0
+2733569,Shigella sp. FC6482,0
+2733570,Shigella sp. FC6481,0
+2794582,Bacillus cereus group sp. N3,0
+2794583,Bacillus cereus group sp. N6,0
+2794584,Bacillus cereus group sp. N8,0
+2794585,Bacillus cereus group sp. N11,0
+2794586,Bacillus cereus group sp. N12,0
+2794587,Bacillus cereus group sp. N14,0
+2794588,Bacillus cereus group sp. N15,0
+2794589,Bacillus cereus group sp. N17,0
+2794590,Bacillus cereus group sp. N18,0
+2794591,Bacillus cereus group sp. N21,0
+2794592,Bacillus cereus group sp. N24,0
+2794593,Bacillus cereus group sp. N28,0
+2794594,Bacillus cereus group sp. N31,0
+2794595,Bacillus cereus group sp. N34,0
+2816447,Bacillus cereus group sp. Sample62,0
+2816448,Bacillus cereus group sp. Sample61,0
+2816449,Bacillus cereus group sp. Sample30,0
+2817476,Bacillus sanguinis,0
+2817477,Bacillus paramobilis,0
+2817478,Bacillus hominis,0
+2843302,Burkholderia sola,0
+2843303,Burkholderia semiarida,0
+2920286,Bacillus cereus group sp. BfR-BA-01309,0
+2920287,Bacillus cereus group sp. BfR-BA-01310,0
+2920288,Bacillus cereus group sp. BfR-BA-01311,0
+2920289,Bacillus cereus group sp. BfR-BA-01312,0
+2920290,Bacillus cereus group sp. BfR-BA-01313,0
+2920291,Bacillus cereus group sp. BfR-BA-01314,0
+2920292,Bacillus cereus group sp. BfR-BA-01315,0
+2920293,Bacillus cereus group sp. BfR-BA-01316,0
+2920294,Bacillus cereus group sp. BfR-BA-01317,0
+2920295,Bacillus cereus group sp. BfR-BA-01318,0
+2920296,Bacillus cereus group sp. BfR-BA-01319,0
+2920297,Bacillus cereus group sp. BfR-BA-01321,0
+2920298,Bacillus cereus group sp. BfR-BA-01322,0
+2920299,Bacillus cereus group sp. BfR-BA-01323,0
+2920300,Bacillus cereus group sp. BfR-BA-01324,0
+2920301,Bacillus cereus group sp. BfR-BA-01325,0
+2920302,Bacillus cereus group sp. BfR-BA-01326,0
+2920303,Bacillus cereus group sp. BfR-BA-01327,0
+2920304,Bacillus cereus group sp. BfR-BA-01328,0
+2920305,Bacillus cereus group sp. BfR-BA-01329,0
+2920306,Bacillus cereus group sp. BfR-BA-01330,0
+2920307,Bacillus cereus group sp. BfR-BA-01331,0
+2920308,Bacillus cereus group sp. BfR-BA-01345,0
+2920309,Bacillus cereus group sp. BfR-BA-01346,0
+2920310,Bacillus cereus group sp. BfR-BA-01347,0
+2920311,Bacillus cereus group sp. BfR-BA-01348,0
+2920312,Bacillus cereus group sp. BfR-BA-01349,0
+2920313,Bacillus cereus group sp. BfR-BA-01350,0
+2920314,Bacillus cereus group sp. BfR-BA-01351,0
+2920315,Bacillus cereus group sp. BfR-BA-01352,0
+2920316,Bacillus cereus group sp. BfR-BA-01353,0
+2920317,Bacillus cereus group sp. BfR-BA-01354,0
+2920318,Bacillus cereus group sp. BfR-BA-01355,0
+2920319,Bacillus cereus group sp. BfR-BA-01356,0
+2920320,Bacillus cereus group sp. BfR-BA-01358,0
+2920321,Bacillus cereus group sp. BfR-BA-01360,0
+2920322,Bacillus cereus group sp. BfR-BA-01361,0
+2920323,Bacillus cereus group sp. BfR-BA-01379,0
+2920324,Bacillus cereus group sp. BfR-BA-01380,0
+2920325,Bacillus cereus group sp. BfR-BA-01381,0
+2920326,Bacillus cereus group sp. BfR-BA-01382,0
+2920327,Bacillus cereus group sp. BfR-BA-01383,0
+2920328,Bacillus cereus group sp. BfR-BA-01391,0
+2920329,Bacillus cereus group sp. BfR-BA-01392,0
+2920330,Bacillus cereus group sp. BfR-BA-01393,0
+2920331,Bacillus cereus group sp. BfR-BA-01394,0
+2920332,Bacillus cereus group sp. BfR-BA-01395,0
+2920333,Bacillus cereus group sp. BfR-BA-01399,0
+2920334,Bacillus cereus group sp. BfR-BA-01400,0
+2920335,Bacillus cereus group sp. BfR-BA-01402,0
+2920336,Bacillus cereus group sp. BfR-BA-01403,0
+2920337,Bacillus cereus group sp. BfR-BA-01408,0
+2920338,Bacillus cereus group sp. BfR-BA-01409,0
+2920339,Bacillus cereus group sp. BfR-BA-01422,0
+2920340,Bacillus cereus group sp. BfR-BA-01423,0
+2920341,Bacillus cereus group sp. BfR-BA-01424,0
+2920342,Bacillus cereus group sp. BfR-BA-01425,0
+2920343,Bacillus cereus group sp. BfR-BA-01426,0
+2920344,Bacillus cereus group sp. BfR-BA-01427,0
+2920345,Bacillus cereus group sp. BfR-BA-01428,0
+2920346,Bacillus cereus group sp. BfR-BA-01430,0
+2920347,Bacillus cereus group sp. BfR-BA-01431,0
+2920348,Bacillus cereus group sp. BfR-BA-01441,0
+2920349,Bacillus cereus group sp. BfR-BA-01445,0
+2920350,Bacillus cereus group sp. BfR-BA-01446,0
+2920351,Bacillus cereus group sp. BfR-BA-01447,0
+2920352,Bacillus cereus group sp. BfR-BA-01448,0
+2920353,Bacillus cereus group sp. BfR-BA-01449,0
+2920354,Bacillus cereus group sp. BfR-BA-01451,0
+2920355,Bacillus cereus group sp. BfR-BA-01453,0
+2920356,Bacillus cereus group sp. BfR-BA-01454,0
+2920357,Bacillus cereus group sp. BfR-BA-01455,0
+2920358,Bacillus cereus group sp. BfR-BA-01489,0
+2920359,Bacillus cereus group sp. BfR-BA-01490,0
+2920360,Bacillus cereus group sp. BfR-BA-01491,0
+2920361,Bacillus cereus group sp. BfR-BA-01492,0
+2920362,Bacillus cereus group sp. BfR-BA-01494,0
+2920363,Bacillus cereus group sp. BfR-BA-01495,0
+2920364,Bacillus cereus group sp. BfR-BA-01496,0
+2920365,Bacillus cereus group sp. BfR-BA-01511,0
+2920366,Bacillus cereus group sp. BfR-BA-01516,0
+2920367,Bacillus cereus group sp. BfR-BA-01517,0
+2920368,Bacillus cereus group sp. BfR-BA-01518,0
+2920369,Bacillus cereus group sp. BfR-BA-01521,0
+2920370,Bacillus cereus group sp. BfR-BA-01522,0
+2920371,Bacillus cereus group sp. BfR-BA-01523,0
+2920372,Bacillus cereus group sp. BfR-BA-01524,0
+2920373,Bacillus cereus group sp. BfR-BA-01538,0
+2926041,Shigella sp. PNUSAE096038,0
+2926042,Shigella sp. PNUSAE096037,0
+2926043,Shigella sp. PNUSAE096033,0
+2926044,Shigella sp. PNUSAE096036,0
+2926045,Shigella sp. PNUSAE096035,0
+2926046,Shigella sp. PNUSAE096034,0
+2926047,Shigella sp. PNUSAE096032,0
+2926048,Shigella sp. PNUSAE096031,0
+2926049,Shigella sp. PNUSAE096030,0
+2927090,Shigella sp. PNUSAE096547,0
+2927091,Shigella sp. PNUSAE096546,0
+2928699,Shigella sp. PNUSAE097114,0
+2978683,Burkholderia orbicola,0
+3018037,Bacillus cereus group sp. TH43LC,0
+3018038,Bacillus cereus group sp. TH41-1LC,0
+3018039,Bacillus cereus group sp. TH40LC,0
+3018040,Bacillus cereus group sp. TH36-2LC,0
+3018041,Bacillus cereus group sp. TH260-2LC,0
+3018042,Bacillus cereus group sp. TH254-2LC,0
+3018043,Bacillus cereus group sp. TH253LC,0
+3018044,Bacillus cereus group sp. TH244-1LC,0
+3018045,Bacillus cereus group sp. TH243-3LC,0
+3018046,Bacillus cereus group sp. TH243-1LC,0
+3018047,Bacillus cereus group sp. TH242-3LC,0
+3018049,Bacillus cereus group sp. TH228LC,0
+3018050,Bacillus cereus group sp. TH225LC,0
+3018051,Bacillus cereus group sp. TH217LC,0
+3018052,Bacillus cereus group sp. TH208-1LC,0
+3018053,Bacillus cereus group sp. TH206-1LC,0
+3018054,Bacillus cereus group sp. TH204-1LC,0
+3018055,Bacillus cereus group sp. TH177-1LC,0
+3018056,Bacillus cereus group sp. TH172LC,0
+3018057,Bacillus cereus group sp. TH163-1LC,0
+3018058,Bacillus cereus group sp. TH160LC,0
+3018059,Bacillus cereus group sp. TH153LC,0
+3018060,Bacillus cereus group sp. TH152-1LC,0
+3018061,Bacillus cereus group sp. TH150LC,0
+3018062,Bacillus cereus group sp. TH147LC,0
+3018063,Bacillus cereus group sp. m2-68,0
+3018064,Bacillus cereus group sp. m2-21,0
+3018065,Bacillus cereus group sp. m2-12,0
+3018066,Bacillus cereus group sp. m1-4,0
+3018067,Bacillus cereus group sp. m1-22,0
+3018068,Bacillus cereus group sp. m1-21,0
+3018069,Bacillus cereus group sp. m1-2,0
+3018070,Bacillus cereus group sp. m1-16,0
+3018071,Bacillus cereus group sp. m1-11,0
+3018072,Bacillus cereus group sp. m1-1,0
+3018073,Bacillus cereus group sp. LD121LC,0
+3018074,Bacillus cereus group sp. LD113LC,0
+3018075,Bacillus cereus group sp. BY9-3LC,0
+3018076,Bacillus cereus group sp. BY8-1LC,0
+3018077,Bacillus cereus group sp. BY6-1LC,0
+3018078,Bacillus cereus group sp. BY5-1LC,0
+3018079,Bacillus cereus group sp. BY32LC,0
+3018080,Bacillus cereus group sp. BY25LC,0
+3018081,Bacillus cereus group sp. BY2-1LC,0
+3018082,Bacillus cereus group sp. BY17LC,0
+3018083,Bacillus cereus group sp. BY142LC,0
+3018084,Bacillus cereus group sp. BY128LC,0
+3018085,Bacillus cereus group sp. BY122LC,0
+3018086,Bacillus cereus group sp. BY112LC,0
+3018087,Bacillus cereus group sp. BY11-1LC,0
+3018088,Bacillus cereus group sp. BY105LC,0
+3018089,Bacillus cereus group sp. BY10-2LC,0
+3018090,Bacillus cereus group sp. BcHK28,0
+3018091,Bacillus cereus group sp. BcHK20,0
+3018092,Bacillus cereus group sp. BcHK140,0
+3018093,Bacillus cereus group sp. BcHK130,0
+3018094,Bacillus cereus group sp. BcHK124,0
+3018095,Bacillus cereus group sp. BcHK114,0
+3018096,Bacillus cereus group sp. BcHK10,0
+3018097,Bacillus cereus group sp. BcHK104,0
+3018098,Bacillus cereus group sp. Bcc13,0
+3018099,Bacillus cereus group sp. Bcc09,0
+3018100,Bacillus cereus group sp. Bcc03,0
+3018101,Bacillus cereus group sp. Bcc02,0
+3018102,Bacillus cereus group sp. Bc256,0
+3018103,Bacillus cereus group sp. Bc253,0
+3018104,Bacillus cereus group sp. Bc252,0
+3018105,Bacillus cereus group sp. Bc248,0
+3018106,Bacillus cereus group sp. Bc247,0
+3018107,Bacillus cereus group sp. Bc238,0
+3018108,Bacillus cereus group sp. Bc237,0
+3018109,Bacillus cereus group sp. Bc228,0
+3018110,Bacillus cereus group sp. Bc227,0
+3018111,Bacillus cereus group sp. Bc222,0
+3018112,Bacillus cereus group sp. Bc200,0
+3018113,Bacillus cereus group sp. Bc191,0
+3018114,Bacillus cereus group sp. Bc177,0
+3018115,Bacillus cereus group sp. Bc065,0
+3018116,Bacillus cereus group sp. Bc062,0
+3018117,Bacillus cereus group sp. Bc061,0
+3018118,Bacillus cereus group sp. Bc032,0
+3018119,Bacillus cereus group sp. Bc031,0
+3018120,Bacillus cereus group sp. Bc030,0
+3018121,Bacillus cereus group sp. Bc029,0
+3018122,Bacillus cereus group sp. Bc025,0
+3018123,Bacillus cereus group sp. Bc015,0
+3018124,Bacillus cereus group sp. Bc011,0
+3018125,Bacillus cereus group sp. Bc010,0
+3018126,Bacillus cereus group sp. Bc009,0
+3018127,Bacillus cereus group sp. Bc008,0
+3018128,Bacillus cereus group sp. Bc007,0
+3018129,Bacillus cereus group sp. Bc005,0
+3018130,Bacillus cereus group sp. Bc002,0
+3036942,Bacillus shihchuchen,0
+3040243,Bacillus cereus group sp. MG1,0
+3040244,Bacillus cereus group sp. MG4,0
+3040245,Bacillus cereus group sp. MG7w,0
+3040246,Bacillus cereus group sp. MG6,0
+3040247,Bacillus cereus group sp. MG9,0
+3040248,Bacillus cereus group sp. MG11,0
+3040249,Bacillus cereus group sp. MG16,0
+3040250,Bacillus cereus group sp. MG20,0
+3040251,Bacillus cereus group sp. MG21,0
+3040252,Bacillus cereus group sp. MG33,0
+3040253,Bacillus cereus group sp. MG68,0
+3040254,Bacillus cereus group sp. FL70,0
+3040255,Bacillus cereus group sp. FL121,0
+3040256,Bacillus cereus group sp. MS35,0
+3040257,Bacillus cereus group sp. RP29,0
+3040258,Bacillus cereus group sp. RP32,0
+3040259,Bacillus cereus group sp. RP37,0
+3040260,Bacillus cereus group sp. RP43,0
+3041344,Bacillus cereus group sp. MS39,0
+3088378,Bacillus dicomae,0
+3094865,Bacillus cereus group sp. BfR-BA-00287,0
+3094866,Bacillus cereus group sp. BfR-BA-00331,0
+3094867,Bacillus cereus group sp. BfR-BA-00415,0
+3094868,Bacillus cereus group sp. BfR-BA-00431,0
+3094869,Bacillus cereus group sp. BfR-BA-00707,0
+3094870,Bacillus cereus group sp. BfR-BA-00967,0
+3094871,Bacillus cereus group sp. BfR-BA-00999,0
+3094872,Bacillus cereus group sp. BfR-BA-01026,0
+3094873,Bacillus cereus group sp. BfR-BA-01029,0
+3094874,Bacillus cereus group sp. BfR-BA-01033,0
+3094875,Bacillus cereus group sp. BfR-BA-01039,0
+3094876,Bacillus cereus group sp. BfR-BA-01042,0
+3094877,Bacillus cereus group sp. BfR-BA-01048,0
+3094878,Bacillus cereus group sp. BfR-BA-01119,0
+3094879,Bacillus cereus group sp. BfR-BA-01233,0
+3094880,Bacillus cereus group sp. BfR-BA-01247,0
+3094881,Bacillus cereus group sp. BfR-BA-01344,0
+3094882,Bacillus cereus group sp. BfR-BA-01363,0
+3094883,Bacillus cereus group sp. BfR-BA-01665,0
+3094884,Bacillus cereus group sp. BfR-BA-01700,0
+3094885,Bacillus cereus group sp. BfR-BA-01748,0
+3094886,Bacillus cereus group sp. BfR-BA-02138,0
+3094887,Bacillus cereus group sp. BfR-BA-02147,0
+3094888,Bacillus cereus group sp. BfR-BA-02490,0
+3094889,Bacillus cereus group sp. BfR-BA-02491,0
+3094890,Bacillus cereus group sp. BfR-BA-02570,0
+3094891,Bacillus cereus group sp. BfR-BA-02675,0
+3094892,Bacillus cereus group sp. BfR-BA-02679,0
+3094893,Bacillus cereus group sp. BfR-BA-02730,0
+3094894,Bacillus cereus group sp. DSM 4312,0
+3094895,Bacillus cereus group sp. WSBC 10925,0
+3133180,Enterobacter intestinihominis,0
+3156190,Shigella sp. FJ201901,0
+3156191,Shigella sp. FJ201601,0
+3156192,Shigella sp. FJ201502,0
+3156193,Shigella sp. FJ201501,0
+3156194,Shigella sp. FJ201403,0
+3156195,Shigella sp. FJ201402,0
+3156196,Shigella sp. FJ201401,0
+3156197,Shigella sp. FJ201304,0
+3156198,Shigella sp. FJ201302,0
+3156199,Shigella sp. FJ201301,0
+3156200,Shigella sp. FJ201204,0
+3156201,Shigella sp. FJ201103,0
+3156202,Shigella sp. FJ201004,0
+3156203,Shigella sp. FJ201001,0
+3156204,Shigella sp. FJ200920,0
+3156205,Shigella sp. FJ200916,0
+3156206,Shigella sp. FJ200903,0
+3156207,Shigella sp. FJ200801,0
+3156208,Shigella sp. FJ200714,0
+3156209,Shigella sp. FJ200713,0
+3156210,Shigella sp. FJ200710,0
+3156211,Shigella sp. FJ200704,0
+3156212,Shigella sp. FJ200518,0
+3156213,Shigella sp. FJ200515,0
+3156214,Shigella sp. FJ200513,0
+3240095,Bacillus silvicola,0
+3243721,Bacillus basilensis,0
+3444974,Bacillus cereus group sp. BceL312,0
+3444975,Bacillus cereus group sp. BceL310,0
+3444976,Bacillus cereus group sp. BceL309,0
+3444977,Bacillus cereus group sp. BceL308,0
+3444978,Bacillus cereus group sp. BceL307,0
+3444979,Bacillus cereus group sp. BceL306,0
+3444980,Bacillus cereus group sp. BceL305,0
+3444981,Bacillus cereus group sp. BceL304,0
+3444982,Bacillus cereus group sp. BceL303,0
+3444983,Bacillus cereus group sp. BceL302,0
+3444984,Bacillus cereus group sp. BceL301,0
+3444985,Bacillus cereus group sp. BceL300,0
+3444986,Bacillus cereus group sp. BceL299,0
+3444987,Bacillus cereus group sp. BceL298,0
+3444988,Bacillus cereus group sp. BceL297,0
+3444989,Bacillus cereus group sp. BceL296,0
+3444990,Bacillus cereus group sp. BceL295,0
+3444991,Bacillus cereus group sp. BceL294,0
+3444992,Bacillus cereus group sp. BceL293,0
+3444993,Bacillus cereus group sp. BceL291,0
+3444994,Bacillus cereus group sp. BceL289,0
+3444995,Bacillus cereus group sp. BceL248,0
+3444996,Bacillus cereus group sp. BceL247,0
+3444997,Bacillus cereus group sp. BceL246,0
+3444998,Bacillus cereus group sp. BceL245,0
+3444999,Bacillus cereus group sp. BceL244,0
+3445000,Bacillus cereus group sp. BceL243,0
+3445001,Bacillus cereus group sp. BceL242,0
+3445002,Bacillus cereus group sp. BceL241,0
+3445003,Bacillus cereus group sp. BceL240,0
+3445004,Bacillus cereus group sp. BceL239,0
+3445005,Bacillus cereus group sp. BceL238,0
+3445006,Bacillus cereus group sp. BceL237,0
+3445007,Bacillus cereus group sp. BceL236,0
+3445008,Bacillus cereus group sp. BceL235,0
+3445009,Bacillus cereus group sp. BceL221,0
+3445010,Bacillus cereus group sp. BceL220,0
+3445011,Bacillus cereus group sp. BceL219,0
+3445012,Bacillus cereus group sp. BceL218,0
+3445013,Bacillus cereus group sp. BceL217,0
+3445014,Bacillus cereus group sp. BceL216,0
+3445015,Bacillus cereus group sp. BceL215,0
+3445016,Bacillus cereus group sp. BceL214,0
+3445017,Bacillus cereus group sp. BceL213,0
+3445018,Bacillus cereus group sp. BceL212,0
+3445019,Bacillus cereus group sp. BceL210,0
+3445020,Bacillus cereus group sp. BceL209,0
+3445021,Bacillus cereus group sp. BceL208,0
+3445022,Bacillus cereus group sp. BceL207,0
+3445023,Bacillus cereus group sp. BceL206,0
+3445024,Bacillus cereus group sp. BceL205,0
+3445025,Bacillus cereus group sp. BceL204,0
+3445026,Bacillus cereus group sp. BceL203,0
+3445027,Bacillus cereus group sp. BceL202,0
+3445028,Bacillus cereus group sp. BceL201,0
+3445029,Bacillus cereus group sp. BceL200,0
+3445030,Bacillus cereus group sp. BceL199,0
+3445031,Bacillus cereus group sp. BceL198,0
+3445032,Bacillus cereus group sp. BceL197,0
+3445033,Bacillus cereus group sp. BceL196,0
+3445034,Bacillus cereus group sp. BceL195,0
+3445035,Bacillus cereus group sp. BceL194,0
+3445036,Bacillus cereus group sp. BceL193,0
+3445037,Bacillus cereus group sp. BceL192,0
+3445038,Bacillus cereus group sp. BceL191,0
+3445039,Bacillus cereus group sp. BceL190,0
+3445040,Bacillus cereus group sp. BceL189,0
+3445041,Bacillus cereus group sp. BceL188,0
+3445042,Bacillus cereus group sp. BceL187,0
+3445043,Bacillus cereus group sp. BceL186,0
+3445044,Bacillus cereus group sp. BceL185,0
+3445045,Bacillus cereus group sp. BceL184,0
+3445046,Bacillus cereus group sp. BceL183,0
+3445047,Bacillus cereus group sp. BceL182,0
+3445048,Bacillus cereus group sp. BceL181,0
+3445049,Bacillus cereus group sp. BceL180,0
+3445050,Bacillus cereus group sp. BceL179,0
+3445051,Bacillus cereus group sp. BceL178,0
+3445052,Bacillus cereus group sp. BceL177,0
+3445053,Bacillus cereus group sp. BceL176,0
+3445054,Bacillus cereus group sp. BceL175,0
+3445055,Bacillus cereus group sp. BceL174,0
+3445056,Bacillus cereus group sp. BceL173,0
+3445057,Bacillus cereus group sp. BceL172,0
+3445058,Bacillus cereus group sp. BceL171,0
+3445059,Bacillus cereus group sp. BceL170,0
+3445060,Bacillus cereus group sp. BceL169,0
+3445061,Bacillus cereus group sp. BceL168,0
+3445062,Bacillus cereus group sp. BceL167,0
+3445063,Bacillus cereus group sp. BceL166,0
+3445064,Bacillus cereus group sp. BceL165,0
+3445065,Bacillus cereus group sp. BceL164,0
+3445066,Bacillus cereus group sp. BceL163,0
+3445067,Bacillus cereus group sp. BceL162,0
+3445068,Bacillus cereus group sp. BceL161,0
+3445069,Bacillus cereus group sp. BceL160,0
+3445070,Bacillus cereus group sp. BceL159,0
+3445071,Bacillus cereus group sp. BceL158,0
+3445072,Bacillus cereus group sp. BceL157,0
+3445073,Bacillus cereus group sp. BceL156,0
+3445074,Bacillus cereus group sp. BceL155,0
+3445075,Bacillus cereus group sp. BceL154,0
+3445076,Bacillus cereus group sp. BceL153,0
+3445077,Bacillus cereus group sp. BceL152,0
+3445078,Bacillus cereus group sp. BceL151,0
+3445079,Bacillus cereus group sp. BceL150,0
+3445080,Bacillus cereus group sp. BceL149,0
+3445081,Bacillus cereus group sp. BceL148,0
+3445082,Bacillus cereus group sp. BceL147,0
+3445083,Bacillus cereus group sp. BceL146,0
+3445084,Bacillus cereus group sp. BceL145,0
+3445085,Bacillus cereus group sp. BceL144,0
+3445086,Bacillus cereus group sp. BceL143,0
+3445087,Bacillus cereus group sp. BceL142,0
+3445088,Bacillus cereus group sp. BceL141,0
+3445089,Bacillus cereus group sp. BceL140,0
+3445090,Bacillus cereus group sp. BceL139,0
+3445091,Bacillus cereus group sp. BceL138,0
+3445092,Bacillus cereus group sp. BceL137,0
+3445093,Bacillus cereus group sp. BceL136,0
+3445094,Bacillus cereus group sp. BceL135,0
+3445095,Bacillus cereus group sp. BceL134,0
+3445096,Bacillus cereus group sp. BceL133,0
+3445097,Bacillus cereus group sp. BceL132,0
+3445098,Bacillus cereus group sp. BceL131,0
+3445099,Bacillus cereus group sp. BceL130,0
+3445100,Bacillus cereus group sp. BceL129,0
+3445101,Bacillus cereus group sp. BceL128,0
+3445102,Bacillus cereus group sp. BceL127,0
+3445103,Bacillus cereus group sp. BceL126,0
+3445104,Bacillus cereus group sp. BceL125,0
+3445105,Bacillus cereus group sp. BceL124,0
+3445106,Bacillus cereus group sp. BceL123,0
+3445107,Bacillus cereus group sp. BceL122,0
+3445108,Bacillus cereus group sp. BceL121,0
+3445109,Bacillus cereus group sp. BceL120,0
+3445110,Bacillus cereus group sp. BceL119,0
+3445111,Bacillus cereus group sp. BceL118,0
+3445112,Bacillus cereus group sp. BceL117,0
+3445113,Bacillus cereus group sp. BceL115,0
+3445114,Bacillus cereus group sp. BceL114,0
+3445115,Bacillus cereus group sp. BceL113,0
+3445116,Bacillus cereus group sp. BceL112,0
+3445117,Bacillus cereus group sp. BceL111,0
+3445118,Bacillus cereus group sp. BceL110,0
+3445119,Bacillus cereus group sp. BceL109,0
+3445120,Bacillus cereus group sp. BceL108,0
+3445121,Bacillus cereus group sp. BceL107,0
+3445122,Bacillus cereus group sp. BceL106,0
+3445123,Bacillus cereus group sp. BceL105,0
+3445124,Bacillus cereus group sp. BceL104,0
+3445125,Bacillus cereus group sp. BceL103,0
+3445126,Bacillus cereus group sp. BceL102,0
+3445127,Bacillus cereus group sp. BceL101,0
+3445128,Bacillus cereus group sp. BceL100,0
+3445129,Bacillus cereus group sp. BceL099,0
+3445130,Bacillus cereus group sp. BceL098,0
+3445131,Bacillus cereus group sp. BceL097,0
+3445132,Bacillus cereus group sp. BceL096,0
+3445133,Bacillus cereus group sp. BceL095,0
+3445134,Bacillus cereus group sp. BceL094,0
+3445135,Bacillus cereus group sp. BceL093,0
+3445136,Bacillus cereus group sp. BceL092,0
+3445137,Bacillus cereus group sp. BceL091,0
+3445138,Bacillus cereus group sp. BceL090,0
+3445139,Bacillus cereus group sp. BceL089,0
+3445140,Bacillus cereus group sp. BceL088,0
+3445141,Bacillus cereus group sp. BceL087,0
+3445142,Bacillus cereus group sp. BceL086,0
+3445143,Bacillus cereus group sp. BceL085,0
+3445144,Bacillus cereus group sp. BceL084,0
+3445145,Bacillus cereus group sp. BceL083,0
+3445146,Bacillus cereus group sp. BceL082,0
+3445147,Bacillus cereus group sp. BceL081,0
+3445148,Bacillus cereus group sp. BceL080,0
+3445149,Bacillus cereus group sp. BceL079,0
+3445150,Bacillus cereus group sp. BceL078,0
+3445151,Bacillus cereus group sp. BceL077,0
+3445152,Bacillus cereus group sp. BceL076,0
+3445153,Bacillus cereus group sp. BceL075,0
+3445154,Bacillus cereus group sp. BceL074,0
+3445155,Bacillus cereus group sp. BceL073,0
+3445156,Bacillus cereus group sp. BceL072,0
+3445157,Bacillus cereus group sp. BceL071,0
+3445158,Bacillus cereus group sp. BceL070,0
+3445159,Bacillus cereus group sp. BceL069,0
+3445160,Bacillus cereus group sp. BceL068,0
+3445161,Bacillus cereus group sp. BceL067,0
+3445162,Bacillus cereus group sp. BceL066,0
+3445163,Bacillus cereus group sp. BceL065,0
+3445164,Bacillus cereus group sp. BceL064,0
+3445165,Bacillus cereus group sp. BceL063,0
+3445166,Bacillus cereus group sp. BceL062,0
+3445167,Bacillus cereus group sp. BceL061,0
+3445168,Bacillus cereus group sp. BceL060,0
+3445169,Bacillus cereus group sp. BceL059,0
+3445170,Bacillus cereus group sp. BceL058,0
+3445171,Bacillus cereus group sp. BceL057,0
+3445172,Bacillus cereus group sp. BceL056,0
+3445173,Bacillus cereus group sp. BceL055,0
+3445174,Bacillus cereus group sp. BceL054,0
+3445175,Bacillus cereus group sp. BceL053,0
+3445176,Bacillus cereus group sp. BceL052,0
+3445177,Bacillus cereus group sp. BceL051,0
+3445178,Bacillus cereus group sp. BceL050,0
+3445179,Bacillus cereus group sp. BceL049,0
+3445180,Bacillus cereus group sp. BceL048,0
+3445181,Bacillus cereus group sp. BceL047,0
+3445182,Bacillus cereus group sp. BceL046,0
+3445183,Bacillus cereus group sp. BceL045,0
+3445184,Bacillus cereus group sp. BceL044,0
+3445185,Bacillus cereus group sp. BceL043,0
+3445186,Bacillus cereus group sp. BceL042,0
+3445187,Bacillus cereus group sp. BceL041,0
+3445188,Bacillus cereus group sp. BceL040,0
+3445189,Bacillus cereus group sp. BceL039,0
+3445190,Bacillus cereus group sp. BceL038,0
+3445191,Bacillus cereus group sp. BceL037,0
+3445192,Bacillus cereus group sp. BceL036,0
+3445193,Bacillus cereus group sp. BceL035,0
+3445194,Bacillus cereus group sp. BceL034,0
+3445195,Bacillus cereus group sp. BceL033,0
+3445196,Bacillus cereus group sp. BceL032,0
+3445197,Bacillus cereus group sp. BceL031,0
+3445198,Bacillus cereus group sp. BceL030,0
+3445199,Bacillus cereus group sp. BceL029,0
+3445200,Bacillus cereus group sp. BceL028,0
+3445201,Bacillus cereus group sp. BceL027,0
+3445202,Bacillus cereus group sp. BceL026,0
+3445203,Bacillus cereus group sp. BceL025,0
+3445204,Bacillus cereus group sp. BceL024,0
+3445205,Bacillus cereus group sp. BceL023,0
+3445206,Bacillus cereus group sp. BceL022,0
+3445207,Bacillus cereus group sp. BceL021,0
+3445208,Bacillus cereus group sp. BceL020,0
+3445209,Bacillus cereus group sp. BceL019,0
+3445210,Bacillus cereus group sp. BceL018,0
+3445211,Bacillus cereus group sp. BceL017,0
+3445212,Bacillus cereus group sp. BceL016,0
+3445213,Bacillus cereus group sp. BceL015,0
+3445214,Bacillus cereus group sp. BceL014,0
+3445215,Bacillus cereus group sp. BceL013,0
+3445216,Bacillus cereus group sp. BceL012,0
+3445217,Bacillus cereus group sp. BceL011,0
+3445218,Bacillus cereus group sp. BceL010,0
+3445219,Bacillus cereus group sp. BceL009,0
+3445220,Bacillus cereus group sp. BceL008,0
+3445221,Bacillus cereus group sp. BceL007,0
+3445222,Bacillus cereus group sp. BceL006,0
+3445223,Bacillus cereus group sp. BceL005,0
+3445224,Bacillus cereus group sp. BceL004,0
+3445225,Bacillus cereus group sp. BceL003,0
+3445226,Bacillus cereus group sp. BceL002,0
+3445227,Bacillus cereus group sp. BceL001,0
+3445228,Bacillus cereus group sp. Bce041,0
+3445229,Bacillus cereus group sp. Bce040,0
+3445230,Bacillus cereus group sp. Bce039,0
+3445231,Bacillus cereus group sp. Bce038,0
+3445232,Bacillus cereus group sp. Bce037,0
+3445233,Bacillus cereus group sp. Bce036,0
+3445234,Bacillus cereus group sp. Bce035,0
+3445235,Bacillus cereus group sp. Bce033,0
+3445236,Bacillus cereus group sp. Bce032,0
+3445237,Bacillus cereus group sp. Bce031,0
+3445238,Bacillus cereus group sp. Bce030,0
+3445239,Bacillus cereus group sp. Bce029,0
+3445240,Bacillus cereus group sp. Bce028,0
+3445241,Bacillus cereus group sp. Bce027,0
+3445242,Bacillus cereus group sp. Bce026,0
+3445244,Bacillus cereus group sp. Bce022,0
+3445245,Bacillus cereus group sp. Bce021,0
+3445246,Bacillus cereus group sp. Bce020,0
+3445247,Bacillus cereus group sp. Bce019,0
+3445248,Bacillus cereus group sp. Bce018,0
+3445249,Bacillus cereus group sp. Bce015,0
+3445250,Bacillus cereus group sp. Bce013,0
+3445251,Bacillus cereus group sp. Bce010,0
+3445252,Bacillus cereus group sp. Bce009,0
+3445253,Bacillus cereus group sp. Bce008,0
+3445254,Bacillus cereus group sp. Bce007,0
+3445255,Bacillus cereus group sp. Bce006,0
+3445256,Bacillus cereus group sp. Bce005,0
+3445257,Bacillus cereus group sp. Bce004,0
+3445258,Bacillus cereus group sp. Bce003,0
+3445259,Bacillus cereus group sp. Bce002,0
+3445260,Bacillus cereus group sp. Bce001,0
+3445261,Bacillus cereus group sp. BC93,0
+3445262,Bacillus cereus group sp. BC92,0
+3445263,Bacillus cereus group sp. BC91,0
+3445264,Bacillus cereus group sp. BC9,0
+3445265,Bacillus cereus group sp. BC88,0
+3445266,Bacillus cereus group sp. BC87,0
+3445267,Bacillus cereus group sp. BC86,0
+3445268,Bacillus cereus group sp. BC85,0
+3445269,Bacillus cereus group sp. BC80,0
+3445270,Bacillus cereus group sp. BC78,0
+3445271,Bacillus cereus group sp. BC76,0
+3445272,Bacillus cereus group sp. BC72,0
+3445273,Bacillus cereus group sp. BC71,0
+3445274,Bacillus cereus group sp. BC70,0
+3445275,Bacillus cereus group sp. BC7,0
+3445276,Bacillus cereus group sp. BC67,0
+3445277,Bacillus cereus group sp. BC66,0
+3445278,Bacillus cereus group sp. BC65,0
+3445279,Bacillus cereus group sp. BC64,0
+3445280,Bacillus cereus group sp. BC63,0
+3445281,Bacillus cereus group sp. BC62,0
+3445282,Bacillus cereus group sp. BC61,0
+3445283,Bacillus cereus group sp. BC60,0
+3445284,Bacillus cereus group sp. BC6,0
+3445285,Bacillus cereus group sp. BC59,0
+3445286,Bacillus cereus group sp. BC58,0
+3445287,Bacillus cereus group sp. BC57,0
+3445288,Bacillus cereus group sp. BC56,0
+3445289,Bacillus cereus group sp. BC55,0
+3445290,Bacillus cereus group sp. BC54,0
+3445291,Bacillus cereus group sp. BC53,0
+3445292,Bacillus cereus group sp. BC52,0
+3445293,Bacillus cereus group sp. BC51,0
+3445294,Bacillus cereus group sp. BC5,0
+3445295,Bacillus cereus group sp. BC48,0
+3445296,Bacillus cereus group sp. BC46,0
+3445297,Bacillus cereus group sp. BC45,0
+3445298,Bacillus cereus group sp. BC44,0
+3445299,Bacillus cereus group sp. BC43,0
+3445300,Bacillus cereus group sp. BC42,0
+3445301,Bacillus cereus group sp. BC41,0
+3445302,Bacillus cereus group sp. BC4,0
+3445303,Bacillus cereus group sp. BC38,0
+3445304,Bacillus cereus group sp. BC34,0
+3445305,Bacillus cereus group sp. BC334,0
+3445306,Bacillus cereus group sp. BC330,0
+3445307,Bacillus cereus group sp. BC329,0
+3445308,Bacillus cereus group sp. BC328,0
+3445309,Bacillus cereus group sp. BC327,0
+3445310,Bacillus cereus group sp. BC326,0
+3445311,Bacillus cereus group sp. BC325,0
+3445312,Bacillus cereus group sp. BC319,0
+3445313,Bacillus cereus group sp. BC318,0
+3445314,Bacillus cereus group sp. BC317,0
+3445315,Bacillus cereus group sp. BC312,0
+3445316,Bacillus cereus group sp. BC311,0
+3445317,Bacillus cereus group sp. BC310,0
+3445318,Bacillus cereus group sp. BC309,0
+3445319,Bacillus cereus group sp. BC307,0
+3445320,Bacillus cereus group sp. BC306,0
+3445321,Bacillus cereus group sp. BC305,0
+3445322,Bacillus cereus group sp. BC303,0
+3445323,Bacillus cereus group sp. BC3,0
+3445324,Bacillus cereus group sp. BC29,0
+3445325,Bacillus cereus group sp. BC26,0
+3445326,Bacillus cereus group sp. BC257,0
+3445327,Bacillus cereus group sp. BC255,0
+3445328,Bacillus cereus group sp. BC254,0
+3445329,Bacillus cereus group sp. BC251,0
+3445330,Bacillus cereus group sp. BC25,0
+3445331,Bacillus cereus group sp. BC244,0
+3445332,Bacillus cereus group sp. BC243,0
+3445333,Bacillus cereus group sp. BC241,0
+3445334,Bacillus cereus group sp. BC24,0
+3445335,Bacillus cereus group sp. BC236,0
+3445336,Bacillus cereus group sp. BC235,0
+3445337,Bacillus cereus group sp. BC233,0
+3445338,Bacillus cereus group sp. BC232,0
+3445339,Bacillus cereus group sp. BC23,0
+3445340,Bacillus cereus group sp. BC229,0
+3445341,Bacillus cereus group sp. BC22,0
+3445342,Bacillus cereus group sp. BC20,0
+3445343,Bacillus cereus group sp. BC2,0
+3445344,Bacillus cereus group sp. BC19,0
+3445345,Bacillus cereus group sp. BC17,0
+3445346,Bacillus cereus group sp. BC16,0
+3445347,Bacillus cereus group sp. BC13,0
+3445348,Bacillus cereus group sp. BC12,0
+3445349,Bacillus cereus group sp. BC10,0
+3445632,Bacillus cereus group sp. Sample44,0
+3450563,Bacillus cereus group sp. BCN163,0
+3450564,Bacillus cereus group sp. BCN162,0
+3450565,Bacillus cereus group sp. BCN160,0
+3450566,Bacillus cereus group sp. BCN159,0
+3450567,Bacillus cereus group sp. BCN157,0
+3450568,Bacillus cereus group sp. BCN156,0
+3450569,Bacillus cereus group sp. BCN155,0
+3450570,Bacillus cereus group sp. BCN150,0
+3450571,Bacillus cereus group sp. BCN149,0
+3450572,Bacillus cereus group sp. BCN148,0
+3450573,Bacillus cereus group sp. BCN147,0
+3450574,Bacillus cereus group sp. BCN116,0
+3450575,Bacillus cereus group sp. BCN115,0
+3450576,Bacillus cereus group sp. BCN108,0
+3450577,Bacillus cereus group sp. BCN94,0
+3450578,Bacillus cereus group sp. BCN90,0
+3450579,Bacillus cereus group sp. BCN89,0
+3450580,Bacillus cereus group sp. BCN88,0
+3450581,Bacillus cereus group sp. BCN87,0
+3450582,Bacillus cereus group sp. BCN86,0
+3450583,Bacillus cereus group sp. BCN85,0
+3450584,Bacillus cereus group sp. BCN68,0
+3450585,Bacillus cereus group sp. BCN67,0
+3450586,Bacillus cereus group sp. BCN66,0
+3450587,Bacillus cereus group sp. BCN65,0
+3450588,Bacillus cereus group sp. BCN63,0
+3450589,Bacillus cereus group sp. BCN42,0
+3450590,Bacillus cereus group sp. BCN33,0
+3450591,Bacillus cereus group sp. BCN32,0
+3450592,Bacillus cereus group sp. BCN31,0
+3450593,Bacillus cereus group sp. BCN23,0
+3450594,Bacillus cereus group sp. BCN11,0
+3450595,Bacillus cereus group sp. BCN9,0
+3450596,Bacillus cereus group sp. MYBKT14-2,0
+3450597,Bacillus cereus group sp. MYBKT14-1,0
+3450598,Bacillus cereus group sp. MYBKT111-2,0
+3450599,Bacillus cereus group sp. MYBK95-2,0
+3450600,Bacillus cereus group sp. MYBK88-2,0
+3450601,Bacillus cereus group sp. MYBK88-1,0
+3450602,Bacillus cereus group sp. MYBK87-2,0
+3450603,Bacillus cereus group sp. MYBK87-1,0
+3450604,Bacillus cereus group sp. MYBK81-2,0
+3450605,Bacillus cereus group sp. MYBK79-2,0
+3450606,Bacillus cereus group sp. MYBK79-1,0
+3450607,Bacillus cereus group sp. MYBK77-2,0
+3450608,Bacillus cereus group sp. MYBK77-1,0
+3450609,Bacillus cereus group sp. MYBK74-2,0
+3450610,Bacillus cereus group sp. MYBK74-1,0
+3450611,Bacillus cereus group sp. MYBK71-2,0
+3450612,Bacillus cereus group sp. MYBK69-2,0
+3450613,Bacillus cereus group sp. MYBK69-1,0
+3450614,Bacillus cereus group sp. MYBK65-2,0
+3450615,Bacillus cereus group sp. MYBK65-1,0
+3450616,Bacillus cereus group sp. MYBK6-1,0
+3450617,Bacillus cereus group sp. MYBK59-1,0
+3450618,Bacillus cereus group sp. MYBK58-1,0
+3450619,Bacillus cereus group sp. MYBK57-1,0
+3450620,Bacillus cereus group sp. MYBK56-1,0
+3450621,Bacillus cereus group sp. MYBK52-1,0
+3450622,Bacillus cereus group sp. MYBK5-2,0
+3450623,Bacillus cereus group sp. MYBK5-1,0
+3450624,Bacillus cereus group sp. MYBK48-1,0
+3450625,Bacillus cereus group sp. MYBK44-1,0
+3450626,Bacillus cereus group sp. MYBK40-2,0
+3450627,Bacillus cereus group sp. MYBK40-1,0
+3450628,Bacillus cereus group sp. MYBK38-2,0
+3450629,Bacillus cereus group sp. MYBK36-2,0
+3450630,Bacillus cereus group sp. MYBK35-2,0
+3450631,Bacillus cereus group sp. MYBK34-1,0
+3450632,Bacillus cereus group sp. MYBK32-1,0
+3450633,Bacillus cereus group sp. MYBK31-2,0
+3450634,Bacillus cereus group sp. MYBK31-1,0
+3450635,Bacillus cereus group sp. MYBK30-2,0
+3450636,Bacillus cereus group sp. MYBK30-1,0
+3450637,Bacillus cereus group sp. MYBK29-1,0
+3450638,Bacillus cereus group sp. MYBK28-1,0
+3450639,Bacillus cereus group sp. MYBK26-2,0
+3450640,Bacillus cereus group sp. MYBK257-2,0
+3450641,Bacillus cereus group sp. MYBK257-1,0
+3450642,Bacillus cereus group sp. MYBK25-2,0
+3450643,Bacillus cereus group sp. MYBK249-2,0
+3450644,Bacillus cereus group sp. MYBK249-1,0
+3450645,Bacillus cereus group sp. MYBK245-2,0
+3450646,Bacillus cereus group sp. MYBK245-1,0
+3450647,Bacillus cereus group sp. MYBK242-2,0
+3450648,Bacillus cereus group sp. MYBK24-1,0
+3450649,Bacillus cereus group sp. MYBK234-2,0
+3450650,Bacillus cereus group sp. MYBK234-1,0
+3450651,Bacillus cereus group sp. MYBK228-2,0
+3450652,Bacillus cereus group sp. MYBK228-1,0
+3450653,Bacillus cereus group sp. MYBK227-2,0
+3450654,Bacillus cereus group sp. MYBK227-1,0
+3450655,Bacillus cereus group sp. MYBK226-2,0
+3450656,Bacillus cereus group sp. MYBK225-1,0
+3450657,Bacillus cereus group sp. MYBK223-2,0
+3450658,Bacillus cereus group sp. MYBK223-1,0
+3450659,Bacillus cereus group sp. MYBK222-1,0
+3450660,Bacillus cereus group sp. MYBK220-1,0
+3450661,Bacillus cereus group sp. MYBK217-2,0
+3450662,Bacillus cereus group sp. MYBK216-2,0
+3450663,Bacillus cereus group sp. MYBK216-1,0
+3450664,Bacillus cereus group sp. MYBK215-2,0
+3450665,Bacillus cereus group sp. MYBK215-1,0
+3450666,Bacillus cereus group sp. MYBK214-1,0
+3450667,Bacillus cereus group sp. MYBK209-1,0
+3450668,Bacillus cereus group sp. MYBK207-2,0
+3450669,Bacillus cereus group sp. MYBK195-1,0
+3450670,Bacillus cereus group sp. MYBK194-2,0
+3450671,Bacillus cereus group sp. MYBK194-1,0
+3450672,Bacillus cereus group sp. MYBK185-1,0
+3450673,Bacillus cereus group sp. MYBK181-2,0
+3450674,Bacillus cereus group sp. MYBK181-1,0
+3450675,Bacillus cereus group sp. MYBK163-2,0
+3450676,Bacillus cereus group sp. MYBK15-3,0
+3450677,Bacillus cereus group sp. MYBK15-2,0
+3450678,Bacillus cereus group sp. MYBK15-1,0
+3450679,Bacillus cereus group sp. MYBK150-2,0
+3450680,Bacillus cereus group sp. MYBK14-3,0
+3450681,Bacillus cereus group sp. MYBK14-2,0
+3450682,Bacillus cereus group sp. MYBK14-1,0
+3450683,Bacillus cereus group sp. MYBK139-2,0
+3450684,Bacillus cereus group sp. MYBK139-1,0
+3450685,Bacillus cereus group sp. MYBK134-2,0
+3450686,Bacillus cereus group sp. MYBK134-1,0
+3450687,Bacillus cereus group sp. MYBK132-2,0
+3450688,Bacillus cereus group sp. MYBK132-1,0
+3450689,Bacillus cereus group sp. MYBK12-2,0
+3450690,Bacillus cereus group sp. MYBK12-1,0
+3450691,Bacillus cereus group sp. MYBK120-1,0
+3450692,Bacillus cereus group sp. MYBK111-1,0
+3450693,Bacillus cereus group sp. MYBK110-2,0
+3450694,Bacillus cereus group sp. MYBK108-2,0
+3450695,Bacillus cereus group sp. MYBK108-1,0
+3450696,Bacillus cereus group sp. MYBK106-2,0
+3450697,Bacillus cereus group sp. MYBK106-1,0
+3450698,Bacillus cereus group sp. MYBK104-2,0
+3450699,Bacillus cereus group sp. MYBK104-1,0
+3450700,Bacillus cereus group sp. MYBK101-2,0
+3461393,Shigella sp. SIG1,0
+3461394,Shigella sp. SIG2,0
+3461395,Shigella sp. SIG3,0
+3461396,Shigella sp. SIG5,0
+3461397,Shigella sp. SIG6,0
+3683351,Bacillus altaicus,0

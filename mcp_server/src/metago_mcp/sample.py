@@ -24,7 +24,7 @@ from .catalog import Catalog
 from .knowledge import Knowledge, Link, knowledge_files, normalize
 from .store import Store, UserError, now, write_json
 
-RULES_VERSION = 1
+RULES_VERSION = 2
 GENOMES_PER_TIER = {1: 3, 2: 2, 3: 1}
 LEVEL_NAMES = {0: "user", 1: "pubmed", 2: "genus", 3: "catalog", 4: "llm"}
 
@@ -55,7 +55,8 @@ def tier_for(link: Link, top: int) -> int | None:
     n, share = link.papers_both, link.share
     if top and (n / top >= 0.25 or (share >= 0.10 and n >= 20)):
         return 1
-    if n >= 20 or (share >= 0.02 and n >= 5):
+    # Volume alone is not enough: a much-studied species gets some papers on almost anything.
+    if top and (n / top >= 0.03 or (share >= 0.02 and n >= 5)):
         return 2
     if n >= 5:
         return 3
@@ -163,12 +164,23 @@ def rank_sample(store: Store, catalog: Catalog, knowledge: Knowledge, request: S
             if tier:
                 offer(int(link.taxid), tier, 1, f"{mesh}: {link.papers_both:,} PubMed papers ({link.share:.1%} of its papers)",
                       link.papers_both, round(link.share, 4))
+        # A genus heading also counts papers filed under its named species, so only the papers left after
+        # subtracting those can stand in for species without a heading of their own.
+        named = {}
+        for link in (l for l in links if l.level == "species"):
+            if int(link.taxid) in species:
+                genus = species[int(link.taxid)].genus_taxid
+                named[genus] = named.get(genus, 0) + link.papers_both
         for link in (l for l in links if l.level == "genus"):
-            if tier_for(link, top) in (1, 2):
+            rest = link.papers_both - named.get(int(link.taxid), 0)
+            residual = Link(link.syndrome_id, "genus", link.taxid, link.name, rest, link.papers_taxon, link.papers_syndrome)
+            if rest > 0 and tier_for(residual, top) in (1, 2):
                 for sp in species.values():
-                    if sp.genus_taxid == int(link.taxid) and totals.get(sp.taxid, 0) == 0:
-                        offer(sp.taxid, 3, 2, f"{mesh}: no papers name this species; its genus {link.name} has "
-                                              f"{link.papers_both:,}", link.papers_both, round(link.share, 4))
+                    # Unnamed "sp." taxa are left out: papers cannot be about them.
+                    if (sp.genus_taxid == int(link.taxid) and totals.get(sp.taxid, 0) == 0
+                            and " sp." not in f"{sp.name} " and not sp.name.endswith(" sp")):
+                        offer(sp.taxid, 3, 2, f"{mesh}: no papers name this species; {rest:,} papers on its genus "
+                                              f"{link.name} name no catalog species", rest, None)
         for link in (l for l in links if l.level == "outside_catalog"):
             if tier_for(link, top) == 1:
                 outside.append(f"{link.name} ({mesh}, {link.papers_both:,} papers)")
@@ -210,12 +222,13 @@ def rank_sample(store: Store, catalog: Catalog, knowledge: Knowledge, request: S
                 if other not in candidates or candidates[other].tier > tier:
                     reason = f"kept with {species[taxid].name} ({knowledge.group_name(taxid)}: easily confused)"
                     if other in candidates:
-                        candidates[other].offer(tier, candidates[other].level, reason)
+                        candidates[other].offer(tier, 5, reason)
                     else:
                         offer(other, tier, 5, reason)
                         candidates[other].look_alike = knowledge.group_name(taxid)
 
     ordered = sorted(candidates.values(), key=lambda c: (c.tier, c.level, -(c.papers or 0), species[c.taxid].name))
+    position = {c.taxid: i for i, c in enumerate(ordered)}
     genomes = catalog.best_genomes({c.taxid: GENOMES_PER_TIER[c.tier] for c in ordered}, quality, official)
     total = catalog.version()["genomes"]
     in_tiers = catalog.genomes_in([c.taxid for c in ordered])
@@ -236,7 +249,8 @@ def rank_sample(store: Store, catalog: Catalog, knowledge: Knowledge, request: S
             "evidence": LEVEL_NAMES.get(c.level, "look_alike"), "reason": "; ".join(c.reasons),
             "pubmed_papers": c.papers, "pubmed_share": c.share, "catalog_genomes": species[c.taxid].genomes,
         } for c in ordered],
-        "genomes": [{**g, "tier": candidates[g["taxid"]].tier, "species": species[g["taxid"]].name} for g in genomes],
+        "genomes": sorted(({**g, "tier": candidates[g["taxid"]].tier, "species": species[g["taxid"]].name} for g in genomes),
+                          key=lambda g: (g["tier"], position[g["taxid"]])),
         "filtered": {"catalog_genomes": total, "genomes_in_tiered_species": in_tiers,
                      "share_of_catalog": round(in_tiers / total, 4) if total else None,
                      "per_tier": {t: catalog.genomes_in([c.taxid for c in ordered if c.tier == t]) for t in (1, 2, 3)}},

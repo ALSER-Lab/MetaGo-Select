@@ -53,7 +53,7 @@ p = Page("1. Pipeline, example and errors")
 p.box(TITLE, 40, 10, 1100, 40, "", ["MetaGo-Select: from a sample description to a search order for Kraken 2 + Bracken / Metalign"])
 p.box(NOTE, 40, 50, 1100, 40, "", ["Example: <i>\"Throat swab from a 19-year-old. Sore throat and fever for 3 days, no antibiotics.\"</i> "
                                     "Blue = what happens. Green = what the example gives at that step. Yellow = what can go wrong and how it is resolved. "
-                                    "PubMed numbers are from the test run; the walkthrough has the final ones."])
+                                    "All numbers are real output; see docs/walkthrough.md."])
 for x, label in ((40, "Step"), (420, "Example result"), (800, "If it goes wrong → how it is resolved")):
     p.box(HEAD, x, 95, 340, 30, "", [label])
 
@@ -92,18 +92,18 @@ rows = [
      ["Pharyngitis:",
       "S. pyogenes 2,290 papers (15% of its papers)",
       "S. aureus 171 &nbsp; H. influenzae 143 &nbsp; S. pneumoniae 81",
-      "Mycoplasma pneumoniae: many papers, but no genomes in catalog"],
-     li("Species has no MeSH heading (0 papers) → its genus's papers stand in, tier 3 at most.",
+      "Fusobacterium necrophorum: 229 papers, but no genomes in catalog"],
+     li("Species has no MeSH heading (only 76 of 1,275 do) → genus papers naming no catalog species stand in, tier 3 at most.",
         "Likely cause not in the catalog → follow-up names it (cannot be searched here).",
         "Table not built → follow-up; user-named organisms still ranked.")),
     (("4. Put species in tiers", ["Tier 1: n ≥ top/4, or share ≥ 10% and n ≥ 20",
-                                  "Tier 2: n ≥ 20, or share ≥ 2% and n ≥ 5",
-                                  "Tier 3: n ≥ 5, or genus-level evidence",
+                                  "Tier 2: n ≥ 3% of top, or share ≥ 2% and n ≥ 5",
+                                  "Tier 3: n ≥ 5, or genus papers naming no catalog species",
                                   "User-named → tier 1. Model's own idea → tier 2, 'unverified'.",
                                   "Look-alikes (e.g. E. coli + Shigella) share a tier."]),
      ["Tier 1: Streptococcus pyogenes",
-      "Tier 2: S. aureus, H. influenzae, S. pneumoniae (+ S. mitis group look-alikes)",
-      "Tier 3: weaker links, genus fallbacks",
+      "Tier 2: S. aureus, H. influenzae, S. pneumoniae, S. agalactiae, N. gonorrhoeae (+ S. mitis group)",
+      "Tier 3: 27 species, e.g. E. coli (35 papers, 0.01%), genus-level streptococci",
       "Rest: everything else"],
      li("No evidence for a species → it stays in the last tier. Nothing is ever removed.",
         "host = human and species never seen in humans → moved to last tier, counted in a follow-up.",
@@ -113,7 +113,7 @@ rows = [
                                          "then official reference, then suitability score.",
                                          "Tier 1: 3 genomes, tier 2: 2, tier 3: 1."]),
      ["S. pyogenes → 3 GCA accessions (complete, official first)",
-      "Coverage: tiered species hold x% of the catalog's genomes"],
+      "46 genomes picked in all; tier 1-2 species hold 16% of the catalog"],
      li("Species has only drafts → best contigs are used.",
         "Catalog file missing → clear error: set METAGO_CATALOG.",
         "Queries are read-only; the catalog is never changed.")),
@@ -121,9 +121,9 @@ rows = [
                                              "coverage, and every follow-up.",
                                              "User adds details → rank again.",
                                              "Same input + same data → same ranking ID."]),
-     ["ranking_id: s1a2b3c4d5e6",
-      "Follow-ups: 'fever' too general; Mycoplasma pneumoniae not in catalog;",
-      "flu would be a virus (not here)"],
+     ["ranking_id: se324dbfcab5",
+      "Follow-ups: 'fever' too general;",
+      "Fusobacterium necrophorum not in catalog"],
      li("Result looks wrong → user names organisms or adds symptoms; rerun.",
         "Old ranking ID unknown → error says run rank_sample first.")),
     (("7. Export for downstream tools", ["Tool: <b>export_candidates</b>",

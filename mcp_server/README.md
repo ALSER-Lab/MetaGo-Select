@@ -19,7 +19,7 @@ Then talk normally: "Add this dataset: /path/to/file.csv" or paste a public http
 
 Diagram: [docs/metago_pipeline.drawio](docs/metago_pipeline.drawio) (open in diagrams.net or the VS Code draw.io
 extension). Page 1: each step with an example and how errors are handled. Page 2: the export files and how Kraken 2 +
-Bracken and Metalign use them.
+Bracken and Metalign use them. A step-by-step example with real outputs: [docs/walkthrough.md](docs/walkthrough.md).
 
 A user describes a sample in their own words. Claude fills the search fields, adds medical terms for plain words, and
 calls `rank_sample`. The server then:
@@ -43,8 +43,8 @@ Mandatory fields are set by a person in `knowledge/catalog_fields.json` (now: ho
 search still runs with defaults and says what is missing. `describe_catalog` shows every column's meaning and example rows.
 
 PubMed tiers, where top = most papers any catalog species has with the syndrome and share = papers with the syndrome / all
-papers on the species: tier 1 if n >= top/4, or share >= 10% with n >= 20; tier 2 if n >= 20, or share >= 2% with n >= 5;
-tier 3 if n >= 5.
+papers on the species: tier 1 if n >= top/4, or share >= 10% with n >= 20; tier 2 if n >= 3% of top, or share >= 2% with n >= 5;
+tier 3 if n >= 5. Genus papers count only when they name no catalog species.
 
 ### Files for Kraken 2 + Bracken and Metalign
 

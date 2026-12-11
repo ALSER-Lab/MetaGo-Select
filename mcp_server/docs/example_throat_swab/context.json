@@ -1,0 +1,167 @@
+{
+ "ranking_id": "se324dbfcab5",
+ "created": "2026-12-04T23:04:50+00:00",
+ "rules_version": 2,
+ "request": {
+  "description": "Throat swab from a 19-year-old. Sore throat and fever for 3 days, no antibiotics.",
+  "host": "human",
+  "symptoms": [
+   "sore throat",
+   "fever",
+   "pharyngitis",
+   "tonsillitis"
+  ],
+  "organisms": [],
+  "genome_quality": null,
+  "official_reference": null,
+  "llm_suggestions": [],
+  "optional_fields": []
+ },
+ "applied": {
+  "host": "human",
+  "genome_quality": "complete_first",
+  "official_reference": "prefer",
+  "missing_mandatory": [],
+  "optional_by_request": []
+ },
+ "matched_syndromes": [
+  {
+   "id": "pharyngitis",
+   "mesh": "Pharyngitis",
+   "scope": "bacteria"
+  }
+ ],
+ "matches": [
+  {
+   "phrase": "sore throat",
+   "matches": [
+    {
+     "syndrome": "pharyngitis",
+     "score": 1.0,
+     "via": "synonym"
+    }
+   ],
+   "accepted": [
+    "pharyngitis"
+   ]
+  },
+  {
+   "phrase": "fever",
+   "matches": [],
+   "too_general": true,
+   "accepted": []
+  },
+  {
+   "phrase": "pharyngitis",
+   "matches": [
+    {
+     "syndrome": "pharyngitis",
+     "score": 1.0,
+     "via": "synonym"
+    }
+   ],
+   "accepted": [
+    "pharyngitis"
+   ]
+  },
+  {
+   "phrase": "tonsillitis",
+   "matches": [
+    {
+     "syndrome": "pharyngitis",
+     "score": 1.0,
+     "via": "synonym"
+    }
+   ],
+   "accepted": [
+    "pharyngitis"
+   ]
+  }
+ ],
+ "filtered": {
+  "catalog_genomes": 2072992,
+  "genomes_in_tiered_species": 1699259,
+  "share_of_catalog": 0.8197,
+  "per_tier": {
+   "1": 51006,
+   "2": 285930,
+   "3": 1362323
+  }
+ },
+ "follow_ups": [
+  "'fever' is too general to point to a syndrome on its own. The sample type (throat swab, urine, blood, ...) or other symptoms would narrow it.",
+  "Likely causes with no genomes in this catalog, so they cannot be searched here: Fusobacterium necrophorum (Pharyngitis, 229 papers)."
+ ],
+ "data": {
+  "catalog": {
+   "file": "metago_demo.duckdb",
+   "sha256": "2af0c74e954faef8392cffa574fe233c215dad176cc2fe9a2a9b38c7a812f7f4",
+   "genomes": 2072992,
+   "bytes": 176435200
+  },
+  "pubmed": {
+   "built": "2026-12-04",
+   "catalog_species": 1275,
+   "species_with_mesh": 76,
+   "fallback_genera": 29,
+   "rows": 2992,
+   "syndrome_papers": {
+    "pharyngitis": 17553,
+    "peritonsillar_abscess": 1288,
+    "otitis_media": 27002,
+    "sinusitis": 26126,
+    "pneumonia": 25516,
+    "vap": 5016,
+    "hap": 5423,
+    "bronchitis": 32773,
+    "pertussis": 9925,
+    "tuberculosis": 80289,
+    "legionnaires": 5264,
+    "uti": 55160,
+    "pyelonephritis": 15394,
+    "meningitis": 26864,
+    "sepsis": 159970,
+    "bacteremia": 36495,
+    "endocarditis": 23634,
+    "diarrhea": 61386,
+    "dysentery": 14972,
+    "gastroenteritis": 275394,
+    "food_poisoning": 22636,
+    "cholera": 9886,
+    "typhoid": 12127,
+    "pseudomembranous_colitis": 7649,
+    "peritonitis": 30113,
+    "skin_infection": 28953,
+    "cellulitis": 9586,
+    "impetigo": 1392,
+    "wound_infection": 57617,
+    "abscess": 62236,
+    "osteomyelitis": 26256,
+    "septic_arthritis": 16798,
+    "conjunctivitis": 6468,
+    "gonorrhea": 16515,
+    "syphilis": 31463,
+    "listeriosis": 9175,
+    "lyme": 13020,
+    "anthrax": 4760,
+    "leptospirosis": 10091,
+    "brucellosis": 14687,
+    "influenza": 64491,
+    "covid": 320283,
+    "common_cold": 4547,
+    "candidiasis": 36936,
+    "aspergillosis": 19515,
+    "malaria": 81791
+   },
+   "min_pair": 5,
+   "query": "PubMed esearch count, \"syndrome\"[MeSH Terms] AND \"taxon\"[MeSH Terms]"
+  },
+  "embedding_model": "NeuML/pubmedbert-base-embeddings",
+  "match_cutoff": 0.6
+ },
+ "files": {
+  "candidates.tsv": "One row per species to search early, by tier. ncbi_taxid is the key for Kraken 2, Bracken and Metalign.",
+  "genomes.tsv": "The best catalog genomes (GenBank GCA accessions) per species. Your database may hold other genomes of the same species (for example RefSeq GCF); match on ncbi_taxid if accessions differ.",
+  "rest": "Anything not listed is searched last, against your full database."
+ }
+}

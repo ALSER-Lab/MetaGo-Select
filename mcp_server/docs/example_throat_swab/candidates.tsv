@@ -1,0 +1,38 @@
+tier	ncbi_taxid	species	genus_taxid	genus	evidence_level	evidence	reason	pubmed_papers	pubmed_share	catalog_genomes
+1	1314	Streptococcus pyogenes	1301	Streptococcus	1	pubmed	Pharyngitis: 2,290 PubMed papers (15.0% of its papers)	2290	0.1496	51006
+2	1280	Staphylococcus aureus	1279	Staphylococcus	1	pubmed	Pharyngitis: 171 PubMed papers (0.2% of its papers)	171	0.0016	121816
+2	727	Haemophilus influenzae	724	Haemophilus	1	pubmed	Pharyngitis: 143 PubMed papers (1.0% of its papers)	143	0.0097	6604
+2	1313	Streptococcus pneumoniae	1301	Streptococcus	1	pubmed	Pharyngitis: 81 PubMed papers (0.3% of its papers)	81	0.0031	81754
+2	1311	Streptococcus agalactiae	1301	Streptococcus	1	pubmed	Pharyngitis: 77 PubMed papers (0.8% of its papers)	77	0.0081	25021
+2	485	Neisseria gonorrhoeae	482	Neisseria	1	pubmed	Pharyngitis: 72 PubMed papers (0.6% of its papers)	72	0.0061	49639
+2	28037	Streptococcus mitis	1301	Streptococcus		look_alike	kept with Streptococcus pneumoniae (Streptococcus mitis group: easily confused)			667
+2	1303	Streptococcus oralis	1301	Streptococcus		look_alike	kept with Streptococcus pneumoniae (Streptococcus mitis group: easily confused)			261
+2	257758	Streptococcus pseudopneumoniae	1301	Streptococcus		look_alike	kept with Streptococcus pneumoniae (Streptococcus mitis group: easily confused); Pharyngitis: no papers name this species; 553 papers on its genus Streptococcus name no catalog species			168
+3	562	Escherichia coli	561	Escherichia	1	pubmed	Pharyngitis: 35 PubMed papers (0.0% of its papers)	35	0.0001	390095
+3	287	Pseudomonas aeruginosa	286	Pseudomonas	1	pubmed	Pharyngitis: 31 PubMed papers (0.1% of its papers)	31	0.0006	50715
+3	487	Neisseria meningitidis	482	Neisseria	1	pubmed	Pharyngitis: 25 PubMed papers (0.2% of its papers)	25	0.0023	13440
+3	573	Klebsiella pneumoniae	570	Klebsiella	1	pubmed	Pharyngitis: 23 PubMed papers (0.1% of its papers)	23	0.0011	114468
+3	1773	Mycobacterium tuberculosis	1763	Mycobacterium	1	pubmed	Pharyngitis: 21 PubMed papers (0.0% of its papers)	21	0.0003	8100
+3	160	Treponema pallidum	157	Treponema	1	pubmed	Pharyngitis: 11 PubMed papers (0.2% of its papers)	11	0.0022	567
+3	615	Serratia marcescens	613	Serratia	1	pubmed	Pharyngitis: 9 PubMed papers (0.2% of its papers)	9	0.0016	3772
+3	630	Yersinia enterocolitica	629	Yersinia	1	pubmed	Pharyngitis: 7 PubMed papers (0.2% of its papers)	7	0.0017	5561
+3	1639	Listeria monocytogenes	1637	Listeria	1	pubmed	Pharyngitis: 6 PubMed papers (0.0% of its papers)	6	0.0004	72449
+3	1496	Clostridioides difficile	1870884	Clostridioides	1	pubmed	Pharyngitis: 5 PubMed papers (0.0% of its papers)	5	0.0004	24056
+3	1351	Enterococcus faecalis	1350	Enterococcus	1	pubmed	Pharyngitis: 5 PubMed papers (0.0% of its papers)	5	0.0004	11390
+3	28901	Salmonella enterica	590	Salmonella	1	pubmed	Pharyngitis: 5 PubMed papers (0.0% of its papers)	5	0.0001	601767
+3	2172545	Streptococcus halitosis	1301	Streptococcus	2	genus	Pharyngitis: no papers name this species; 553 papers on its genus Streptococcus name no catalog species	553		4
+3	68892	Streptococcus infantis	1301	Streptococcus	2	genus	Pharyngitis: no papers name this species; 553 papers on its genus Streptococcus name no catalog species	553		84
+3	68891	Streptococcus peroris	1301	Streptococcus	2	genus	Pharyngitis: no papers name this species; 553 papers on its genus Streptococcus name no catalog species	553		4
+3	1852387	Streptococcus timonensis	1301	Streptococcus	2	genus	Pharyngitis: no papers name this species; 553 papers on its genus Streptococcus name no catalog species	553		7
+3	149016	Streptococcus urinalis	1301	Streptococcus	2	genus	Pharyngitis: no papers name this species; 553 papers on its genus Streptococcus name no catalog species	553		4
+3	985002	Staphylococcus argenteus	1279	Staphylococcus	2	genus	Pharyngitis: no papers name this species; 138 papers on its genus Staphylococcus name no catalog species	138		608
+3	53344	Staphylococcus delphini	1279	Staphylococcus	2	genus	Pharyngitis: no papers name this species; 138 papers on its genus Staphylococcus name no catalog species	138		81
+3	283734	Staphylococcus pseudintermedius	1279	Staphylococcus	2	genus	Pharyngitis: no papers name this species; 138 papers on its genus Staphylococcus name no catalog species	138		5942
+3	1654388	Staphylococcus schweitzeri	1279	Staphylococcus	2	genus	Pharyngitis: no papers name this species; 138 papers on its genus Staphylococcus name no catalog species	138		10
+3	1463165	Klebsiella quasipneumoniae	570	Klebsiella		look_alike	kept with Klebsiella pneumoniae (Klebsiella pneumoniae complex: easily confused)			3086
+3	244366	Klebsiella variicola	570	Klebsiella		look_alike	kept with Klebsiella pneumoniae (Klebsiella pneumoniae complex: easily confused)			2571
+3	621	Shigella boydii	620	Shigella		look_alike	kept with Escherichia coli (E. coli / Shigella: easily confused)			1088
+3	622	Shigella dysenteriae	620	Shigella		look_alike	kept with Escherichia coli (E. coli / Shigella: easily confused)			394
+3	623	Shigella flexneri	620	Shigella		look_alike	kept with Escherichia coli (E. coli / Shigella: easily confused)			25290
+3	624	Shigella sonnei	620	Shigella		look_alike	kept with Escherichia coli (E. coli / Shigella: easily confused)			26770
+rest	*	everything else in your reference database					searched last			

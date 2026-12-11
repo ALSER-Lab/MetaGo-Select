@@ -1,0 +1,47 @@
+tier	ncbi_taxid	species	accession	assembly_level	official_reference	reference_score
+1	1314	Streptococcus pyogenes	GCA_900475035.1	Complete Genome	true	100.0
+1	1314	Streptococcus pyogenes	GCA_000006785.2	Complete Genome	false	70.0
+1	1314	Streptococcus pyogenes	GCA_000007285.1	Complete Genome	false	70.0
+2	1280	Staphylococcus aureus	GCA_000013425.1	Complete Genome	true	100.0
+2	1280	Staphylococcus aureus	GCA_000009005.1	Complete Genome	false	70.0
+2	727	Haemophilus influenzae	GCA_020736045.1	Complete Genome	true	100.0
+2	727	Haemophilus influenzae	GCA_000012185.1	Complete Genome	false	70.0
+2	1313	Streptococcus pneumoniae	GCA_001457635.1	Complete Genome	true	100.0
+2	1313	Streptococcus pneumoniae	GCA_000006885.1	Complete Genome	false	70.0
+2	1311	Streptococcus agalactiae	GCA_001552035.1	Complete Genome	true	100.0
+2	1311	Streptococcus agalactiae	GCA_949788565.1	Complete Genome	true	100.0
+2	485	Neisseria gonorrhoeae	GCA_013030075.1	Complete Genome	true	100.0
+2	485	Neisseria gonorrhoeae	GCA_000006845.1	Complete Genome	false	70.0
+2	28037	Streptococcus mitis	GCA_001281025.1	Complete Genome	true	100.0
+2	28037	Streptococcus mitis	GCA_018603625.2	Complete Genome	true	100.0
+2	1303	Streptococcus oralis	GCA_900637025.1	Complete Genome	true	100.0
+2	1303	Streptococcus oralis	GCA_000253155.1	Complete Genome	false	70.0
+2	257758	Streptococcus pseudopneumoniae	GCA_000221985.1	Complete Genome	true	100.0
+2	257758	Streptococcus pseudopneumoniae	GCA_001068945.1	Scaffold	false	32.0
+3	562	Escherichia coli	GCA_000005845.2	Complete Genome	true	100.0
+3	287	Pseudomonas aeruginosa	GCA_000006765.1	Complete Genome	true	100.0
+3	487	Neisseria meningitidis	GCA_022869645.1	Complete Genome	true	100.0
+3	573	Klebsiella pneumoniae	GCA_000240185.2	Complete Genome	true	100.0
+3	1773	Mycobacterium tuberculosis	GCA_000195955.2	Complete Genome	true	100.0
+3	160	Treponema pallidum	GCA_000008605.1	Complete Genome	false	70.0
+3	615	Serratia marcescens	GCA_030291735.1	Complete Genome	true	100.0
+3	630	Yersinia enterocolitica	GCA_000253175.1	Complete Genome	true	100.0
+3	1639	Listeria monocytogenes	GCA_000196035.1	Complete Genome	true	100.0
+3	1496	Clostridioides difficile	GCA_018885085.1	Complete Genome	true	100.0
+3	1351	Enterococcus faecalis	GCA_000007785.1	Complete Genome	false	70.0
+3	28901	Salmonella enterica	GCA_000006945.2	Complete Genome	true	100.0
+3	2172545	Streptococcus halitosis	GCA_003143695.2	Scaffold	true	70.0
+3	68892	Streptococcus infantis	GCA_021497965.1	Complete Genome	false	70.0
+3	68891	Streptococcus peroris	GCA_000187585.1	Scaffold	true	62.0
+3	1852387	Streptococcus timonensis	GCA_900095845.1	Contig	true	60.0
+3	149016	Streptococcus urinalis	GCA_900636885.1	Complete Genome	true	100.0
+3	985002	Staphylococcus argenteus	GCA_000236925.1	Complete Genome	true	100.0
+3	53344	Staphylococcus delphini	GCA_025558825.1	Complete Genome	true	100.0
+3	283734	Staphylococcus pseudintermedius	GCA_034042775.1	Complete Genome	true	100.0
+3	1654388	Staphylococcus schweitzeri	GCA_900636685.1	Complete Genome	true	100.0
+3	1463165	Klebsiella quasipneumoniae	GCA_020099175.1	Complete Genome	true	100.0
+3	244366	Klebsiella variicola	GCA_020525545.1	Complete Genome	true	100.0
+3	621	Shigella boydii	GCA_000012025.1	Complete Genome	false	70.0
+3	622	Shigella dysenteriae	GCA_022354085.1	Complete Genome	true	100.0
+3	623	Shigella flexneri	GCA_000006925.2	Complete Genome	true	100.0
+3	624	Shigella sonnei	GCA_002950395.1	Complete Genome	true	100.0

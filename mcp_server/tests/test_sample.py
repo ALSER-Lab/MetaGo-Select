@@ -38,7 +38,7 @@ SPECIES = [
 LINKS = [
     ("pharyngitis", "species", 1314, "Streptococcus pyogenes", 4000, 20000),
     ("pharyngitis", "species", 1313, "Streptococcus pneumoniae", 300, 40000),
-    ("pharyngitis", "species", 727, "Haemophilus influenzae", 30, 15000),
+    ("pharyngitis", "species", 727, "Haemophilus influenzae", 200, 15000),
     ("pharyngitis", "species", 1280, "Staphylococcus aureus", 6, 90000),
     ("pharyngitis", "species", 90370, "Salmonella fishonly", 900, 1000),
     ("pharyngitis", "genus", 848, "Fusobacterium", 400, 5000),
@@ -113,7 +113,8 @@ def test_tier_rule():
     link = lambda n, total: Link("x", "species", "1", "x", n, total, 100)
     assert tier_for(link(1000, 100000), 4000) == 1        # a quarter of the top
     assert tier_for(link(25, 100), 4000) == 1             # most of its papers are about this
-    assert tier_for(link(30, 100000), 4000) == 2
+    assert tier_for(link(150, 100000), 4000) == 2         # 3.75% of the top
+    assert tier_for(link(30, 100000), 4000) == 3          # many papers overall, few on this
     assert tier_for(link(6, 200), 4000) == 2
     assert tier_for(link(6, 90000), 4000) == 3
     assert tier_for(link(4, 10), 4000) is None
@@ -238,3 +239,13 @@ def test_too_general_words_do_not_pick_a_syndrome(world):
     out, _ = run(world, symptoms=["Fever", "sore throat"], host="human")
     assert out["matched_syndromes"] == ["Pharyngitis (bacteria)"]
     assert any("'Fever' is too general" in f for f in out["follow_ups"])
+
+
+def test_genus_fallback_uses_papers_not_explained_by_named_species(world):
+    store, catalog, knowledge = world
+    # Streptococcus genus papers that are all about S. pyogenes must not lift other streptococci.
+    knowledge.links["pharyngitis"].append(Link("pharyngitis", "genus", "1301", "Streptococcus", 4100, 90000, 50000))
+    _, result = run(world, symptoms=["sore throat"], host="human")
+    assert tiers(result)["Streptococcus mitis"] == 2      # only as S. pneumoniae's look-alike
+    evidence = {c["species"]: c["evidence"] for c in result["candidates"]}
+    assert evidence["Streptococcus mitis"] == "look_alike"
