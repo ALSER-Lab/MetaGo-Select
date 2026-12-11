@@ -54,6 +54,8 @@ docker-compose.override.yml
 Backend/data/*.duckdb
 Backend/data/*.duckdb.wal
 Backend/data/taxonomy/
+Backend/data/raw/
+Backend/data/prepared/
 
 
 # ==============================
