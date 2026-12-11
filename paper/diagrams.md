@@ -22,6 +22,8 @@ flowchart TB
     I --> J
 ```
 
+**Explanation.** The catalog is built from public NCBI assembly metadata, and no genome sequences are stored. Each assembly gets a suitability score and symptom labels from fixed rules. There are two ways to search it. The web application turns a plain-language request into filters and returns a filtered genome library. The sample search matches symptoms to clinical syndromes and uses PubMed paper counts to place species in tiers. The selected library is searched first with Kraken 2, and only the reads it could not classify are searched against the full library. The dotted line marks a step we have not benchmarked yet: the Kraken 2 results so far use libraries from the web application only.
+
 ## 2. Data flow
 
 ```mermaid
@@ -49,6 +51,8 @@ flowchart LR
     M --> O2["candidates.tsv<br/>genomes.tsv<br/>context.json"]
 ```
 
+**Explanation.** This shows which script reads which source and what it produces. `prepare_database_inputs.py` combines the four Pathogen CSVs with the RefSeq assembly summary, which marks NCBI reference genomes. `build_demo_database.py` adds the NCBI taxonomy and the symptom links from Wikidata and the Human Disease Ontology, then writes the DuckDB catalog. Separately, `build_pubmed_table.py` counts the PubMed papers tagged with both a syndrome and a bacterium (MeSH terms). The web application reads only the catalog, while the sample search reads both the catalog and the PubMed table. Their outputs are a CSV export, and three files for tools such as Kraken 2, Bracken and Metalign.
+
 ## 3. Sequence: web application
 
 ```mermaid
@@ -70,6 +74,8 @@ sequenceDiagram
         A-->>U: Preview, active filters, CSV export
     end
 ```
+
+**Explanation.** Read this from top to bottom. The application first checks that the request is in scope. If it is about animals, crops or the environment, or mixes these with human symptoms, the user gets a clarifying question. Otherwise the LLM turns the request into a structured filter plan. The LLM never writes or runs SQL: the application checks the plan against known fields and allowed operators, then runs a parameterized query. The user sees the ranked genomes, can edit the filters, and can export the result as CSV.
 
 ## 4. Sequence: sample search
 
@@ -95,3 +101,5 @@ sequenceDiagram
     S-->>C: Paths to candidates.tsv, genomes.tsv, context.json
     C-->>U: Where the files are
 ```
+
+**Explanation.** The chat model only fills in the search form and explains the result. The server does the ranking with fixed rules, so the same form on the same data gives the same result. It matches symptoms to syndromes, looks up how many PubMed papers link each bacterium to them, and places species in tiers. It then picks the best genomes per species for the top tiers. No species is removed: those with little or no evidence are searched last. The exported files list NCBI taxonomy IDs and accessions for later tools. This search has not been benchmarked yet.
